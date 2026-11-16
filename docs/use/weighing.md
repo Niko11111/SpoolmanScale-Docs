@@ -40,6 +40,26 @@ correcting the wires without recalibrating leaves the weight wrong in a new way.
 **TARE** zeroes the scale with the platform empty. Do it whenever the empty
 reading has drifted off zero.
 
+### Taking off an empty spool
+
+For a spool without a tag and without an entry, or when you use the scale as a
+kitchen scale: **hold TARE**. The same list opens as when you
+[add a spool](first-spools.md#choosing-the-empty-spool-when-you-add-a-spool),
+with **No offset** at the top. Pick an empty spool or type its weight.
+
+![Holding TARE: which empty spool is taken off](../assets/images/ui/en/ws_tare_list.png)
+
+From then on the scale takes that weight off the display: empty it shows
+-189 g, for example, and 1000 g with a 1189 g spool on it. The offset stands
+under **TARE**, here -189. A short press on **TARE** zeroes the scale again,
+and the offset is gone.
+
+![The offset under TARE, the scale shows the net weight](../assets/images/ui/en/ws_tare_offset.png)
+
+The offset only changes the display while no spool with an empty weight of its
+own is recognised. Nothing of it reaches your backend, and a restart clears
+it.
+
 ---
 
 ## Empty spool weight

@@ -41,12 +41,25 @@ bis 8 Ziffern.
 | **Backend** | Backend, Adresse, Zugangsdaten, [Optionen](backends.md#optionen) | Einstellungen |
 | **Trocknung** | Trocknungserinnerung und Intervalle je Material | Einstellungen |
 | **Tags** | Tag auf dem Leser lesen, vergleichen, beschreiben, verknüpfen oder leeren | Wartung |
+| **Leerspulen** | deine eigenen Leerspulen, siehe [unten](#leerspulen) | Einstellungen |
 | **Drucker** | Bluetooth und der [Etikettendrucker](labels.md) | Einstellungen |
 | **Einstellungen** | Listenlimits, Anzeige, Gerätename, Zeitzone, Snapmaker-Tags | Einstellungen |
 | **Logs** | wohin und wie viel protokolliert wird, Logs lesen und speichern | Wartung |
 | **Firmware** | Update von GitHub oder Datei hochladen | Wartung |
 
 ![Die Seite Status](../assets/images/ui/de/web_status.png){ width="420" }
+
+## Leerspulen
+
+Bis zu zwölf eigene Leerspulen, zum Beispiel eine umgespulte Sunlu-Kartonspule
+oder eine selbst gedruckte. Jede bekommt einen Namen und ihr Leergewicht. Leg
+die leere Spule auf und drück **Von der Waage**, sobald die Zeile oben „ruhig“
+meldet, oder tipp das Gewicht ein. **Speichern** legt sie auf der Waage ab, für
+jedes Backend gleich. An der Waage stehen sie dann unter **Meine Spulen**, beim
+[Anlegen](first-spools.md#leerspule-beim-anlegen-wahlen) und beim
+[Abzug per TARE](weighing.md#leerspule-abziehen).
+
+![Die Seite Leerspulen](../assets/images/ui/de/web_spools.png){ width="560" }
 
 ---
 

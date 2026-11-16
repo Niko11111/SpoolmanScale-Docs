@@ -39,12 +39,25 @@ trust. **Password** on the same screen protects both with 4 to 8 digits.
 | **Backend** | backend, address, credentials, [options](backends.md#options) | Settings |
 | **Drying** | drying reminder and intervals per material | Settings |
 | **Tags** | read, compare, write, link or erase the tag on the reader | Maintenance |
+| **Empty spools** | your own empty spools, see [below](#empty-spools) | Settings |
 | **Printer** | Bluetooth and the [label printer](labels.md) | Settings |
 | **Settings** | list limits, display, device name, time zone, Snapmaker tags | Settings |
 | **Logs** | where the log goes and how much, read and download it | Maintenance |
 | **Firmware** | update from GitHub or upload a file | Maintenance |
 
 ![The Status page](../assets/images/ui/en/web_status.png){ width="420" }
+
+## Empty spools
+
+Up to twelve empty spools of your own, for example a respooled Sunlu cardboard
+spool or a printed one. Each gets a name and its empty weight. Put the empty
+spool on the scale and press **From the scale** once the line at the top says
+"steady", or type the weight. **Save** keeps them on the scale, the same for
+every backend. On the scale they appear under **My spools**, when you
+[add a spool](first-spools.md#choosing-the-empty-spool-when-you-add-a-spool) and
+for the [offset on TARE](weighing.md#taking-off-an-empty-spool).
+
+![The Empty spools page](../assets/images/ui/en/web_spools.png){ width="560" }
 
 ---
 

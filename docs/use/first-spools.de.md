@@ -93,6 +93,46 @@ zum Verknüpfen und zu Spulen mit mehreren Tags steht unter
 
 ---
 
+## Leerspule beim Anlegen wählen
+
+Ein Refill auf der Spule eines anderen Herstellers, umgespultes Filament, eine
+selbst gedruckte Spule: Dann stimmt das Leergewicht aus dem Backend nicht. Auf
+der Karte zum Anlegen steht deshalb **Optionen** zwischen **Anlegen** und
+**Abbrechen**, auf der Karte für eine Kopie ebenso.
+
+![Optionen auf der Karte, darunter die gewählte Leerspule](../assets/images/ui/de/fs15_card_options.png)
+
+Unter **Optionen** stellst du für die neue Spule den **Preis** und die
+**Leerspule** ein. Fehlt dem Filament eine Dichte, steht dort auch **Dichte**.
+**Fertig** führt zurück zur Karte.
+
+![Das Popup Optionen](../assets/images/ui/de/fs16_options.png)
+
+**Leerspule** öffnet die Liste:
+
+- **Automatisch**: das Leergewicht aus dem Backend, wie bisher
+- die zwei, die du **zuletzt** gewählt hast
+- **Meine Spulen**: deine eigenen, angelegt auf der Web-Seite
+  [Leerspulen](web.md#leerspulen)
+- **Vom Server**: Hersteller deines Backends mit Leergewicht, bei BamBuddy
+  dessen Spulen-Katalog
+- **Hersteller**: alle Spulen der SpoolmanDB, eingebaut, nach Anfangsbuchstabe
+- **Eingeben**: das Gewicht über die Zifferntasten
+
+![Welche Leerspule?](../assets/images/ui/de/fs17_spool_list.png)
+
+![Hersteller nach Buchstabe, der Hersteller der Spule ist grün umrandet](../assets/images/ui/de/fs18_spool_makers.png)
+
+Ein Beispiel: Ein Bambu-Refill mit 1000 g auf einer Sunlu-Spule mit 189 g wiegt
+1189 g. Mit den 250 g von Bambu zeigt die Karte 939 g, mit der Sunlu-Spule
+1000 g.
+
+!!! note "Nur für diese Spule"
+    Die gewählte Leerspule geht nur an die neue Spule. Filament und Hersteller
+    in deinem Backend bleiben, wie sie sind.
+
+---
+
 ## Angefangene Spule und Leergewicht
 
 Die Waage rechnet *Gewicht auf der Waage minus Leerspule*. Das Leergewicht
@@ -102,6 +142,8 @@ dann Hersteller), sonst gelten 250 g.
 Stimmt der Wert nicht, zum Beispiel bei Billigware oder einem selbst gedruckten
 Kern: Tippe auf **Update Weight**, dann **Optionen**, und wähle **Leere Spule
 wiegen** oder **Leergewicht eingeben**. Danach wählst du, wofür der Wert gilt.
+**Leerspule wählen** öffnet dieselbe Liste wie beim Anlegen; der Wert gilt dann
+nur für diese Spule.
 
 ![Gewicht-Popup, Optionen](../assets/images/ui/de/fs09_weight_options.png)
 

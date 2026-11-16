@@ -42,6 +42,26 @@ nicht neu kalibriert, hat das Gewicht danach auf neue Weise falsch.
 **TARE** setzt die Waage bei leerer Plattform auf null. Mach das, wann immer der
 Leerwert von der Null weggelaufen ist.
 
+### Leerspule abziehen
+
+Für eine Spule ohne Tag und ohne Eintrag, oder wenn du die Waage als
+Küchenwaage nutzt: **TARE gedrückt halten**. Es öffnet sich dieselbe Liste wie
+beim [Anlegen](first-spools.md#leerspule-beim-anlegen-wahlen), oben steht
+**Kein Abzug**. Wähle eine Leerspule oder gib ihr Gewicht ein.
+
+![TARE halten: welche Leerspule abgezogen wird](../assets/images/ui/de/ws_tare_list.png)
+
+Ab dann zieht die Waage dieses Gewicht von der Anzeige ab: leer zeigt sie
+zum Beispiel -189 g, mit einer Spule von 1189 g darauf 1000 g. Unter **TARE**
+steht der Abzug, hier -189. Einmal kurz **TARE** drücken setzt die Waage wieder
+auf null, und der Abzug ist weg.
+
+![Der Abzug unter TARE, die Waage zeigt das Netto](../assets/images/ui/de/ws_tare_offset.png)
+
+Der Abzug gilt nur für die Anzeige, solange keine Spule mit eigenem
+Leergewicht erkannt ist. An dein Backend geht nichts davon, und nach einem
+Neustart ist er weg.
+
 ---
 
 ## Leergewicht der Spule

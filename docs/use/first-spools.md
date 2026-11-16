@@ -89,6 +89,44 @@ spools with several tags is under [NFC tags](tags.md).
 
 ---
 
+## Choosing the empty spool when you add a spool
+
+A refill on another maker's spool, respooled filament, a printed spool: then
+the empty weight from your backend is wrong. The card that adds a spool has
+**Options** between **Create** and **Cancel**, and so does the card for a copy.
+
+![Options on the card, with the chosen empty spool under it](../assets/images/ui/en/fs15_card_options.png)
+
+Under **Options** you set the **price** and the **empty spool** of the new
+spool. If the filament has no density, **Density** is there too. **Done** takes
+you back to the card.
+
+![The Options popup](../assets/images/ui/en/fs16_options.png)
+
+**Empty spool** opens the list:
+
+- **Automatic**: the empty weight from your backend, as before
+- the two you picked **last**
+- **My spools**: your own, set up on the web page
+  [Empty spools](web.md#empty-spools)
+- **From the server**: your backend's makers with an empty weight, for
+  BamBuddy its spool catalog
+- **Makers**: every spool of SpoolmanDB, built in, by first letter
+- **Type in**: the weight on the keypad
+
+![Which empty spool?](../assets/images/ui/en/fs17_spool_list.png)
+
+![Makers by letter, the spool's maker has a green frame](../assets/images/ui/en/fs18_spool_makers.png)
+
+An example: a 1000 g Bambu refill on a 189 g Sunlu spool weighs 1189 g. With
+Bambu's 250 g the card shows 939 g, with the Sunlu spool 1000 g.
+
+!!! note "This spool only"
+    The chosen empty spool goes to the new spool only. The filament and the
+    maker in your backend stay as they are.
+
+---
+
 ## A part-used spool and the empty weight
 
 The scale works out *weight on the scale minus the empty spool*. The empty
@@ -98,6 +136,8 @@ otherwise 250 g applies.
 If the value is wrong, for example on cheap filament or a printed core, tap
 **Update Weight**, then **Options**, and choose **Weigh the empty spool** or
 **Enter the empty weight**. Then you pick what the value applies to.
+**Pick the empty spool** opens the same list as when you add a spool; the
+value then applies to this spool only.
 
 ![Weight popup, options](../assets/images/ui/en/fs09_weight_options.png)
 
