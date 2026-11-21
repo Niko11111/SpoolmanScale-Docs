@@ -19,9 +19,12 @@ reset input, so the reset never worked on those scales.
 
 Solder the wire from pin 7 to **RSTPDN**, the last pin of the labelled 10-pin
 row (AUX1, AUX2, DBGRXD, DBGTXD, INT0, INT1, SIGCLK, SIGOUT, SIGIN, RSTPDN). With
-the board lying as in the photo, it is the bottom one.
+the board lying as in the photo, it is the top one.
 
-![PN532 from the back: the orange wire on RSTPDN](../assets/images/pn532_rstpdn.jpg){ width="400" }
+![PN532 from the back: the orange wire on RSTPDN](../assets/images/pn532_back_wired.jpg){ width="400" }
+
+The wire colour depends on the maker and the plug. What counts is pin 7 on
+the display and the RSTPDN label on the PN532.
 
 ## Checking
 

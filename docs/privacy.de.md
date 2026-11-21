@@ -38,17 +38,10 @@ Für den passenden Shop liest die Seite außerdem die Zeitzone und die Sprache
 deines Browsers. Auch das geschieht nur in deinem Browser, es wird nichts
 übertragen.
 
-## Eingebettete Inhalte
-
-Die [Bauanleitung](build/index.md) bettet in Schritt 4 einen interaktiven
-Schaltplan von Cirkit Designer ein. Beim Aufruf dieser Seite lädt dein Browser ihn direkt
-von app.cirkitdesigner.com, und dabei erfährt der Anbieter deine IP-Adresse.
-Es gilt die [Datenschutzerklärung von Cirkit Designer](https://www.cirkitdesigner.com/privacy-policy.html).
-
 ## Links zu anderen Seiten
 
-Links führen unter anderem zu GitHub, Discord, Ko-fi, MakerWorld, AliExpress und
-Amazon. Erst wenn du einen anklickst, verlässt du diese Seite, und dort gilt der
+Links führen unter anderem zu GitHub, Discord, Ko-fi, MakerWorld, AliExpress,
+Amazon und Cirkit Designer. Erst wenn du einen anklickst, verlässt du diese Seite, und dort gilt der
 Datenschutz des jeweiligen Anbieters.
 
 ## Deine Rechte

@@ -125,22 +125,22 @@ of today's reader.
 ## Which converter: NAU7802 or HX711 { #adc }
 
 The converter reads the tiny signal of the load cell. The scale uses the
-**NAU7802**. Most cells ship with the cheaper **HX711**, and we plan to support
-it in an upcoming firmware (not released yet). The NAU7802 stays our
-recommendation.
+**NAU7802**. Most cells ship with the cheaper **HX711**, and from firmware 0.9.0
+the scale supports it too. The NAU7802 stays our recommendation.
 
 | | NAU7802 (used today) | HX711 |
 |---|---|---|
 | Price | higher | very cheap, comes with most cells |
 | Availability | harder to find | everywhere |
-| Connection | I2C, shares the bus with the reader | two pins of its own, no I2C |
-| Supply | 3.3 V | modules often run at 5 V, then the data line is 5 V too: needs a 3.3 V regulator to protect the ESP32 |
+| Connection | I2C, shares the bus with the reader | two pins of its own (I/O pins 5 and 6), no I2C |
+| Supply | 3.3 V | 3.3 V from the DEBUG socket, never 5 V: otherwise the data line is 5 V too, more than the ESP32 can take |
 | Noise | generally considered lower | generally considered higher |
 
 We have not measured the two against each other. The statement on noise comes
 from the data sheets and from experience reports, not from our own test. The
-HX711 is a good, cheap way in, but it needs two pins of its own (which ones is
-not decided yet) and you have to watch the supply voltage. If you want the setup we test and support first,
+HX711 is a good, cheap way in, but it hangs on two sockets: clock and data on
+I/O, power on DEBUG. The [plan with HX711](../build/index.md#4-wiring) shows
+how. If you want the setup we test and support first,
 take the NAU7802.
 
 ## A digital load cell over RS485 { #load-cell }

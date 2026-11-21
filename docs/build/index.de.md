@@ -18,7 +18,7 @@ Du hast schon eine Waage? Dann willst du eher
 ## 1. Teile bestellen, Gehäuse drucken
 
 Alles steht in der [Stückliste](bom.md): WT32-SC01 Plus, PN532, NAU7802,
-2-kg-Wägezelle, USB-C-Einbaubuchse, Schrauben, Litze. Rechne mit **60 bis 75
+2-kg-Wägezelle, USB-C-Einbaubuchse, 8-poliges Kabel, Schrauben, Litze. Rechne mit **60 bis 75
 Euro** und **6 bis 15 Tagen** Lieferzeit.
 
 Mit dem neuen EU-Zoll auf Pakete aus China kostet eine Bestellung bei
@@ -65,19 +65,17 @@ unten**. Schieb jeden kräftig bis zum Anschlag. Manche Module sind anders
 bedruckt; im Zweifel gilt die Tabelle neben dem Schalter, Spalte I2C:
 SW1 = ON, SW2 = OFF.
 
-![PN532 von vorne: der DIP-Schalter rechts unten, daneben die Tabelle HSU / I2C / SPI](../assets/images/assembly_4.jpeg){ width="400" }
+![PN532 von vorne, Lupe auf dem DIP-Schalter: Schalter 1 nach oben, Schalter 2 nach unten](../assets/images/pn532_dip_i2c.jpg){ width="400" }
 
-Das ist der häufigste Grund, warum der NFC-Leser nicht geht: Später, im
-Gehäuse, kommst du kaum noch an den Schalter.
+Das ist der häufigste Grund, warum der NFC-Leser nicht geht.
 
 ---
 
 ## 4. Verkabeln
 
-Zum Display gehört ein 7-poliges Kabel. Steck es **bündig links** in die
-8-polige I/O-Buchse. Vier Adern teilen sich PN532 und NAU7802: Jede wird zu
-einem **Y** aufgeteilt, ein Ende zu jeder Platine. Die fünfte geht nur an den
-PN532.
+Steck das **8-polige Kabel** (MX1.25, extra gekauft) in die I/O-Buchse. Vier Adern teilen
+sich PN532 und NAU7802: Jede wird zu einem **Y** aufgeteilt, ein Ende zu jeder
+Platine. Zwei weitere gehen nur an den PN532.
 
 | Kabel (Pin) | PN532 | NAU7802 |
 |---|---|---|
@@ -85,27 +83,78 @@ PN532.
 | Schwarz (2), GND | GND | GND |
 | Gelb (3), SDA | SDA | SDA |
 | Grün (4), SCL | SCL | SCL |
-| Braun (7), Reset | RSTPDN | |
+| Orange (7), Reset | RSTPDN | |
+| Violett (8), IRQ | IRQ | |
 
-- Am PN532 **von hinten** löten. RSTPDN ist der letzte Pin der beschrifteten
-  10-poligen Reihe, siehe „Fotos: Lötstellen am PN532“ weiter unten.
+- Am PN532 **von hinten** löten. Liegen die vier I2C-Pins unten, ist
+  **RSTPDN** der oberste Pin der beschrifteten Reihe und **IRQ** der zweite
+  von oben in der Reihe gegenüber. Hinten ist SDA mit „TXD“ und SCL mit „RXD“
+  beschriftet. Siehe „Fotos: Lötstellen am PN532“ weiter unten.
 - PN532 **nicht** über den STEMMA-QT-Stecker der NAU7802 versorgen: Dort
   liegen nur 3,3 V an, der PN532 braucht 5 V.
-- Pin 8 der Buchse ist heute unbelegt und für später reserviert. Willst du ihn
-  dir offenhalten, bestell ein 8-poliges Kabel gleich mit.
+- Es zählt die Pinnummer, nicht die Farbe: Andere Kabel haben andere Farben.
+- Nur das 7-polige Kabel zur Hand, das dem Display beiliegt? Geht auch: Steck
+  es **bündig links** ein, Pin 8 bleibt leer. Die Waage läuft genauso, nur
+  weckt dann nur ein aufgelegter Tag die Waage nicht aus dem Tiefschlaf.
+- Welche Buchse welches Kabel braucht:
+  [Die Stecker am Display](wiring.md#display-connectors).
 
 Ein Video vom Aufbau kommt bald.
 
-??? more "Gesamtplan zum Durchklicken (Cirkit Designer)"
-    <div style="position: relative; width: 100%; padding-top: calc(max(56.25%, 400px));">
-      <iframe src="https://app.cirkitdesigner.com/project/680d6e91-778a-40bd-a907-62be13f7a97b?view=interactive_preview" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe>
-    </div>
-    <p style="margin-top: 5px;">Interaktiv in <a href="https://app.cirkitdesigner.com/project/680d6e91-778a-40bd-a907-62be13f7a97b" target="_blank">Cirkit Designer</a>.</p>
+??? more "Plan: Standardaufbau mit NAU7802 und PN532"
+    So ist die Waage in dieser Anleitung gebaut. Rot, Schwarz, Gelb und Grün
+    gehen als Y an beide Platinen, Orange und Violett nur an den PN532. Der
+    Lautsprecher ist optional, die Firmware nutzt ihn noch nicht.
+
+    [![Plan: Display, PN532, NAU7802 und Wägezelle, Lautsprecher optional](../assets/images/wiring_plan_standard.png)](../assets/images/wiring_plan_standard.png)
+
+    Zum Vergrößern aufs Bild tippen. Zum Durchklicken:
+    [Plan in Cirkit Designer](https://app.cirkitdesigner.com/project/730ee497-7a62-4173-951a-9841e5a05e96){ target="_blank" }.
+
+??? more "Plan: mit HX711 statt NAU7802 (ab Firmware 0.9.0)"
+    Der HX711 bekommt seinen Strom vom **DEBUG-Anschluss**: 3,3 V an Pin 2,
+    GND an Pin 7. Takt und Daten kommen von I/O Pin 5 und 6. **Nie an 5 V**,
+    sonst liegen am Datenpin mehr Volt an, als der ESP32 verträgt. Vorsicht:
+    Im mitgelieferten 7-poligen Kabel ist dort Schwarz 3,3 V und Braun GND.
+    Die übrigen fünf DEBUG-Adern einzeln isolieren.
+
+    [![Plan: Display, PN532, HX711 und Wägezelle, Lautsprecher optional](../assets/images/wiring_plan_hx711.png)](../assets/images/wiring_plan_hx711.png)
+
+    Zum Durchklicken:
+    [Plan in Cirkit Designer](https://app.cirkitdesigner.com/project/9326364b-b8a3-4911-b561-a76bcce5bca0){ target="_blank" }.
+
+    *Gilt ab Firmware 0.9.0. Ältere Versionen kennen den HX711 nicht.*
+
+??? more "Plan: mit PN7160 statt PN532 (ab Firmware 0.9.0)"
+    Das Modul bekommt VDD (3,3 V) vom **DEBUG-Anschluss Pin 2** und VANT (5 V)
+    von I/O Pin 1. Orange geht an VEN, Violett an IRQ. Es braucht das
+    8-polige Kabel: Ohne IRQ an Pin 8 läuft der PN7160 nicht. Die Farben am
+    Modulstecker weichen ab: nach Beschriftung anschließen. Die übrigen
+    DEBUG-Adern einzeln isolieren. Der Lautsprecher
+    ist auch hier optional.
+
+    Fortgeschrittene können SDA, SCL, 3,3 V und GND auch am freien
+    STEMMA-QT-Stecker der NAU7802 abgreifen, dann gehen vom I/O nur noch VANT,
+    VEN und IRQ zum Modul. **Vorher messen:** Dort müssen 3,3 V anliegen, bei
+    5 V wird der PN7160 beschädigt.
+
+    [![Plan: Display, PN7160-Modul, NAU7802 und Wägezelle](../assets/images/wiring_plan_pn7160.png)](../assets/images/wiring_plan_pn7160.png)
+
+    Zum Durchklicken:
+    [Plan in Cirkit Designer](https://app.cirkitdesigner.com/project/1a4b242a-5a8b-4db9-ada5-ceace6fd8372){ target="_blank" }.
+
+    *Gilt ab Firmware 0.9.0. Ältere Versionen kennen den PN7160 nicht.*
 
 ??? more "Fotos: Lötstellen am PN532 und die I/O-Buchse am Display"
-    ![PN532 von hinten: der orange Draht auf RSTPDN](../assets/images/pn532_rstpdn.jpg){ width="400" }
+    **Farben nur als Anhaltspunkt:** Je nach Hersteller und Stecker sind die
+    Adern anders gefärbt. Am Ende müssen Pinnummer und Beschriftung genau
+    übereinstimmen.
 
-    ![Die I/O-Buchse auf der Rückseite des Displays, links neben DEBUG](../assets/images/io_plug.jpg){ width="400" }
+    ![PN532 von hinten: orange auf RSTPDN, violett auf IRQ](../assets/images/pn532_back_wired.jpg){ width="400" }
+
+    ![PN532 von vorne: dieselben Adern, IRQ ist links oben beschriftet](../assets/images/pn532_front_wired.jpg){ width="400" }
+
+    ![Die I/O-Buchse links neben DEBUG mit dem 8-poligen Kabel, Pin 1 (rot) links](../assets/images/io_plug_8pin.jpg){ width="400" }
 
     Reihenfolge im Gehäuse:
 
@@ -144,18 +193,15 @@ Ein Video vom Aufbau kommt bald.
     *Zeichnung: mithkr. Antippen zum Vergrößern.* Anders als in der
     Bauanleitung:
 
-    - **Weißer Draht an IRQ des PN532:** Lot ihn gern schon an den PN532,
-      aber schließ ihn noch **nicht** ans Display an. An welchen Pin er später
-      kommt, steht noch nicht fest.
-    - **Farben:** ein 8-poliges Kabel, darin ist Reset (Pin 7) orange statt
-      braun. Es zählt die Pinnummer.
+    - **IRQ an Pin 6 (weiß):** Richtig ist Pin 8, wie in der Tabelle oben.
     - **USB-C rechts:** eine andere Lösung als die Buchse aus der Stückliste.
 
 ??? more "Mit Steckern: Teile später tauschen"
     Ganz ohne Löten geht es nicht: Der PN532 hat keinen Stecker, ein 5-poliges
     JST-SH-Pigtail lötest du an ihn an, und die Adern vom Display verbindest du
-    mit den Pigtails. Danach lassen sich PN532 und NAU7802 (über ihren
-    STEMMA-QT-Stecker) abziehen und tauschen. Der Stecker passt durch die
+    mit den Pigtails. IRQ (Pin 8) hat im 5-poligen Stecker keinen Platz und
+    bekommt eine eigene Ader daneben. Danach lassen sich PN532 und NAU7802
+    (über ihren STEMMA-QT-Stecker) abziehen und tauschen. Der Stecker passt durch die
     Öffnung der PN532-Halterung. Kabel aus anderen Shops haben eigene Farben
     und eine eigene Pinreihenfolge: Richte dich nach dem Signal, siehe
     [Pinreihenfolge der Stecker](wiring.md#connector-pin-order).

@@ -20,9 +20,12 @@ Reset-Eingang. Der Reset hat an diesen Waagen also nie gewirkt.
 
 Löte den Draht von Pin 7 auf **RSTPDN**, den letzten Pin der beschrifteten
 10-poligen Reihe (AUX1, AUX2, DBGRXD, DBGTXD, INT0, INT1, SIGCLK, SIGOUT, SIGIN,
-RSTPDN). Liegt die Platine wie auf dem Foto, ist es der unterste.
+RSTPDN). Liegt die Platine wie auf dem Foto, ist es der oberste.
 
-![PN532 von hinten: der orange Draht auf RSTPDN](../assets/images/pn532_rstpdn.jpg){ width="400" }
+![PN532 von hinten: der orange Draht auf RSTPDN](../assets/images/pn532_back_wired.jpg){ width="400" }
+
+Die Aderfarbe hängt von Hersteller und Stecker ab. Entscheidend sind Pin 7
+am Display und die Beschriftung RSTPDN am PN532.
 
 ## Prüfen
 

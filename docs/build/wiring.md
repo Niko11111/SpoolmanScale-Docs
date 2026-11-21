@@ -5,10 +5,36 @@ in the [build guide, step 4](index.md#4-wiring).
 
 ---
 
+## The connectors on the display { #display-connectors }
+
+All three sockets are **MX1.25**: 1.25 mm pitch, compatible with Molex
+PicoBlade. Cables for JST GH have the same pitch but do not fit.
+
+| Socket | Pins | Cable |
+|---|---|---|
+| **I/O** | 8 | 8-pin MX1.25 cable, **buy separately** |
+| **DEBUG** | 7 | the 7-pin cable that comes with the display |
+| **SPK** | 2 | 2-pin MX1.25 cable, only for the optional speaker (no function yet) |
+
+- You need DEBUG only with the HX711 or the PN7160: they take their 3.3 V
+  from there.
+- **Insulate every unused DEBUG wire** or cut it short: pin 1 carries 5 V,
+  and EN or BOOT touching GND stops the scale.
+- In the 7-pin cable that comes with the display, on DEBUG **black is 3.3 V
+  and brown is GND**. With other cables, the pin number counts.
+- **With the HX711 and the PN532 you can do without the 8-pin cable:** cut
+  the supplied one in the middle, plug one half flush to the left into I/O and
+  the other into DEBUG. Pin 8 (IRQ) is then missing, and a tag put on the
+  scale does not wake it from deep sleep. It works, but it is not
+  elegant. The PN7160 always needs pin 8.
+
+---
+
 ## The I/O socket
 
-The 7-pin cable from the display goes **flush to the left** into the 8-pin
-socket. The PN532 and the NAU7802 hang **in parallel** on the same four wires.
+The 8-pin cable fills the socket completely. The 7-pin cable that comes with
+the display goes in **flush to the left**, leaving pin 8 empty. The PN532 and
+the NAU7802 hang **in parallel** on the same four wires.
 
 | Pin | Colour | Signal | PN532 | NAU7802 |
 |---|---|---|---|---|
@@ -18,15 +44,17 @@ socket. The PN532 and the NAU7802 hang **in parallel** on the same four wires.
 | **4** | Green | GPIO11 (SCL) | SCL | SCL |
 | **5** | Blue | GPIO12 | | |
 | **6** | White | GPIO13 | | |
-| **7** | Brown | GPIO14 (reset) | RSTPDN | |
-| **8** | not in the cable | GPIO21 | free for later | |
+| **7** | Orange | GPIO14 (reset) | RSTPDN | |
+| **8** | Violet | GPIO21 (IRQ) | IRQ | |
 
-The colours are those of the supplied cable. With other cables, the pin number
+Pins 5 and 6 are used only by the HX711 (SCK and DT, firmware 0.9.0
+onwards). The colours are those of the 8-pin cable in the photos. In the display's 7-pin
+cable pin 7 is brown and pin 8 is missing. With other cables, the pin number
 is what counts.
 
 ??? more "Overall plan as text"
     ```
-      WT32-SC01 Plus I/O (pins 1-7)
+      WT32-SC01 Plus I/O (pins 1-8)
       ┌─────────────────────────────────────────┐
       │ Pin 1 (5V)   ───────┬─────────────────── PN532 VCC
       │                     └─────────────────── NAU7802 VIN
@@ -37,6 +65,7 @@ is what counts.
       │ Pin 4 (SCL)  ───────┬─────────────────── PN532 SCL
       │                     └─────────────────── NAU7802 SCL
       │ Pin 7 (RST)  ─────────────────────────── PN532 RSTPDN
+      │ Pin 8 (IRQ)  ─────────────────────────── PN532 IRQ
       └─────────────────────────────────────────┘
 
                                     NAU7802 screw terminals
@@ -55,16 +84,25 @@ is what counts.
 - **Switches to I2C:** switch 1 up (ON), switch 2 down. When in doubt, the
   table next to the switch decides, column I2C.
 - **Solder from the back**, there is no room at the front inside the case.
+  On the back, SDA is printed TXD and SCL is printed RXD.
 - **Reset to RSTPDN**, the last pin of the labelled 10-pin row. Built before
   September 2026? See
   [Retrofitting the PN532 reset](../help/pn532-reset.md).
+- **IRQ to pin 8**: in the unlabelled row opposite, the second pin from the
+  top with the I2C pins at the bottom. At the front it is labelled "IRQ".
 - **5 V straight from pin 1**, never through the NAU7802's STEMMA QT connector
   (3.3 V only).
 
-??? more "Photos: switches at the front, reset at the back"
-    ![PN532 from the front: the DIP switch at the bottom right, next to the HSU / I2C / SPI table](../assets/images/assembly_4.jpeg){ width="400" }
+??? more "Photos: switches at the front, reset and IRQ at the back"
+    **Colours are only a guide:** depending on the maker and the plug, your
+    wires may be coloured differently. In the end, pin number and label must
+    match exactly.
 
-    ![PN532 from the back: the orange wire on RSTPDN](../assets/images/pn532_rstpdn.jpg){ width="400" }
+    ![PN532 from the front, magnified DIP switch: switch 1 up, switch 2 down](../assets/images/pn532_dip_i2c.jpg){ width="400" }
+
+    ![PN532 from the back: orange on RSTPDN, violet on IRQ](../assets/images/pn532_back_wired.jpg){ width="400" }
+
+    ![PN532 from the front: the same wires, IRQ is labelled at the top left](../assets/images/pn532_front_wired.jpg){ width="400" }
 
 ---
 
@@ -98,7 +136,10 @@ often a different order: check wire by wire, by signal.
     | 2 | Red | 5V | 1 (red) |
     | 3 | Yellow | SDA | 3 (yellow) |
     | 4 | White | SCL | 4 (green) |
-    | 5 | Orange | **RSTPDN** | 7 (brown) |
+    | 5 | Orange | **RSTPDN** | 7 (orange) |
+
+    IRQ has no room in the 5-pin plug: a wire of its own from the IRQ pin to
+    pin 8 (violet).
 
 ??? more "NAU7802, STEMMA QT, JST SH 1.0 mm, 4-pin"
 

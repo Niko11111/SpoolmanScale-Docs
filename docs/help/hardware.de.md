@@ -130,21 +130,22 @@ ein Mehrfaches des heutigen Readers.
 
 Der Wandler liest das winzige Signal der Wägezelle. Die Waage nutzt den
 **NAU7802**. Die meisten Zellen werden mit dem billigeren **HX711** geliefert, und
-wir planen, ihn in einer kommenden Firmware zu unterstützen (noch nicht
-veröffentlicht). Unsere Empfehlung bleibt der NAU7802.
+ab Firmware 0.9.0 unterstützt die Waage ihn ebenfalls. Unsere Empfehlung bleibt
+der NAU7802.
 
 | | NAU7802 (heute) | HX711 |
 |---|---|---|
 | Preis | höher | sehr günstig, liegt den meisten Zellen bei |
 | Verfügbarkeit | schwerer zu finden | überall |
-| Anschluss | I2C, teilt sich den Bus mit dem Reader | zwei eigene Pins, kein I2C |
-| Versorgung | 3,3 V | Module laufen oft mit 5 V, dann liegt auch die Datenleitung auf 5 V: braucht einen 3,3-V-Regler zum Schutz des ESP32 |
+| Anschluss | I2C, teilt sich den Bus mit dem Reader | zwei eigene Pins (I/O Pin 5 und 6), kein I2C |
+| Versorgung | 3,3 V | 3,3 V vom DEBUG-Anschluss, nie 5 V: sonst liegt auch die Datenleitung auf 5 V, mehr als der ESP32 verträgt |
 | Rauschen | gilt allgemein als geringer | gilt allgemein als höher |
 
 Wir haben beide nicht gegeneinander gemessen. Die Aussage zum Rauschen stammt aus
 den Datenblättern und aus Erfahrungsberichten, nicht aus einem eigenen Test. Der
-HX711 ist ein guter, günstiger Einstieg, aber er braucht zwei eigene Pins (welche,
-ist noch nicht entschieden), und du musst auf die Versorgungsspannung achten. Wenn du das Setup willst, das wir
+HX711 ist ein guter, günstiger Einstieg, aber er hängt an zwei Steckern: Takt und
+Daten an I/O, Strom an DEBUG. Wie, zeigt der
+[Plan mit HX711](../build/index.md#4-verkabeln). Wenn du das Setup willst, das wir
 zuerst testen und unterstützen, nimm den NAU7802.
 
 ## Eine digitale Wägezelle über RS485 { #load-cell }

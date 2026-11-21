@@ -17,7 +17,7 @@ Already have a scale? You probably want
 ## 1. Order the parts, print the case
 
 Everything is in the [bill of materials](bom.md): WT32-SC01 Plus, PN532,
-NAU7802, 2 kg load cell, USB-C panel mount, screws, wire. Plan on **€60 to
+NAU7802, 2 kg load cell, USB-C panel mount, 8-pin cable, screws, wire. Plan on **€60 to
 €75** and **6 to 15 days** of shipping.
 
 If you order from the EU, the new EU duty on parcels from China brings an
@@ -63,18 +63,17 @@ On the front of the PN532 sits a small black double switch. Set it to I2C
 firmly all the way. Some modules are printed differently; when in doubt, the
 table next to the switch decides, column I2C: SW1 = ON, SW2 = OFF.
 
-![PN532 from the front: the DIP switch at the bottom right, next to the HSU / I2C / SPI table](../assets/images/assembly_4.jpeg){ width="400" }
+![PN532 from the front, magnified DIP switch: switch 1 up, switch 2 down](../assets/images/pn532_dip_i2c.jpg){ width="400" }
 
-This is the most common reason the NFC reader does not work: later, inside
-the case, you can hardly reach the switch.
+This is the most common reason the NFC reader does not work.
 
 ---
 
 ## 4. Wiring
 
-The display comes with a 7-pin cable. Plug it **flush to the left** into the
-8-pin I/O socket. Four wires are shared by the PN532 and the NAU7802: split
-each one into a **Y**, one end to each board. The fifth goes to the PN532 only.
+Plug the **8-pin cable** (MX1.25, bought separately) into the I/O socket. Four wires are shared by
+the PN532 and the NAU7802: split each one into a **Y**, one end to each board.
+Two more go to the PN532 only.
 
 | Cable (pin) | PN532 | NAU7802 |
 |---|---|---|
@@ -82,27 +81,77 @@ each one into a **Y**, one end to each board. The fifth goes to the PN532 only.
 | Black (2), GND | GND | GND |
 | Yellow (3), SDA | SDA | SDA |
 | Green (4), SCL | SCL | SCL |
-| Brown (7), reset | RSTPDN | |
+| Orange (7), reset | RSTPDN | |
+| Violet (8), IRQ | IRQ | |
 
-- Solder the PN532 **from the back**. RSTPDN is the last pin of the labelled
-  10-pin row, see "Photos: solder joints on the PN532" further down.
+- Solder the PN532 **from the back**. With the four I2C pins at the bottom,
+  **RSTPDN** is the top pin of the labelled row and **IRQ** the second from
+  the top in the row opposite. On the back, SDA is printed TXD and SCL RXD.
+  See "Photos: solder joints on the PN532" further down.
 - Do **not** power the PN532 through the NAU7802's STEMMA QT connector: it
   only carries 3.3 V, the PN532 needs 5 V.
-- Pin 8 of the socket is unused today and reserved for later. To keep that
-  option open, order an 8-pin cable along with the rest.
+- The pin number counts, not the colour: other cables have other colours.
+- Only have the 7-pin cable that comes with the display? That works too: plug
+  it in **flush to the left**, pin 8 stays empty. The scale works the same,
+  only a tag put on the scale does not wake it from deep sleep.
+- Which socket takes which cable:
+  [the connectors on the display](wiring.md#display-connectors).
 
 A build video is coming soon.
 
-??? more "Overall plan to click through (Cirkit Designer)"
-    <div style="position: relative; width: 100%; padding-top: calc(max(56.25%, 400px));">
-      <iframe src="https://app.cirkitdesigner.com/project/680d6e91-778a-40bd-a907-62be13f7a97b?view=interactive_preview" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe>
-    </div>
-    <p style="margin-top: 5px;">Interactive in <a href="https://app.cirkitdesigner.com/project/680d6e91-778a-40bd-a907-62be13f7a97b" target="_blank">Cirkit Designer</a>.</p>
+??? more "Plan: standard build with NAU7802 and PN532"
+    This is how the scale in this guide is built. Red, black, yellow and green
+    split into a Y to both boards, orange and violet go to the PN532 only. The
+    speaker is optional, the firmware does not use it yet.
+
+    [![Plan: display, PN532, NAU7802 and load cell, speaker optional](../assets/images/wiring_plan_standard.png)](../assets/images/wiring_plan_standard.png)
+
+    Tap the image to enlarge it. To click through:
+    [plan in Cirkit Designer](https://app.cirkitdesigner.com/project/730ee497-7a62-4173-951a-9841e5a05e96){ target="_blank" }.
+
+??? more "Plan: with HX711 instead of NAU7802 (firmware 0.9.0 onwards)"
+    The HX711 takes its power from the **DEBUG socket**: 3.3 V on pin 2, GND on
+    pin 7. Clock and data come from I/O pins 5 and 6. **Never on 5 V**, or the
+    data pin puts more volts on the ESP32 than it can take. Careful: in the
+    7-pin cable that comes with the display, black is 3.3 V and brown is GND
+    there. Insulate the other five DEBUG wires one by one.
+
+    [![Plan: display, PN532, HX711 and load cell, speaker optional](../assets/images/wiring_plan_hx711.png)](../assets/images/wiring_plan_hx711.png)
+
+    To click through:
+    [plan in Cirkit Designer](https://app.cirkitdesigner.com/project/9326364b-b8a3-4911-b561-a76bcce5bca0){ target="_blank" }.
+
+    *Firmware 0.9.0 onwards. Older versions do not know the HX711.*
+
+??? more "Plan: with PN7160 instead of PN532 (firmware 0.9.0 onwards)"
+    The module takes VDD (3.3 V) from **DEBUG pin 2** and VANT (5 V) from I/O
+    pin 1. Orange goes to VEN, violet to IRQ. It needs the 8-pin cable: the
+    PN7160 does not run without IRQ on pin 8. The colours on the module's plug
+    differ: connect by the labels. Insulate the other DEBUG wires one by one.
+    The speaker is optional here too.
+
+    Advanced builders can also take SDA, SCL, 3.3 V and GND from the free
+    STEMMA QT connector of the NAU7802; then only VANT, VEN and IRQ run from
+    I/O to the module. **Measure first:** it must read 3.3 V there, 5 V damages
+    the PN7160.
+
+    [![Plan: display, PN7160 module, NAU7802 and load cell](../assets/images/wiring_plan_pn7160.png)](../assets/images/wiring_plan_pn7160.png)
+
+    To click through:
+    [plan in Cirkit Designer](https://app.cirkitdesigner.com/project/1a4b242a-5a8b-4db9-ada5-ceace6fd8372){ target="_blank" }.
+
+    *Firmware 0.9.0 onwards. Older versions do not know the PN7160.*
 
 ??? more "Photos: solder joints on the PN532 and the I/O socket on the display"
-    ![PN532 from the back: the orange wire on RSTPDN](../assets/images/pn532_rstpdn.jpg){ width="400" }
+    **Colours are only a guide:** depending on the maker and the plug, your
+    wires may be coloured differently. In the end, pin number and label must
+    match exactly.
 
-    ![The I/O socket on the back of the display, left of DEBUG](../assets/images/io_plug.jpg){ width="400" }
+    ![PN532 from the back: orange on RSTPDN, violet on IRQ](../assets/images/pn532_back_wired.jpg){ width="400" }
+
+    ![PN532 from the front: the same wires, IRQ is labelled at the top left](../assets/images/pn532_front_wired.jpg){ width="400" }
+
+    ![The I/O socket left of DEBUG with the 8-pin cable, pin 1 (red) on the left](../assets/images/io_plug_8pin.jpg){ width="400" }
 
     Order inside the case:
 
@@ -140,19 +189,16 @@ A build video is coming soon.
 
     *Drawing: mithkr. Tap to enlarge.* Different from the build guide:
 
-    - **White wire to IRQ on the PN532:** feel free to solder it to the PN532
-      already, but do **not** connect it to the display yet. Which pin it will
-      go to is not settled.
-    - **Colours:** an 8-pin cable, in which reset (pin 7) is orange instead of
-      brown. The pin number is what counts.
+    - **IRQ on pin 6 (white):** the right pin is 8, as in the table above.
     - **USB-C on the right:** a different solution from the panel mount in
       the bill of materials.
 
 ??? more "With plugs: swap parts later"
     It does not work entirely without soldering: the PN532 has no connector,
     so you solder a 5-pin JST SH pigtail onto it and join the wires from the
-    display to the pigtails. After that, the PN532 and the NAU7802 (through its
-    STEMMA QT connector) can be unplugged and swapped. The plug fits through
+    display to the pigtails. IRQ (pin 8) has no room in the 5-pin plug and
+    gets a wire of its own next to it. After that, the PN532 and the NAU7802
+    (through its STEMMA QT connector) can be unplugged and swapped. The plug fits through
     the opening of the PN532 mount. Cables from other shops have their own colours and pin
     order: go by the signal, see
     [Connector pin order](wiring.md#connector-pin-order).

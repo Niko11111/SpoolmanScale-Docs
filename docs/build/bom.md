@@ -20,8 +20,9 @@ Everything you need for one scale. How the parts come together is in the
 The pigtails and STEMMA QT cables are only needed if the PN532 and the NAU7802
 should be removable later. You still solder, see
 [build guide, step 4](index.md#4-wiring). The socket on the
-display has 8 pins, the supplied cable only 7. Pin 8 is free for a later
-extension; to keep that open, order an 8-pin cable along with the rest.
+display has 8 pins, the supplied cable only 7. Order an **8-pin cable**
+(MX1.25) along with the rest: over pin 8 a tag put on the scale wakes it
+from deep sleep (firmware 0.9.0 onwards). With the 7-pin cable the scale works too, just without that line.
 
 Prefer one cart? A community member put together an AliExpress list of parts
 that also work well:
@@ -34,7 +35,7 @@ Why exactly these parts and not a HX711 or a bigger display:
 
 ## Other material
 
-- Thin wire in 5 colours (black, red, yellow, white, green, about 30 to 40 cm each)
+- Thin wire in 6 colours (black, red, yellow, green, orange, violet, about 30 to 40 cm each)
 - Screws, what each one is for is under [Assembly](assembly.md#screws):
 
 | Screw | Count |

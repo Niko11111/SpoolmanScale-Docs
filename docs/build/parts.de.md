@@ -31,9 +31,9 @@ Rechner und Anzeige auf einer Platine.
 | PSRAM | Quad (QSPI) |
 | Externer I2C | SDA `GPIO10`, SCL `GPIO11` |
 
-Beide externen Module hängen an der **I/O-Buchse**, einer 8-poligen Buchse, in
-die das mitgelieferte 7-polige Kabel **bündig links** gehört. Ein Pin daneben,
-und beide Module sind stromlos. Die Waage meldet das als
+Beide externen Module hängen an der **I/O-Buchse**, einer 8-poligen Buchse. Ein
+8-poliges Kabel füllt sie ganz. Das mitgelieferte 7-polige gehört **bündig
+links** hinein: Ein Pin daneben, und beide Module sind stromlos. Die Waage meldet das als
 [Kein Modul am I2C-Bus](../help/index.md#kein-modul-am-i2c-bus).
 
 ---
@@ -48,7 +48,7 @@ Liest und beschreibt NFC-Tags.
 | I2C-Adresse | `0x24` |
 | Frequenz | 13,56 MHz |
 | Protokoll | ISO 14443A |
-| Pins | SDA `GPIO10`, SCL `GPIO11`, RST `GPIO14` (Pin 7, braun), siehe [Verkabelung](wiring.md) |
+| Pins | SDA `GPIO10`, SCL `GPIO11`, RST `GPIO14` (Pin 7), IRQ `GPIO21` (Pin 8), siehe [Verkabelung](wiring.md) |
 
 - **DIP-Schalter auf I2C**: SW1 = ON, SW2 = OFF. In der HSU- oder
   SPI-Stellung meldet er sich auf dem I2C-Bus gar nicht. Fotos in der

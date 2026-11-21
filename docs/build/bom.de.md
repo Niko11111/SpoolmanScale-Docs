@@ -20,9 +20,9 @@ der [Bauanleitung](index.md).
 Die Pigtails und STEMMA-QT-Kabel brauchst du nur, wenn PN532 und NAU7802
 später abziehbar sein sollen. Gelötet wird trotzdem, siehe
 [Bauanleitung, Schritt 4](index.md#4-verkabeln). Die Buchse am
-Display hat 8 Pins, das mitgelieferte Kabel nur 7. Pin 8 ist für eine spätere
-Erweiterung frei; willst du dir das offenhalten, bestell ein 8-poliges Kabel
-gleich mit.
+Display hat 8 Pins, das mitgelieferte Kabel nur 7. Bestell ein **8-poliges
+Kabel** (MX1.25) mit: Über Pin 8 weckt ein aufgelegter Tag die Waage aus dem Tiefschlaf (ab Firmware 0.9.0).
+Mit dem 7-poligen läuft die Waage auch, nur ohne diese Leitung.
 
 Lieber alles in einem Warenkorb? Ein Nutzer aus der Community hat eine
 AliExpress-Liste mit Teilen zusammengestellt, die ebenfalls gut funktionieren:
@@ -35,7 +35,7 @@ Warum genau diese Teile und kein HX711 oder größeres Display:
 
 ## Weiteres Material
 
-- Dünne Litze in 5 Farben (schwarz, rot, gelb, weiß, grün, je etwa 30 bis 40 cm)
+- Dünne Litze in 6 Farben (schwarz, rot, gelb, grün, orange, violett, je etwa 30 bis 40 cm)
 - Schrauben, wofür welche ist steht unter [Zusammenbau](assembly.md#schrauben):
 
 | Schraube | Anzahl |

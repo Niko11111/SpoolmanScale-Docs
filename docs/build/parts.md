@@ -31,9 +31,9 @@ The brain and the display in one board.
 | PSRAM | Quad (QSPI) |
 | External I2C | SDA `GPIO10`, SCL `GPIO11` |
 
-Both external modules hang off the **I/O connector**, an 8 pin socket into which
-the supplied 7 pin cable goes **flush to the left**. Getting that one pin wrong
-leaves both modules unpowered, which the scale reports as
+Both external modules hang off the **I/O connector**, an 8 pin socket. An 8 pin
+cable fills it completely. The supplied 7 pin cable goes in **flush to the
+left**: getting that one pin wrong leaves both modules unpowered, which the scale reports as
 [Nothing on the I2C bus](../help/index.md#nothing-on-the-i2c-bus).
 
 ---
@@ -48,7 +48,7 @@ Reads and writes NFC tags.
 | I2C address | `0x24` |
 | Frequency | 13.56 MHz |
 | Protocol | ISO 14443A |
-| Pins | SDA `GPIO10`, SCL `GPIO11`, RST `GPIO14` (pin 7, brown), see [Wiring](wiring.md) |
+| Pins | SDA `GPIO10`, SCL `GPIO11`, RST `GPIO14` (pin 7), IRQ `GPIO21` (pin 8), see [Wiring](wiring.md) |
 
 - **DIP switches to I2C**: SW1 = ON, SW2 = OFF. In HSU or SPI mode it does
   not answer on the I2C bus at all. Photos in the

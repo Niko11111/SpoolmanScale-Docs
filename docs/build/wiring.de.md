@@ -5,10 +5,35 @@ Zeichnung steht in der [Bauanleitung, Schritt 4](index.md#4-verkabeln).
 
 ---
 
+## Die Stecker am Display { #display-connectors }
+
+Alle drei Buchsen sind **MX1.25**: 1,25 mm Raster, kompatibel mit Molex
+PicoBlade. Kabel für JST GH haben dasselbe Raster, passen aber nicht.
+
+| Buchse | Pole | Kabel |
+|---|---|---|
+| **I/O** | 8 | 8-poliges MX1.25-Kabel, **extra kaufen** |
+| **DEBUG** | 7 | das 7-polige aus dem Lieferumfang |
+| **SPK** | 2 | 2-poliges MX1.25-Kabel, nur für den optionalen Lautsprecher (noch ohne Funktion) |
+
+- DEBUG brauchst du nur mit HX711 oder PN7160: Dort holen sie ihre 3,3 V.
+- **Unbenutzte DEBUG-Adern einzeln isolieren** oder kurz abschneiden: Pin 1
+  führt 5 V, und EN oder BOOT an GND legen die Waage lahm.
+- Im mitgelieferten 7-poligen Kabel ist in DEBUG **Schwarz 3,3 V und Braun
+  GND**. Bei anderen Kabeln zählt die Pinnummer.
+- **Mit HX711 und PN532 geht es auch ohne 8-poliges Kabel:** Schneid das
+  mitgelieferte in der Mitte durch, steck eine Hälfte bündig links in I/O und
+  die andere in DEBUG. Dann fehlt Pin 8 (IRQ), und ein aufgelegter Tag weckt
+  die Waage nicht aus dem Tiefschlaf. Das läuft, elegant ist es
+  nicht. Der PN7160 braucht Pin 8 immer.
+
+---
+
 ## Die I/O-Buchse
 
-Das 7-polige Kabel vom Display gehört **bündig links** in die 8-polige Buchse.
-PN532 und NAU7802 hängen **parallel** an denselben vier Adern.
+Das 8-polige Kabel füllt die Buchse ganz. Das 7-polige, das dem Display
+beiliegt, gehört **bündig links** hinein, dann bleibt Pin 8 leer. PN532 und
+NAU7802 hängen **parallel** an denselben vier Adern.
 
 | Pin | Farbe | Signal | PN532 | NAU7802 |
 |---|---|---|---|---|
@@ -18,15 +43,17 @@ PN532 und NAU7802 hängen **parallel** an denselben vier Adern.
 | **4** | Grün | GPIO11 (SCL) | SCL | SCL |
 | **5** | Blau | GPIO12 | | |
 | **6** | Weiß | GPIO13 | | |
-| **7** | Braun | GPIO14 (Reset) | RSTPDN | |
-| **8** | nicht im Kabel | GPIO21 | für später frei | |
+| **7** | Orange | GPIO14 (Reset) | RSTPDN | |
+| **8** | Violett | GPIO21 (IRQ) | IRQ | |
 
-Die Farben gelten für das mitgelieferte Kabel. Bei anderen Kabeln zählt die
+Pin 5 und 6 nutzt nur der HX711 (SCK und DT, ab Firmware 0.9.0). Die Farben
+gelten für das 8-polige Kabel auf den Fotos. Im 7-poligen Kabel des
+Displays ist Pin 7 braun, und Pin 8 fehlt. Bei anderen Kabeln zählt die
 Pinnummer.
 
 ??? more "Gesamtplan als Text"
     ```
-      WT32-SC01 Plus I/O (Pins 1-7)
+      WT32-SC01 Plus I/O (Pins 1-8)
       ┌─────────────────────────────────────────┐
       │ Pin 1 (5V)   ───────┬─────────────────── PN532 VCC
       │                     └─────────────────── NAU7802 VIN
@@ -37,6 +64,7 @@ Pinnummer.
       │ Pin 4 (SCL)  ───────┬─────────────────── PN532 SCL
       │                     └─────────────────── NAU7802 SCL
       │ Pin 7 (RST)  ─────────────────────────── PN532 RSTPDN
+      │ Pin 8 (IRQ)  ─────────────────────────── PN532 IRQ
       └─────────────────────────────────────────┘
 
                                     NAU7802 Schraubklemmen
@@ -54,17 +82,26 @@ Pinnummer.
 
 - **Schalter auf I2C:** Schalter 1 nach oben (ON), Schalter 2 nach unten. Im
   Zweifel gilt die Tabelle neben dem Schalter, Spalte I2C.
-- **Von hinten löten**, vorne ist im Gehäuse kein Platz.
+- **Von hinten löten**, vorne ist im Gehäuse kein Platz. Hinten steht an SDA
+  „TXD“ und an SCL „RXD“.
 - **Reset an RSTPDN**, den letzten Pin der beschrifteten 10-poligen Reihe. Vor
   September 2026 gebaut? Siehe
   [PN532-Reset nachrüsten](../help/pn532-reset.md).
+- **IRQ an Pin 8**: in der unbeschrifteten Reihe gegenüber der zweite Pin von
+  oben, wenn die I2C-Pins unten liegen. Vorne steht „IRQ“ daneben.
 - **5 V direkt von Pin 1**, nie über den STEMMA-QT-Stecker der NAU7802 (nur
   3,3 V).
 
-??? more "Fotos: Schalter vorne, Reset hinten"
-    ![PN532 von vorne: der DIP-Schalter rechts unten, daneben die Tabelle HSU / I2C / SPI](../assets/images/assembly_4.jpeg){ width="400" }
+??? more "Fotos: Schalter vorne, Reset und IRQ hinten"
+    **Farben nur als Anhaltspunkt:** Je nach Hersteller und Stecker sind die
+    Adern anders gefärbt. Am Ende müssen Pinnummer und Beschriftung genau
+    übereinstimmen.
 
-    ![PN532 von hinten: der orange Draht auf RSTPDN](../assets/images/pn532_rstpdn.jpg){ width="400" }
+    ![PN532 von vorne, Lupe auf dem DIP-Schalter: Schalter 1 nach oben, Schalter 2 nach unten](../assets/images/pn532_dip_i2c.jpg){ width="400" }
+
+    ![PN532 von hinten: orange auf RSTPDN, violett auf IRQ](../assets/images/pn532_back_wired.jpg){ width="400" }
+
+    ![PN532 von vorne: dieselben Adern, IRQ ist links oben beschriftet](../assets/images/pn532_front_wired.jpg){ width="400" }
 
 ---
 
@@ -98,7 +135,10 @@ eine andere Reihenfolge: Prüf Ader für Ader nach Signal.
     | 2 | Rot | 5V | 1 (rot) |
     | 3 | Gelb | SDA | 3 (gelb) |
     | 4 | Weiß | SCL | 4 (grün) |
-    | 5 | Orange | **RSTPDN** | 7 (braun) |
+    | 5 | Orange | **RSTPDN** | 7 (orange) |
+
+    IRQ hat im 5-poligen Stecker keinen Platz: eine eigene Ader vom IRQ-Pin
+    an Pin 8 (violett).
 
 ??? more "NAU7802, STEMMA QT, JST SH 1,0 mm, 4-polig"
 

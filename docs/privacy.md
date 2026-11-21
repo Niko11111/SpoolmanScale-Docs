@@ -35,18 +35,10 @@ browser's settings. They only serve the function you chose yourself (Section
 To suggest a shop, the site also reads your browser's time zone and language.
 This, too, happens only in your browser; nothing is sent.
 
-## Embedded content
-
-The [build guide](build/index.md) embeds, in step 4, an interactive diagram from Cirkit
-Designer. When you open that page, your browser loads it directly from
-app.cirkitdesigner.com, which tells the provider your IP address. The
-[Cirkit Designer privacy policy](https://www.cirkitdesigner.com/privacy-policy.html)
-applies.
-
 ## Links to other sites
 
-Links lead to GitHub, Discord, Ko-fi, MakerWorld, AliExpress and Amazon, among
-others. Only when you click one do you leave this site, and there the privacy
+Links lead to GitHub, Discord, Ko-fi, MakerWorld, AliExpress, Amazon and Cirkit
+Designer, among others. Only when you click one do you leave this site, and there the privacy
 policy of that provider applies.
 
 ## Your rights
