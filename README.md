@@ -51,6 +51,22 @@ looks like it is describing something nobody can download yet.
 The catalogue is deterministic and asserts the screen it landed on after every
 tap, so a screenshot cannot end up under the wrong name.
 
+## Parts list and configurator
+
+Every part, shop, price and link of the parts list lives in one file,
+`docs/assets/parts.json`. Do not write prices or parts into `build/bom.md`:
+
+- `hooks/parts.py` (a MkDocs hook) builds the "All parts" table, the cost
+  table and the prices quoted in the text from it, at build time, in both
+  languages. A reference to an unknown part, shop or image fails the build.
+- `docs/assets/configurator.js` reads the same file in the browser for
+  "Select your build" on the parts page.
+
+A shop that lists euros needs only `eur`, one that bills in dollars only
+`usd`; the other currency is converted at `usdPerEur` and rounded up, the
+same way in the hook and in the script. Option ids appear in shared links
+(`?build=v1.eu.pn532...`): never rename one, or map the old id in `aliases`.
+
 ## Old URLs
 
 The tree was restructured for v0.7.0. Every old path redirects via
