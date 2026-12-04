@@ -1,7 +1,7 @@
 # Spools, tags and printers
 
 Which spools, tags and printers work with SpoolmanScale, and what we know about
-the rest. Status of 30 October 2026: firmware 0.8.3 (public) and 0.8.4 (beta).
+the rest. Status of December 2026: firmware 0.9.0.
 
 !!! info "How to read this page"
     Three questions get mixed up all the time:
@@ -11,50 +11,58 @@ the rest. Status of 30 October 2026: firmware 0.8.3 (public) and 0.8.4 (beta).
     3. **How does the spool get into your inventory?** That is the part the
        scale does.
 
-    The scale needs a [backend](backends.md) (Spoolman, FilaMan or BamBuddy) for
-    all of this. **Unknown** means we have not found reliable information yet,
+    The scale needs a [backend](backends.md) (Spoolman, FilaMan or BamBuddy, or a
+    compatible online backend) for all of this. **Unknown** means we have not found reliable information yet,
     not that it is impossible.
 
 ---
 
 ## What we work on, in this order
 
-No dates and no promises. Many formats below we cannot test ourselves, so help
-from people who own the spools is very welcome.
+No dates and no promises. Since 0.9.0 the scale reads most formats and finds or
+creates the spool from them, see the table below. Many formats we cannot test
+ourselves, so help from people who own the spools is very welcome.
 
-1. **Read** what is on the tag: brand, material, colour, weight, temperatures,
-   a product ID.
-2. **Find or create** the spool from that. If it is in your inventory, two
-   taps. If not, the scale creates filament and spool in all three backends,
-   the way it already does for Bambu Lab tags.
-3. **Write, and tell the printer** which spool is loaded.
+1. **More formats:** OpenTag3D, Qidi and Elegoo Canvas, reading first.
+2. **Write OpenPrintTags** completely, not only the remaining weight.
+3. **Tell the printer** which spool is loaded: Klipper with Moonraker, AFC and
+   Happy Hare.
 
 ---
 
 ## Tags and spools
 
-Reading needs a tag with an ISO 14443 A chip (NTAG, MIFARE). The scale's reader
-cannot read ISO 15693, see OpenPrintTag.
+The PN532 reads all common filament tags on NTAG and MIFARE Classic (ISO 14443 A).
+Only OpenPrintTag needs the PN7160, see [OpenPrintTag](#openprinttag).
+
+Linking works with every tag the reader sees: the scale only stores the tag's UID
+with the spool in your backend. That works today with every readable format, even
+a blank sticker. What comes format by format is the content: reading it, creating
+a new spool from it, and writing data back or rewriting the tag.
+
+<div class="scroll-table" markdown>
 
 | Format | Chip | Open? | Read | Find or create | Notes |
 |---|---|---|---|---|---|
 | **Bambu Lab** | MIFARE Classic | encrypted, keys derivable from the UID | **Works** | **Works**, all backends | never written |
 | **Any NTAG sticker** | NTAG 213/215/216 | n/a | **Works** | link by UID **works** | recommended: NTAG215 |
-| **OpenSpool** | NTAG 215/216, JSON | open | **Works** | linking **works**, creating **planned** | no product ID on the tag |
-| **FilaMan** | NTAG | open | **Works** | linking **works**, creating **planned** | |
-| **Anycubic ACE** | NTAG | no official document known to us | **Works** | write only | |
-| **Snapmaker** | MIFARE Classic | no official document known to us | **Works** (switch in the web settings) | **Planned** | keys and layout: partly unknown |
-| **Creality CFS** | MIFARE Classic | encrypted, not officially published | **In development** (0.8.4) | **In development** | not tested on enough hardware yet |
-| **TigerTag** | NTAG21x | open, not encrypted (optional signature) | link by UID **works**, content **Planned** | **Planned** | catalogue tags carry a product ID: the best case for matching |
+| **OpenSpool** | NTAG 215/216, JSON | open | **Works** | **Works** | also on eSun and Elegoo spools; no product ID on the tag |
+| **FilaMan** | NTAG | open | **Works** | **Works** | |
+| **Anycubic ACE** | NTAG | no official document known to us | **Works** | **Works** | the scale writes it too |
+| **Snapmaker** | MIFARE Classic | no official document known to us | **Works** (automatic) | **Works** | keys and layout: partly unknown |
+| **Creality CFS** | MIFARE Classic | encrypted, not officially published | **Works** (automatic) | **Works** | the scale writes it too |
+| **TigerTag** | NTAG21x | open, not encrypted (optional signature) | **Works** | **Works** | catalogue tags carry a product ID: the best case for matching; the scale writes it too |
 | **OpenTag3D** | NTAG 215/216 | open | **Planned** | **Planned** | used by several smaller filament brands and tools |
 | **Elegoo (Canvas)** | NTAG | no official document known to us | **Planned** | **Planned** | needs testers |
 | **Qidi (Qidi Box)** | MIFARE Classic | no official document known to us | **Planned**, reading first | **Planned** | keys and layout: unknown to us |
-| **Prusa OpenPrintTag** | ISO 15693 | open | **Not possible today** | **Not possible today** | needs a different reader, see [OpenPrintTag](#openprinttag) |
+| **Prusa OpenPrintTag** | ISO 15693 (NFC-V) | open | **Works with the PN7160** | **Works with the PN7160** | not with the PN532, see [OpenPrintTag](#openprinttag); the scale writes the remaining weight back |
 | Flashforge | | | **Unknown** | | |
 | Sunlu, eSun | TigerTag on some spools | | see TigerTag | | other tags: unknown |
 | Polymaker, Overture, Jayo | | | **Unknown** | | |
 | Sovol, Kingroon | | | **Unknown** | | |
 | Paramount, Fillamentum, 3DJake, Extrudr | | | **Unknown** | | |
+
+</div>
 
 ### Why other MIFARE tags take longer
 
@@ -63,14 +71,15 @@ users have Bambu spools. A tag that is not Bambu only shows up after the scale
 gave up on that: **3 to 5 seconds** for a spool your backend already knows,
 **about ten seconds** for an unknown one. That is on us, not on the tag.
 
-Two things are coming to make this faster:
+Two things make this faster since 0.9.0:
 
 - **A memory for known tags.** The scale remembers which kind of tag a UID was
-  the last time, so the same spool is found at once on the second scan. In
-  development for 0.8.4: it starts with Bambu, Creality, Snapmaker and blank
-  tags. Remembering more UIDs is **Planned**.
-- **Your preferred spool type.** Once the scale knows more spool types, you
-  choose which one is tried first. **Planned.**
+  (Bambu, Creality or Snapmaker), so the same spool is found at once on the next
+  scan, also after a restart.
+- **Creality and Snapmaker on demand.** By default the scale tries their keys
+  only on a tag that refused the Bambu keys. From the first tag of a kind on, it
+  reads that kind at once. **On** and **Off** are in the
+  [web interface](web.md) under **Settings**.
 
 ### What "find or create" will use
 
@@ -87,19 +96,26 @@ material and colour only. Where nothing matches, the scale offers **Create**.
 
 ## OpenPrintTag
 
-We like OpenPrintTag and want to support it in the long run. Today it does not
-work: the tags use a different radio standard (ISO 15693) than the reader in the
-scale (ISO 14443 A), and no software update can change that.
+We like OpenPrintTag, and from firmware 0.9.0 the scale reads it. The tags use
+a different radio standard (ISO 15693, NFC-V) than the PN532 (ISO 14443 A), and
+no software update can change that. So OpenPrintTag needs the **PN7160** reader,
+see [PN532 or PN7160?](../build/bom.md#reader-choice). With it the scale reads the tag and
+creates the spool from it. After a weighing it can write the remaining weight
+back onto the tag, the way a Prusa printer does (**Remaining weight to
+OpenPrintTag**, off by default). Writing a whole OpenPrintTag is not built yet.
 
-What we are waiting for is a successor reader that fits into the case and meets
-our criteria: two-wire connection, a detachable antenna, good availability and a
-fair price (see [Hardware choices](../help/hardware.md#next-board)).
-We have not found one yet.
+**Why the PN7160.** There are cheaper readers for ISO 15693. Many of them talk
+only SPI and need further control lines on top, and next to the load cell
+converter and the other parts the scale has too few pins left for that: it gets
+complex or does not work at all. The PN7160 module talks I2C like the PN532 and
+has the same shape, so it is a drop-in replacement in the same place in the
+case. Most other readers on the market are much larger. That makes it the
+reader we recommend. We are open to looking at others that meet the same
+criteria, see [Hardware choices](../help/hardware.md#nfc-reader).
 
 OpenPrintTag is also still young. Prusa has put it on every new Prusament spool
 since October 2025, and other brands are only starting to adopt it. The standard
-is still being developed. Please be patient: when a suitable reader is within
-reach, OpenPrintTag is the first thing we look at.
+is still being developed.
 
 ---
 
@@ -114,12 +130,12 @@ is loaded, the scale needs a way in from outside.
 | **Klipper with Moonraker** (Voron, Sovol, Kingroon and others) | no built-in reader | yes, an HTTP call to Moonraker | **Planned**, needs Spoolman |
 | **Happy Hare** | no | yes, a G-code command | **Planned**, later |
 | **AFC / BoxTurtle** | no | yes, a G-code command | **Planned**, needs Spoolman |
-| **Creality K2 with CFS** | CFS tags | **Unknown** | read and create **In development** |
-| **Snapmaker U1** | its own tags, others need community firmware (community reports, not Snapmaker) | **Unknown** | reading **Works** |
+| **Creality K2 with CFS** | CFS tags | **Unknown** | reading, creating and writing tags **Works** |
+| **Snapmaker U1** | its own tags, others need community firmware (community reports, not Snapmaker) | **Unknown** | reading and creating **Works** |
 | **Qidi (Qidi Box)** | Qidi tags | **Unknown** | **Planned** |
 | **Elegoo (Canvas)** | Elegoo tags | **Unknown** | **Planned** |
-| **Anycubic (ACE Pro)** | ACE tags | **Unknown**, we found no documented way | writing **Works** |
-| **Prusa Core One** | OpenPrintTag, with a reader add-on | no way from outside found | **Not possible today**, see [OpenPrintTag](#openprinttag) |
+| **Anycubic (ACE Pro)** | ACE tags | **Unknown**, we found no documented way | reading, creating and writing tags **Works** |
+| **Prusa Core One** | OpenPrintTag, with a reader add-on | no way from outside found | with the PN7160 reading and creating **Works**, see [OpenPrintTag](#openprinttag) |
 | Prusa XL, MK4S, MK3.9, MINI | **Unknown** (Prusa's OpenPrintTag help page lists the MK4 and MK3.9 families, but not how they read tags) | **Unknown** | |
 | Flashforge | **Unknown** | **Unknown** | |
 | OctoPrint | no | through a plugin, details **Unknown** | |

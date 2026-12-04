@@ -14,8 +14,8 @@ buy everything on this list.
 | Image | Group | Part | Link, price |
 |---|---|---|---|
 | ![](../assets/images/parts/wt32.png) | **Display** · must | WT32-SC01 **Plus** (ESP32-S3, 480×320, ST7796). The plain WT32-SC01 does not work | [AliExpress](https://de.aliexpress.com/item/1005006050379552.html) $53 · [Digi-Key](https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/104990762/17180805) $30 |
-| ![](../assets/images/parts/pn532.png) | **Reader** · pick one | PN532, budget and proven, does not read OpenPrintTag | [AliExpress](https://a.aliexpress.com/_ExScN8M) $5 to $8 |
-| ![](../assets/images/parts/pn7160.png) | **Reader** · pick one | Elechouse PN7160 NFC module, I2C version, reads most tags including OpenPrintTag (firmware 0.9.0 onwards) | [Elechouse](https://www.elechouse.com/product/pn7160-nfc-rfid-module/) $22 |
+| ![](../assets/images/parts/pn532.png) | **Reader** · pick one | PN532, budget and proven, does not read OpenPrintTag ([which reader?](#reader-choice)) | [AliExpress](https://a.aliexpress.com/_ExScN8M) $5 to $8 |
+| ![](../assets/images/parts/pn7160.png) | **Reader** · pick one | Elechouse PN7160 NFC module, I2C version, reads most tags including OpenPrintTag (firmware 0.9.0 onwards, [which reader?](#reader-choice)) | [Elechouse](https://www.elechouse.com/product/pn7160-nfc-rfid-module/) $22 |
 | ![](../assets/images/parts/nau7802.png) | **ADC** · pick one | NAU7802 (Adafruit recommended) | [AliExpress](https://de.aliexpress.com/item/1005011685825986.html) · [AliExpress, with screw terminal](https://de.aliexpress.com/item/1005012212902964.html) $14 · [Adafruit](https://www.adafruit.com/product/4538) $6 |
 | ![](../assets/images/parts/hx711.png) | **ADC** · pick one | HX711, cheaper (firmware 0.9.0 onwards). Takes its 3.3 V from the DEBUG socket, see [Wiring](wiring.md#display-connectors) | [AliExpress](https://de.aliexpress.com/item/1005010026091660.html) $3, variant "HX711 AD Module" |
 | ![](../assets/images/parts/loadcell.png) | **Load cell** · must | YZC-133 **2 kg** beam cell (5 kg works too) | [AliExpress](https://a.aliexpress.com/_EuhhVF2) · [AliExpress](https://de.aliexpress.com/item/1005010026091660.html) $5, variant "2kg", HX711 in the same shop |
@@ -35,10 +35,12 @@ Prices as of December 2026, per piece unless a pack is named, without shipping
 and import duty. Euro prices are converted at 1.17 and rounded up to whole
 dollars. They change often, and the cheapest shop depends on your country.
 
+<a id="reader-choice"></a>
 **PN532 or PN7160?** The PN532 is cheap (a few euros), fast and proven. It
-reads the tags of Bambu Lab, Creality, Anycubic and TigerTag, but **not
-OpenPrintTag** (Prusa and others), which uses a tag type the PN532 does not
-know. The PN7160 reads every NFC Forum tag type, OpenPrintTag included, and
+reads all common filament tags on NTAG and MIFARE Classic: Bambu Lab, Creality CFS, Snapmaker, Anycubic ACE, TigerTag, OpenSpool and FilaMan (OpenTag3D, Qidi and Elegoo Canvas are planned).
+Only **OpenPrintTag** (Prusa and others) is out of reach: it uses NFC-V
+(ISO 15693), a radio standard the PN532 cannot receive. The PN7160 reads
+every NFC Forum tag type, OpenPrintTag included, and
 is the safer choice if more makers adopt it. For now it comes from one
 source, Elechouse. Shipping, duty and fees add a lot: the module and two
 cables to Germany came to $53 in December 2026, more than twice the list
@@ -58,7 +60,8 @@ NAU7802 should be removable later. You still solder, see
 [build guide, step 4](index.md#4-wiring).
 
 Prefer one cart? A community member put together an AliExpress list of parts
-for the PN532 build that also work well:
+for the PN532 build that also work well (the older list from before 0.9.0, an
+update follows soon):
 👉 [SpoolmanScale parts list on AliExpress](https://www.aliexpress.com/p/wish-manage/share.html?spm=a2g0o.cart.headerAcount.6.321738dayZTIa0&wishGroupId=800000022363334&smbPageCode=wishlist-amp&spreadId=E95BDFF0E1B4367408F1423D8C0ABF206981C084C10F93E3EE124B0AFA678D69)
 
 Why these parts, PN532 or PN7160, NAU7802 or HX711, and why no bigger

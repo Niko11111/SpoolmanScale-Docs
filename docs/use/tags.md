@@ -13,9 +13,12 @@ Put a spool on the pad. The scale reads the tag, looks it up at your
 
 The scale knows a tag by its UID, stored as plain hex (`04B9E542447080`), the
 same way every other tool around Spoolman does it, so links made elsewhere are
-found here and the other way round. Some tags carry more than the UID: Bambu Lab
-tags are read and decrypted, and OpenSpool, FilaMan and Anycubic ACE records are
-shown with their contents. What each kind of tag can do is in the
+found here and the other way round.
+
+Linking works with every tag the reader sees: the scale only stores the tag's UID
+with the spool in your backend. That works today with every readable format, even
+a blank sticker. What comes format by format is the content: reading it, creating
+a new spool from it, and writing data back or rewriting the tag. What each kind of tag can do is in the
 [table below](#which-tags-work).
 
 ### The tag view
@@ -50,13 +53,14 @@ server for that.
 !!! danger "Writing replaces everything on the tag"
     Whatever is on the tag now is lost. Bambu tags are never written.
 
-**Settings → Spools & scale → Write tag after linking**
+**Settings → Spools & scale → Write tags**
 
 ![Tag writing options](../assets/images/ui/en/15_tagwrite.png)
 
 - **Off** - only the UID is bound to the spool, the tag is left alone.
 - **Ask** - the scale asks every time.
-- **Write every time** - no question, only the result is reported.
+- **Always** - no question, only the result is reported. A tag with a maker's
+  data is still asked about, and a factory TigerTag is never written.
 
 A card with a progress bar asks you to leave the spool where it is while the
 scale writes. **Ask on a mismatch** on the same screen lets the scale offer a
@@ -64,21 +68,36 @@ rewrite later, when the tag no longer matches the spool.
 
 ### Formats
 
+The format decides who can read the tag. It applies to what the scale writes on
+its own after a link; the tag page in the browser starts from it.
+
 === "OpenSpool"
 
-    Material, colour, brand, temperatures and the spool ID, readable by
-    filament managers and OpenSpool readers. **The default, and the right
-    choice unless you have a reason otherwise.**
+    An NDEF record with material, colour, brand, temperatures and the spool ID,
+    readable by FilaMan and OpenSpool readers. Needs an **NTAG215** or NTAG216.
+    **The default, and the right choice unless you have a reason otherwise.**
 
 === "FilaMan"
 
-    The same record under the name FilaMan expects. Pick this if FilaMan is
-    your backend and you want its own readers and app to pick the tag up.
+    The same record under the name a FilaMan installation expects. Pick this if
+    FilaMan is your backend and its own readers and app should pick the tag up.
+
+=== "TigerTag"
+
+    Raw pages to the open TigerTag specification: material, brand, colour,
+    temperatures, weight and what is left. Read by the TigerTag apps and the
+    printers that know TigerTag. Fits an **NTAG213**.
 
 === "Anycubic ACE"
 
-    The raw pages the Anycubic ACE reads itself. For feeding the printer
-    directly rather than a filament manager.
+    Raw pages with SKU, brand, material, colour, nozzle and bed temperature,
+    diameter, length and weight, which the Anycubic ACE reads itself. For
+    feeding the printer directly rather than a filament manager. Fits an
+    **NTAG213**.
+
+**Creality CFS** is no choice here: it lives on MIFARE Classic tags. When you
+link a blank MIFARE tag, the scale offers to write it with the spool's data so
+the CFS recognises it.
 
 ### From the browser
 
@@ -120,14 +139,14 @@ hubs. How to put one on a spool step by step: [Your first spools](first-spools.m
 |---|---|---|---|
 | **NTAG215** | yes, with contents | yes | **recommended** |
 | NTAG216 | yes, with contents | yes | more memory, slightly pricier |
-| NTAG213 | UID only | no | 144 bytes, too small for the scale's records |
+| NTAG213 | UID only, TigerTag with contents | TigerTag only | 144 bytes: enough for TigerTag, too small for the scale's other records |
 | MIFARE Ultralight, Ultralight C | UID only | no | very stable to read |
 | MIFARE Classic, not from Bambu | UID only | no | slower: a known spool shows up after 3 to 5 seconds, an unknown one after about ten, because the scale tries it as a Bambu tag first |
 | Bambu Lab (MIFARE Classic) | yes, read and decrypted | **never** | the spool comes up by itself and can be created from the tag |
-| Snapmaker (MIFARE Classic) | yes, with contents | no | switch on **Read Snapmaker tags** in the [web interface](web.md) under **Settings**; off by default because it slows other MIFARE tags a little |
-| Creality CFS (MIFARE Classic) | in development for 0.8.4 | no | also behind a switch |
+| Snapmaker (MIFARE Classic) | yes, with contents | no | automatic: from the first Snapmaker tag on, the scale reads them at once; **On** or **Off** in the [web interface](web.md) under **Settings** |
+| Creality CFS (MIFARE Classic) | yes, with contents | yes | automatic, like Snapmaker |
 | MIFARE DESFire | not reliably | no | may be found by its UID, not recommended |
-| ISO 15693, including Prusa OpenPrintTag | no | no | a different radio standard that the reader cannot see; hardware upgrade planned, see [OpenPrintTag](compatibility.md#openprinttag) |
+| ISO 15693 (NFC-V), including Prusa OpenPrintTag | with the PN7160, OpenPrintTag with contents | OpenPrintTag: the remaining weight, if switched on | the PN532 cannot see this radio standard, see [OpenPrintTag](compatibility.md#openprinttag) |
 | Tag with a 10-byte UID | no | no | seen by the reader, then ignored |
 | Tag on metal or over a metal spool insert | poorly | no | do not stick tags on metal |
 

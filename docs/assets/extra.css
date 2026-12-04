@@ -710,3 +710,25 @@
   background-color: var(--md-primary-fg-color);
   top: 0.75rem;
 }
+
+/* Long tables: the heading row stays at the top of the window while the table
+   is in view, like a frozen row in a spreadsheet, and leaves with the table's
+   end. Material makes every table and its wrapper scroll sideways, which would
+   pin the heading to the table instead of the window, so both let it out.
+   2.4rem is the height of Material's fixed header bar, 1.9rem the tab bar's. Wrap the table in
+   <div class="scroll-table" markdown> ... </div>. */
+.md-typeset .scroll-table .md-typeset__scrollwrap,
+.md-typeset .scroll-table table:not([class]) {
+  overflow: visible;
+}
+.md-typeset .scroll-table thead th {
+  position: sticky;
+  top: 2.4rem;
+  z-index: 1;
+}
+/* From this width the tab bar sticks under the header too (see .md-tabs above). */
+@media screen and (min-width: 76.25em) {
+  .md-typeset .scroll-table thead th {
+    top: calc(2.4rem + 1.9rem);
+  }
+}

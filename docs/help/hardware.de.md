@@ -107,10 +107,13 @@ und die Arduino-Unterstützung ist unfertig.
 
 ## Der NFC-Reader { #nfc-reader }
 
-Der heutige Reader ist leicht erhältlich und gut dokumentiert, kann aber keine
-ISO-15693-Tags wie [OpenPrintTag](../use/compatibility.md#openprinttag) lesen. Ein
-Nachfolger braucht ISO 15693 und sollte per I2C oder einem anderen Bus mit zwei
-Leitungen angeschlossen sein, weil die übrigen Pins anderweitig gebraucht werden.
+Der **PN532** ist leicht erhältlich und gut dokumentiert. Er liest alle gängigen
+Filament-Tags auf NTAG und MIFARE Classic: Bambu Lab, Creality CFS, Snapmaker, Anycubic ACE, TigerTag, OpenSpool und FilaMan (OpenTag3D, Qidi und Elegoo Canvas sind geplant). Nur
+[OpenPrintTag](../use/compatibility.md#openprinttag) geht mit ihm nicht: Es funkt
+nach NFC-V (ISO 15693), das der PN532 nicht empfängt. Dafür unterstützt die Waage
+ab Firmware 0.9.0 den **PN7160**, siehe [PN532 oder PN7160?](../build/bom.md#reader-choice).
+Jeder weitere Reader sollte per I2C oder einem anderen Bus mit zwei Leitungen
+angeschlossen sein, weil die übrigen Pins anderweitig gebraucht werden.
 
 **Versorgung und Spannung.** Die Reader-Platine sollte mit 5 V auskommen und die
 Logik selbst auf 3,3 V herunterwandeln, damit kein zusätzlicher Spannungswandler

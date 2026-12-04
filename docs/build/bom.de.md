@@ -14,8 +14,8 @@ Du kaufst nicht alles auf dieser Liste.
 | Bild | Gruppe | Teil | Link, Preis |
 |---|---|---|---|
 | ![](../assets/images/parts/wt32.png) | **Display** · Pflicht | WT32-SC01 **Plus** (ESP32-S3, 480x320, ST7796). Das einfache WT32-SC01 geht nicht | [AliExpress](https://de.aliexpress.com/item/1005006050379552.html) 45 € · [Digi-Key](https://www.digikey.de/de/products/detail/seeed-technology-co-ltd/104990762/17180805) 32 € |
-| ![](../assets/images/parts/pn532.png) | **Reader** · eins wählen | PN532, günstig und bewährt, liest kein OpenPrintTag | [AliExpress](https://a.aliexpress.com/_ExScN8M) 4 bis 6 € |
-| ![](../assets/images/parts/pn7160.png) | **Reader** · eins wählen | Elechouse PN7160 NFC-Modul, I2C-Version, liest die meisten Tags inklusive OpenPrintTag (ab Firmware 0.9.0) | [Elechouse](https://www.elechouse.com/product/pn7160-nfc-rfid-module/) $22 |
+| ![](../assets/images/parts/pn532.png) | **Reader** · eins wählen | PN532, günstig und bewährt, liest kein OpenPrintTag ([welcher Reader?](#reader-choice)) | [AliExpress](https://a.aliexpress.com/_ExScN8M) 4 bis 6 € |
+| ![](../assets/images/parts/pn7160.png) | **Reader** · eins wählen | Elechouse PN7160 NFC-Modul, I2C-Version, liest die meisten Tags inklusive OpenPrintTag (ab Firmware 0.9.0, [welcher Reader?](#reader-choice)) | [Elechouse](https://www.elechouse.com/product/pn7160-nfc-rfid-module/) $22 |
 | ![](../assets/images/parts/nau7802.png) | **AD-Wandler** · eins wählen | NAU7802 (Adafruit empfohlen) | [AliExpress](https://de.aliexpress.com/item/1005011685825986.html) · [AliExpress, mit Schraubklemme](https://de.aliexpress.com/item/1005012212902964.html) 12 € · [Adafruit](https://www.adafruit.com/product/4538) $6 |
 | ![](../assets/images/parts/hx711.png) | **AD-Wandler** · eins wählen | HX711, günstiger (ab Firmware 0.9.0). Holt sich 3,3 V von der DEBUG-Buchse, siehe [Verkabelung](wiring.md#display-connectors) | [AliExpress](https://de.aliexpress.com/item/1005010026091660.html) 2 €, Variante "HX711 AD Module" |
 | ![](../assets/images/parts/loadcell.png) | **Wägezelle** · Pflicht | YZC-133 **2 kg** Balkenzelle (5 kg geht auch) | [AliExpress](https://a.aliexpress.com/_EuhhVF2) · [AliExpress](https://de.aliexpress.com/item/1005010026091660.html) 4 €, Variante "2kg", HX711 im selben Shop |
@@ -36,11 +36,13 @@ Versand und Einfuhrzoll, auf volle Euro gerundet. Elechouse und Adafruit
 rechnen in Dollar ab, deshalb stehen sie in Dollar da. Die Preise ändern sich
 oft, und der günstigste Shop hängt von deinem Land ab.
 
+<a id="reader-choice"></a>
 **PN532 oder PN7160?** Der PN532 ist günstig (ein paar Euro), schnell und
-bewährt. Er liest die Tags von Bambu Lab, Creality, Anycubic und TigerTag,
-aber **kein OpenPrintTag** (Prusa und andere): Das nutzt einen Tag-Typ, den
-der PN532 nicht kennt. Der PN7160 liest alle Tag-Typen des NFC Forums,
-OpenPrintTag eingeschlossen, und ist die sichere Wahl, falls weitere
+bewährt. Er liest alle gängigen Filament-Tags auf NTAG und MIFARE Classic:
+Bambu Lab, Creality CFS, Snapmaker, Anycubic ACE, TigerTag, OpenSpool und FilaMan (OpenTag3D, Qidi und Elegoo Canvas sind geplant). Nur **OpenPrintTag** (Prusa und andere) geht mit
+ihm nicht: Es funkt nach NFC-V (ISO 15693), das der PN532 nicht empfängt. Der
+PN7160 liest alle Tag-Typen des NFC Forums, OpenPrintTag eingeschlossen, und
+ist die sichere Wahl, falls weitere
 Hersteller darauf setzen. Ihn gibt es derzeit nur bei Elechouse. Versand, Zoll
 und Gebühren kommen kräftig dazu: Modul und zwei Kabel nach Deutschland
 kosteten im Dezember 2026 zusammen $53, mehr als das Doppelte des
@@ -62,7 +64,8 @@ NAU7802 später abziehbar sein soll. Gelötet wird trotzdem, siehe
 
 Lieber alles in einem Warenkorb? Ein Nutzer aus der Community hat eine
 AliExpress-Liste mit Teilen für den Aufbau mit PN532 zusammengestellt, die
-ebenfalls gut funktionieren:
+ebenfalls gut funktionieren (noch die ältere Liste von vor 0.9.0, ein Update
+folgt bald):
 👉 [SpoolmanScale-Teileliste auf AliExpress](https://www.aliexpress.com/p/wish-manage/share.html?spm=a2g0o.cart.headerAcount.6.321738dayZTIa0&wishGroupId=800000022363334&smbPageCode=wishlist-amp&spreadId=E95BDFF0E1B4367408F1423D8C0ABF206981C084C10F93E3EE124B0AFA678D69)
 
 Warum diese Teile, PN532 oder PN7160, NAU7802 oder HX711, und warum kein

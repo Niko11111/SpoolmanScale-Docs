@@ -13,10 +13,14 @@ und zeigt die Spule. Mehr ist nicht zu tun.
 
 Die Waage erkennt einen Tag an seiner UID. Sie wird als reines Hex gespeichert
 (`04B9E542447080`), so wie es jedes andere Werkzeug rund um Spoolman macht.
-Verknüpfungen von woanders werden hier gefunden und umgekehrt. Manche Tags tragen
-mehr als die UID: Bambu-Lab-Tags werden gelesen und entschlüsselt, und
-OpenSpool-, FilaMan- und Anycubic-ACE-Datensätze werden mit ihrem Inhalt
-angezeigt. Was welcher Tag kann, steht in der [Tabelle weiter unten](#welche-tags-funktionieren).
+Verknüpfungen von woanders werden hier gefunden und umgekehrt.
+
+Verknüpfen geht mit jedem Tag, den der Reader sieht: Die Waage merkt sich nur die
+UID des Tags und legt sie im Backend an der Spule ab. Das klappt schon heute mit
+allen lesbaren Formaten, auch mit einem leeren Sticker. Was je Format nach und
+nach dazukommt, ist der Inhalt: ihn lesen, eine neue Spule daraus anlegen und
+Daten zurückschreiben oder den Tag neu beschreiben. Was welcher Tag kann, steht in der
+[Tabelle weiter unten](#welche-tags-funktionieren).
 
 ### Die Tag-Ansicht
 
@@ -51,13 +55,15 @@ dafür nichts Besonderes.
     Was jetzt auf dem Tag steht, ist danach weg. Bambu-Tags werden nie
     beschrieben.
 
-**Einstellungen → Spulen & Waage → Tag nach Verlinken beschreiben**
+**Einstellungen → Spulen & Waage → Tags schreiben**
 
 ![Optionen für das Tag-Schreiben](../assets/images/ui/de/15_tagwrite.png)
 
 - **Aus** - nur die UID wird mit der Spule verknüpft, der Tag bleibt unberührt.
 - **Fragen** - die Waage fragt jedes Mal.
-- **Immer schreiben** - ohne Rückfrage, nur das Ergebnis wird gemeldet.
+- **Immer** - ohne Rückfrage, nur das Ergebnis wird gemeldet. Bei einem Tag mit
+  Daten eines Herstellers fragt sie trotzdem, einen TigerTag ab Werk beschreibt
+  sie gar nicht.
 
 Während die Waage schreibt, bittet eine Karte mit Fortschrittsbalken, die Spule
 liegen zu lassen. **Bei Abweichung fragen** auf demselben Screen lässt die Waage
@@ -65,22 +71,38 @@ später ein Neuschreiben anbieten, wenn der Tag nicht mehr zur Spule passt.
 
 ### Formate
 
+Das Format entscheidet, wer den Tag lesen kann. Es gilt für das, was die Waage
+nach dem Verknüpfen selbst schreibt; die Tag-Seite im Browser startet damit.
+
 === "OpenSpool"
 
-    Material, Farbe, Marke, Temperaturen und die Spulen-ID, lesbar für
-    Filamentverwaltungen und OpenSpool-Leser. **Der Standard und die richtige
-    Wahl, solange du keinen Grund für etwas anderes hast.**
+    Ein NDEF-Datensatz mit Material, Farbe, Marke, Temperaturen und der
+    Spulen-ID, lesbar für FilaMan und OpenSpool-Leser. Braucht einen
+    **NTAG215** oder NTAG216. **Der Standard und die richtige Wahl, solange du
+    keinen Grund für etwas anderes hast.**
 
 === "FilaMan"
 
-    Derselbe Datensatz unter dem Namen, den FilaMan erwartet. Nimm ihn, wenn
-    FilaMan dein Backend ist und seine eigenen Leser und seine App den Tag
-    erkennen sollen.
+    Derselbe Datensatz unter dem Namen, den eine FilaMan-Installation erwartet.
+    Nimm ihn, wenn FilaMan dein Backend ist und seine eigenen Leser und seine
+    App den Tag erkennen sollen.
+
+=== "TigerTag"
+
+    Rohe Seiten nach der offenen TigerTag-Spezifikation: Material, Marke,
+    Farbe, Temperaturen, Gewicht und Rest. Das lesen die TigerTag-Apps und
+    Drucker, die TigerTag kennen. Passt auf einen **NTAG213**.
 
 === "Anycubic ACE"
 
-    Die Rohseiten, die die Anycubic ACE selbst liest. Um den Drucker direkt zu
-    füttern statt einer Filamentverwaltung.
+    Rohe Seiten mit Artikelnummer, Marke, Material, Farbe, Düsen- und
+    Betttemperatur, Durchmesser, Länge und Gewicht, die die Anycubic ACE selbst
+    liest. Um den Drucker direkt zu füttern statt einer Filamentverwaltung.
+    Passt auf einen **NTAG213**.
+
+**Creality CFS** steht hier nicht zur Wahl: Es liegt auf MIFARE-Classic-Tags.
+Verknüpfst du einen leeren MIFARE-Tag, bietet die Waage an, ihn mit den Daten
+der Spule zu beschreiben, damit das CFS ihn erkennt.
 
 ### Aus dem Browser
 
@@ -123,14 +145,14 @@ klebst, steht Schritt für Schritt unter [Deine ersten Spulen](first-spools.md).
 |---|---|---|---|
 | **NTAG215** | ja, mit Inhalt | ja | **empfohlen** |
 | NTAG216 | ja, mit Inhalt | ja | mehr Speicher, etwas teurer |
-| NTAG213 | nur UID | nein | 144 Byte, zu klein für die Datensätze der Waage |
+| NTAG213 | nur UID, TigerTag mit Inhalt | nur TigerTag | 144 Byte: reicht für TigerTag, zu klein für die übrigen Datensätze der Waage |
 | MIFARE Ultralight, Ultralight C | nur UID | nein | sehr stabil beim Lesen |
 | MIFARE Classic, nicht von Bambu | nur UID | nein | langsamer: eine bekannte Spule erscheint nach 3 bis 5 Sekunden, eine unbekannte nach etwa zehn, weil die Waage sie zuerst als Bambu-Tag versucht |
 | Bambu Lab (MIFARE Classic) | ja, gelesen und entschlüsselt | **nie** | die Spule erscheint von selbst und lässt sich aus dem Tag anlegen |
-| Snapmaker (MIFARE Classic) | ja, mit Inhalt | nein | schalte **Snapmaker-Tags lesen** in der [Weboberfläche](web.md) unter **Einstellungen** ein; standardmäßig aus, weil es andere MIFARE-Tags etwas bremst |
-| Creality CFS (MIFARE Classic) | in Entwicklung für 0.8.4 | nein | ebenfalls hinter einem Schalter |
+| Snapmaker (MIFARE Classic) | ja, mit Inhalt | nein | automatisch: ab dem ersten Snapmaker-Tag liest die Waage sie sofort; **An** oder **Aus** in der [Weboberfläche](web.md) unter **Einstellungen** |
+| Creality CFS (MIFARE Classic) | ja, mit Inhalt | ja | automatisch, wie Snapmaker |
 | MIFARE DESFire | nicht zuverlässig | nein | wird über die UID eventuell gefunden, nicht empfohlen |
-| ISO 15693, auch Prusa OpenPrintTag | nein | nein | ein anderer Funkstandard, den der Reader nicht sieht; Hardware-Upgrade in Planung, siehe [OpenPrintTag](compatibility.md#openprinttag) |
+| ISO 15693 (NFC-V), auch Prusa OpenPrintTag | mit dem PN7160, OpenPrintTag mit Inhalt | OpenPrintTag: das Restgewicht, wenn eingeschaltet | ein Funkstandard, den der PN532 nicht sieht, siehe [OpenPrintTag](compatibility.md#openprinttag) |
 | Tag mit 10-Byte-UID | nein | nein | vom Reader gesehen, dann ignoriert |
 | Tag auf Metall oder über einem Metalleinsatz der Spule | schlecht | nein | Tags nicht auf Metall kleben |
 

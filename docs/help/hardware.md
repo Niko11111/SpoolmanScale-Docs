@@ -104,10 +104,13 @@ are still few and its Arduino support is unfinished.
 
 ## The NFC reader { #nfc-reader }
 
-Today's reader is easy to get and well documented, but it cannot read ISO 15693
-tags such as [OpenPrintTag](../use/compatibility.md#openprinttag). A successor
-needs ISO 15693 and should talk to the scale over I2C or another two-wire bus,
-because the other pins are needed elsewhere.
+The **PN532** is easy to get and well documented. It reads all common filament
+tags on NTAG and MIFARE Classic: Bambu Lab, Creality CFS, Snapmaker, Anycubic ACE, TigerTag, OpenSpool and FilaMan (OpenTag3D, Qidi and Elegoo Canvas are planned). Only
+[OpenPrintTag](../use/compatibility.md#openprinttag) is out of reach: it uses
+NFC-V (ISO 15693), which the PN532 cannot receive. For that the scale supports
+the **PN7160** from firmware 0.9.0, see
+[PN532 or PN7160?](../build/bom.md#reader-choice). Any further reader should talk to the scale
+over I2C or another two-wire bus, because the other pins are needed elsewhere.
 
 **Supply and voltage.** The reader board should run from 5 V and bring its own
 step-down to 3.3 V for the logic, so that no extra voltage converter is needed.
