@@ -3,6 +3,34 @@
 For reference: every pin, plug and colour. The short version with a drawing is
 in the [build guide, step 4](index.md#4-wiring).
 
+!!! warning "Being updated, December 2026"
+    The [parts list](bom.md) has changed (PN7160, HX711, climate sensor, speaker),
+    and we are running a few tests on the supply voltages. The tables further down
+    describe the PN532 + NAU7802 build and are not final for the new combinations.
+
+    In short: you build a small wiring harness from the display's **I/O socket**
+    (8-pin) and, for most builds, the **DEBUG socket** (7-pin cable that comes with
+    the display: pin 2 = 3.3 V, pin 7 = GND). Which wires go where depends on your
+    reader and the other parts:
+
+    | Part | 5 V (I/O 1) | 3.3 V (DEBUG 2) | GND | SDA, SCL (I/O 3, 4) | Other |
+    |---|---|---|---|---|---|
+    | PN532 | VCC | | ✓ | ✓ | RSTPDN (I/O 7), IRQ (I/O 8) |
+    | PN7160 | VANT | VDD | ✓ | ✓ | VEN (I/O 7), IRQ (I/O 8) |
+    | NAU7802 | VIN for now, see below; being checked | | ✓ | ✓ | |
+    | HX711 | | VCC | ✓ | | SCK (I/O 5), DT (I/O 6) |
+    | SHT41, climate | | VIN | ✓ | ✓ | |
+    | Speaker | | | | | own SPK socket, 2-pin |
+
+    The climate sensor boards have two Qwiic sockets and through-hole solder
+    pads. Solder the sensor on directly, or plug it in series behind the NAU7802
+    with a Qwiic cable (QT to QT). In series only once the NAU7802 runs at 3.3 V:
+    its Qwiic socket carries the NAU7802's VIN, which is 5 V in the tables below.
+    That is one of the tests.
+
+    Never put 5 V on an I2C or data pin: the ESP32-S3 takes 3.6 V at most.
+    Drawings for every build follow after the tests.
+
 ---
 
 ## The connectors on the display { #display-connectors }

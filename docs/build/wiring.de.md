@@ -3,6 +3,35 @@
 Zum Nachschlagen: alle Pins, Stecker und Farben. Die Kurzfassung mit
 Zeichnung steht in der [Bauanleitung, Schritt 4](index.md#4-verkabeln).
 
+!!! warning "Wird überarbeitet, Dezember 2026"
+    Die [Stückliste](bom.md) hat sich geändert (PN7160, HX711, Klimasensor,
+    Lautsprecher), und wir machen noch ein paar Tests zu den Versorgungsspannungen.
+    Die Tabellen weiter unten beschreiben den Aufbau mit PN532 + NAU7802 und sind
+    für die neuen Kombinationen noch nicht final.
+
+    Kurz gesagt: Du baust einen kleinen Kabelbaum aus der **I/O-Buchse** (8-polig)
+    und, bei den meisten Aufbauten, der **DEBUG-Buchse** des Displays (das 7-polige
+    Kabel liegt dem Display bei: Pin 2 = 3,3 V, Pin 7 = GND). Welche Ader wohin
+    geht, hängt vom Reader und den anderen Teilen ab:
+
+    | Teil | 5 V (I/O 1) | 3,3 V (DEBUG 2) | GND | SDA, SCL (I/O 3, 4) | Sonst |
+    |---|---|---|---|---|---|
+    | PN532 | VCC | | ✓ | ✓ | RSTPDN (I/O 7), IRQ (I/O 8) |
+    | PN7160 | VANT | VDD | ✓ | ✓ | VEN (I/O 7), IRQ (I/O 8) |
+    | NAU7802 | VIN vorerst, siehe unten; wird geprüft | | ✓ | ✓ | |
+    | HX711 | | VCC | ✓ | | SCK (I/O 5), DT (I/O 6) |
+    | SHT41, Klima | | VIN | ✓ | ✓ | |
+    | Lautsprecher | | | | | eigene SPK-Buchse, 2-polig |
+
+    Die Klimasensor-Boards haben zwei Qwiic-Buchsen und Lötpads zum Durchstecken.
+    Du kannst den Sensor direkt anlöten oder mit einem Qwiic-Kabel (QT auf QT) in
+    Reihe hinter den NAU7802 stecken. In Reihe erst, wenn der NAU7802 an 3,3 V
+    läuft: Seine Qwiic-Buchse führt das VIN des NAU7802, in den Tabellen unten
+    sind das 5 V. Das ist einer der Tests.
+
+    Nie 5 V an einen I2C- oder Datenpin: Der ESP32-S3 verträgt höchstens 3,6 V.
+    Zeichnungen für jeden Aufbau folgen nach den Tests.
+
 ---
 
 ## Die Stecker am Display { #display-connectors }
