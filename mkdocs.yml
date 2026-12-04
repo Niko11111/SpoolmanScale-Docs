@@ -61,6 +61,7 @@ extra_javascript:
   - assets/lightbox.js
   - assets/subnav.js
   - assets/shop.js
+  - assets/configurator.js
 
 extra:
   social:
@@ -83,6 +84,10 @@ copyright: Copyright &copy; 2025-2026 Nikolai Herrmann | FormFollowsFunction | <
 not_in_nav: |
   /privacy.md
   /privacy.de.md
+
+# Builds the parts table and cost table from docs/assets/parts.json.
+hooks:
+  - hooks/parts.py
 
 plugins:
   - search

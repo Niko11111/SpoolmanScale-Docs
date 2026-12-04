@@ -1,0 +1,261 @@
+{
+  "linkVersion": "v1",
+  "aliases": {},
+  "asOf": { "en": "December 2026", "de": "Dezember 2026" },
+  "usdPerEur": 1.17,
+
+  "shops": {
+    "digikey": { "name": "Digi-Key",
+      "note": { "en": "Shipping is free only above a minimum order value; below it, shipping costs a lot. Check before you order, or compare with AliExpress.",
+                "de": "Versand ist erst ab einem Mindestbestellwert frei, darunter kostet er viel. Vor dem Bestellen prüfen oder mit AliExpress vergleichen." } },
+    "elechouse": { "name": "Elechouse", "billsUsd": true },
+    "adafruit": { "name": "Adafruit", "billsUsd": true },
+    "aliexpress": { "name": "AliExpress", "perSeller": true },
+    "local": { "name": { "en": "Hardware store", "de": "Baumarkt" }, "local": true }
+  },
+
+  "roles": {
+    "must": { "en": "must", "de": "Pflicht" },
+    "pick": { "en": "pick one", "de": "eins wählen" },
+    "option": { "en": "option", "de": "Option" },
+    "included": { "en": "comes with the display", "de": "liegt dem Display bei" }
+  },
+
+  "parts": {
+    "wt32": { "name": "WT32-SC01 Plus", "offers": [
+      { "shop": "aliexpress", "seller": "wt32", "eur": 45, "url": "https://de.aliexpress.com/item/1005006050379552.html" },
+      { "shop": "digikey", "usd": 30, "eur": 32, "suggest": true,
+        "url": { "en": "https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/104990762/17180805",
+                 "de": "https://www.digikey.de/de/products/detail/seeed-technology-co-ltd/104990762/17180805" } } ] },
+    "pn532": { "name": "PN532 V3", "offers": [
+      { "shop": "aliexpress", "seller": "pn532", "eur": 4, "eurMax": 6, "url": "https://a.aliexpress.com/_ExScN8M" } ] },
+    "pn7160": { "name": { "en": "PN7160 module, I2C", "de": "PN7160-Modul, I2C" }, "offers": [
+      { "shop": "elechouse", "usd": 22, "url": "https://www.elechouse.com/product/pn7160-nfc-rfid-module/" } ] },
+    "nau": { "name": "NAU7802 (Adafruit 4538)", "offers": [
+      { "shop": "aliexpress", "seller": "nau", "url": "https://de.aliexpress.com/item/1005011685825986.html" },
+      { "shop": "aliexpress", "seller": "nau_screw", "eur": 12, "label": { "en": "AliExpress, with screw terminal", "de": "AliExpress, mit Schraubklemme" },
+        "url": "https://de.aliexpress.com/item/1005012212902964.html" },
+      { "shop": "adafruit", "usd": 6, "url": "https://www.adafruit.com/product/4538" },
+      { "shop": "digikey", "usd": 6, "eur": 6, "suggest": true,
+        "url": { "en": "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4538/16584123",
+                 "de": "https://www.digikey.de/de/products/detail/adafruit-industries-llc/4538/16584123" } } ] },
+    "hx711": { "name": "HX711", "offers": [
+      { "shop": "aliexpress", "seller": "cell", "eur": 2, "variant": "HX711 AD Module", "url": "https://de.aliexpress.com/item/1005010026091660.html" } ] },
+    "cell": { "name": { "en": "Load cell YZC-133, 2 kg", "de": "Wägezelle YZC-133, 2 kg" }, "offers": [
+      { "shop": "aliexpress", "seller": "cell_other", "url": "https://a.aliexpress.com/_EuhhVF2" },
+      { "shop": "aliexpress", "seller": "cell", "eur": 4, "variant": "2kg", "suggest": true,
+        "extra": { "en": "HX711 in the same shop", "de": "HX711 im selben Shop" },
+        "url": "https://de.aliexpress.com/item/1005010026091660.html" } ] },
+    "cable8_elec": { "when": { "reader": "pn7160" }, "qty": 2, "name": { "en": "8-pin cable MX1.25", "de": "8-Pin-Kabel MX1.25" }, "offers": [
+      { "shop": "elechouse", "usd": 1, "url": "https://www.elechouse.com/product/mx1-25mm-to-single-p-header-cable-8p/" } ] },
+    "cable8_dk": { "when": { "reader": "pn532" }, "qty": 2, "name": { "en": "8-pin cable MX1.25", "de": "8-Pin-Kabel MX1.25" }, "offers": [
+      { "shop": "digikey", "eur": 4,
+        "url": { "en": "https://www.digikey.com/en/products/detail/molex/2181120802/14309246",
+                 "de": "https://www.digikey.de/en/products/detail/molex/2181120802/14309246" } } ] },
+    "qwiic": { "name": { "en": "Qwiic cable QT to QT", "de": "Qwiic-Kabel QT auf QT" }, "offers": [
+      { "shop": "aliexpress", "seller": "qwiic", "eur": 2, "pack": 3, "url": "https://de.aliexpress.com/item/1005011904682215.html" } ] },
+    "usb_pigtail": { "name": { "en": "USB-C panel mount cable", "de": "USB-C-Einbaukabel" }, "offers": [
+      { "shop": "aliexpress", "seller": "usb_pigtail", "eur": 6, "shippingEur": 6, "url": "https://de.aliexpress.com/item/1005003488021890.html" } ] },
+    "usb_plug": { "name": { "en": "USB-C plug, open end", "de": "USB-C-Stecker, offenes Ende" }, "offers": [
+      { "shop": "aliexpress", "seller": "usb_plug", "eur": 2, "variant": "Type C 4Pin 25CM", "label": { "en": "Plug", "de": "Stecker" },
+        "url": "https://de.aliexpress.com/item/1005010499911527.html" } ] },
+    "usb_socket": { "name": { "en": "USB-C socket with plate", "de": "USB-C-Buchse mit Platte" }, "offers": [
+      { "shop": "aliexpress", "seller": "usb_socket", "eur": 2, "pack": 5, "variant": "4Pin", "label": { "en": "Socket", "de": "Buchse" },
+        "url": "https://de.aliexpress.com/item/1005007596840310.html" } ] },
+    "sht41": { "name": { "en": "Climate sensor SHT41", "de": "Klimasensor SHT41" }, "offers": [
+      { "shop": "adafruit", "usd": 6, "label": "Adafruit 5776", "url": "https://www.adafruit.com/product/5776" },
+      { "shop": "aliexpress", "seller": "sht41", "eur": 4, "variant": "SHT41", "suggest": true, "url": "https://de.aliexpress.com/item/1005005699292310.html" } ] },
+    "speaker": { "name": { "en": "Speaker 8 Ohm 2 W", "de": "Lautsprecher 8 Ohm 2 W" }, "offers": [
+      { "shop": "aliexpress", "seller": "speaker", "eur": 2, "suggest": true, "url": "https://de.aliexpress.com/item/1005008777164016.html" },
+      { "shop": "adafruit", "label": "Adafruit 3923", "url": "https://www.adafruit.com/product/3923" } ] },
+    "ntag": { "supply": true, "name": { "en": "NTAG215 stickers", "de": "NTAG215-Sticker" }, "offers": [
+      { "shop": "aliexpress", "seller": "ntag", "eur": 8, "pack": 50, "url": "https://de.aliexpress.com/item/1005012748390237.html" } ] },
+    "mifare": { "supply": true, "name": "MIFARE Classic 1K", "offers": [
+      { "shop": "aliexpress", "seller": "mifare", "eur": 4, "pack": 20, "url": "https://de.aliexpress.com/item/1005013651517231.html" } ] },
+    "debug": { "supply": true, "name": { "en": "Debug board ZXACC-ESPDB", "de": "Debug-Board ZXACC-ESPDB" }, "offers": [
+      { "shop": "aliexpress", "seller": "debug", "eur": 9, "url": "https://a.aliexpress.com/_Eu5Y0Ug" } ] },
+    "screws": { "name": { "en": "Screws, wire, heat shrink", "de": "Schrauben, Litze, Schrumpfschlauch" }, "offers": [
+      { "shop": "local", "eur": 5, "label": { "en": "see Other material", "de": "siehe Weiteres Material" },
+        "url": { "en": "#other-material", "de": "#weiteres-material" } } ] }
+  },
+
+  "table": [
+    { "images": ["wt32.png"], "group": "Display", "role": "must", "parts": ["wt32"],
+      "text": { "en": "WT32-SC01 **Plus** (ESP32-S3, 480×320, ST7796). The plain WT32-SC01 does not work",
+                "de": "WT32-SC01 **Plus** (ESP32-S3, 480x320, ST7796). Das einfache WT32-SC01 geht nicht" } },
+    { "images": ["pn532.png"], "group": "Reader", "role": "pick", "parts": ["pn532"],
+      "text": { "en": "PN532, budget and proven, does not read OpenPrintTag ([which reader?](#reader-choice))",
+                "de": "PN532, günstig und bewährt, liest kein OpenPrintTag ([welcher Reader?](#reader-choice))" } },
+    { "images": ["pn7160.png"], "group": "Reader", "role": "pick", "parts": ["pn7160"],
+      "text": { "en": "Elechouse PN7160 NFC module, I2C version, reads most tags including OpenPrintTag (firmware 0.9.0 onwards, [which reader?](#reader-choice))",
+                "de": "Elechouse PN7160 NFC-Modul, I2C-Version, liest die meisten Tags inklusive OpenPrintTag (ab Firmware 0.9.0, [welcher Reader?](#reader-choice))" } },
+    { "images": ["nau7802.png"], "group": { "en": "ADC", "de": "AD-Wandler" }, "role": "pick", "parts": ["nau"],
+      "text": { "en": "NAU7802 (Adafruit recommended)", "de": "NAU7802 (Adafruit empfohlen)" } },
+    { "images": ["hx711.png"], "group": { "en": "ADC", "de": "AD-Wandler" }, "role": "pick", "parts": ["hx711"],
+      "text": { "en": "HX711, cheaper (firmware 0.9.0 onwards). Takes its 3.3 V from the DEBUG socket, see [Wiring](wiring.md#display-connectors)",
+                "de": "HX711, günstiger (ab Firmware 0.9.0). Holt sich 3,3 V von der DEBUG-Buchse, siehe [Verkabelung](wiring.md#display-connectors)" } },
+    { "images": ["loadcell.png"], "group": { "en": "Load cell", "de": "Wägezelle" }, "role": "must", "parts": ["cell"],
+      "text": { "en": "YZC-133 **2 kg** beam cell (5 kg works too)", "de": "YZC-133 **2 kg** Balkenzelle (5 kg geht auch)" } },
+    { "images": ["cable_8p.png"], "group": { "en": "Cable", "de": "Kabel" }, "role": "must", "parts": ["cable8_elec", "cable8_dk"],
+      "text": { "en": "**8-pin cable, 2 to 3**: MX1.25 (Molex PicoBlade), about 20 cm, for the I/O socket",
+                "de": "**8-poliges Kabel, 2 bis 3 Stück**: MX1.25 (Molex PicoBlade), ca. 20 cm, für die I/O-Buchse" } },
+    { "images": [], "group": { "en": "Cable", "de": "Kabel" }, "role": "included", "parts": [],
+      "text": { "en": "7-pin cable for the DEBUG socket (HX711, PN7160, climate sensor)",
+                "de": "7-poliges Kabel für die DEBUG-Buchse (HX711, PN7160, Klimasensor)" } },
+    { "images": ["jst_cables.png"], "group": { "en": "Cable", "de": "Kabel" }, "role": "option", "parts": ["qwiic"],
+      "text": { "en": "STEMMA QT / Qwiic, JST SH 1.0, 4-pin: QT to QT 100 mm (climate sensor), QT to Dupont (removable NAU7802)",
+                "de": "STEMMA QT / Qwiic, JST SH 1.0, 4-polig: QT auf QT 100 mm (Klimasensor), QT auf Dupont (NAU7802 steckbar)" } },
+    { "images": ["usbc_mount.png"], "group": "USB-C", "role": "pick", "parts": ["usb_pigtail"],
+      "text": { "en": "Panel mount cable 90°, 30 cm, full USB-C PD + data, plug and play, no soldering",
+                "de": "Einbaukabel 90°, 30 cm, volles USB-C PD + Daten, Plug-and-Play, ohne Löten" } },
+    { "images": ["usbc_pigtail.png", "usbc_socket.png"], "group": "USB-C", "role": "pick", "parts": ["usb_plug", "usb_socket"],
+      "text": { "en": "To solder, cheaper: 90° plug with open end and a socket with mounting plate, both in the 4-pin variant. 4-pin keeps the data lines, so flashing over USB still works. Test once with a USB-C to USB-C cable from a charger: if the scale stays dark, the socket lacks the CC resistors",
+                "de": "Zum Löten, günstiger: 90°-Stecker mit offenem Ende und Buchse mit Befestigungsplatte, beide in der 4-poligen Variante. 4-polig führt die Datenleitungen mit, so geht Flashen über USB weiter. Einmal mit einem USB-C-auf-USB-C-Kabel an einem Ladegerät testen: Bleibt die Waage dunkel, fehlen der Buchse die CC-Widerstände" } },
+    { "images": ["sht41.png"], "group": { "en": "Climate", "de": "Klima" }, "role": "option", "parts": ["sht41"],
+      "text": { "en": "SHT41 for temperature and humidity where the filament is stored, firmware 0.9.0 onwards. Runs on the I2C bus at 3.3 V; how to connect it follows",
+                "de": "SHT41 für Temperatur und Luftfeuchte am Lagerort, ab Firmware 0.9.0. Läuft am I2C-Bus mit 3,3 V; wie er angeschlossen wird, folgt" } },
+    { "images": ["speaker.png"], "group": { "en": "Sound", "de": "Ton" }, "role": "option", "parts": ["speaker"],
+      "text": { "en": "Speaker for the SPK socket, firmware 0.9.0 onwards: 4 to 8 Ω, 1 to 3 W, 2-pin MX1.25 plug. The closed box 25 × 35 mm, **8 Ω 2 W**, has no bare metal at the back and is loud enough at the default volume. Tape or hot glue",
+                "de": "Lautsprecher für die SPK-Buchse, ab Firmware 0.9.0: 4 bis 8 Ω, 1 bis 3 W, 2-poliger MX1.25-Stecker. Die geschlossene Box 25 × 35 mm, **8 Ω 2 W**, hat hinten kein blankes Metall und ist bei der Standardlautstärke laut genug. Klebeband oder Heißkleber" } },
+    { "images": ["ntag215.png"], "group": "Tags", "role": "option", "parts": ["ntag"],
+      "text": { "en": "**NTAG215** stickers, 25 mm: the scale writes its own format, OpenSpool, TigerTag and others. NTAG213 is too small to write, see [NFC tags](../use/tags.md#which-tags-work). Sold everywhere, Amazon or a local shop is often just as cheap",
+                "de": "**NTAG215**-Aufkleber, 25 mm: Die Waage schreibt ihr eigenes Format, OpenSpool, TigerTag und andere. NTAG213 ist zum Beschreiben zu klein, siehe [NFC-Tags](../use/tags.md#welche-tags-funktionieren). Gibt es überall, bei Amazon oder vor Ort oft genauso günstig" } },
+    { "images": ["mifare1k.png"], "group": "Tags", "role": "option", "parts": ["mifare"],
+      "text": { "en": "**MIFARE Classic 1K** (S50), for rebuilding Creality spools. Plain S50 is enough, no \"magic\" tags needed; not Ultralight, DESFire or 4K. Also on Amazon or at a local shop",
+                "de": "**MIFARE Classic 1K** (S50), zum Nachbauen von Creality-Spulen. Einfache S50 reichen, keine \"Magic\"-Tags nötig; nicht Ultralight, DESFire oder 4K. Auch bei Amazon oder vor Ort" } },
+    { "images": [], "group": { "en": "Printer", "de": "Drucker" }, "role": "option", "parts": [],
+      "text": { "en": "**Phomemo M220** label printer, prints spool labels over Bluetooth",
+                "de": "**Phomemo M220**-Etikettendrucker, druckt Spulenetiketten per Bluetooth" } },
+    { "images": ["espdb.png"], "group": "Debug", "role": "option", "parts": ["debug"],
+      "text": { "en": "Debug board ZXACC-ESPDB. Hardly needed any more: only if you plan to work on the firmware yourself, it makes recovering the board safer. Comes with a 7-pin cable with plugs at both ends",
+                "de": "Debug-Board ZXACC-ESPDB. Wird eigentlich nicht mehr gebraucht: nur wenn du selbst an der Firmware arbeiten willst, lässt sich das Board damit sicherer wiederherstellen. Ein 7-poliges Kabel mit Steckern an beiden Enden liegt bei" } }
+  ],
+
+  "delivered": { "part": "pn7160", "goodsUsd": 24, "shippingUsd": 10, "dutyUsd": 11, "vatUsd": 9, "totalUsd": 53, "totalEur": 45 },
+
+  "cost": [
+    { "kind": "range", "parts": ["wt32"], "label": "WT32-SC01 Plus" },
+    { "kind": "build", "fixed": { "reader": "pn532" },
+      "label": { "en": "Reader, ADC, load cell, cables, USB-C", "de": "Reader, AD-Wandler, Wägezelle, Kabel, USB-C" },
+      "suffix": { "en": "with the PN532", "de": "mit PN532" } },
+    { "kind": "delivered", "label": { "en": "PN7160 from Elechouse instead", "de": "PN7160 von Elechouse stattdessen" } },
+    { "kind": "range", "parts": ["screws"], "label": { "en": "Screws, wire, heat shrink", "de": "Schrauben, Litze, Schrumpfschlauch" } },
+    { "kind": "text", "label": { "en": "Shipping, customs and fees", "de": "Versand, Zoll und Gebühren" },
+      "text": { "en": "depends on your country", "de": "je nach Land" } },
+    { "kind": "total", "label": { "en": "Total, without shipping and customs", "de": "Gesamt, ohne Versand und Zoll" } }
+  ],
+
+  "base": ["wt32", "cell", "cable8_dk", "cable8_elec", "screws"],
+
+  "groups": [
+    { "id": "reader", "kind": "one", "default": "pn532",
+      "title": { "en": "NFC reader", "de": "NFC-Reader" },
+      "hint": { "en": "pick one", "de": "eins wählen" },
+      "options": [
+        { "id": "pn532", "name": "PN532", "image": "pn532.png", "parts": ["pn532"],
+          "sub": { "en": "Cheap and proven. Reads Bambu Lab, Creality, Snapmaker, Anycubic, TigerTag, OpenSpool and FilaMan (OpenTag3D, Qidi and Elegoo planned). Not OpenPrintTag.",
+                   "de": "Günstig und bewährt. Liest Bambu Lab, Creality, Snapmaker, Anycubic, TigerTag, OpenSpool und FilaMan (OpenTag3D, Qidi und Elegoo geplant). Kein OpenPrintTag." } },
+        { "id": "pn7160", "name": "PN7160", "image": "pn7160.png", "parts": ["pn7160"], "deliveredTag": true,
+          "sub": { "en": "Everything the PN532 reads, plus OpenPrintTag. Same shape: a drop-in replacement. Only from Elechouse.",
+                   "de": "Alles, was der PN532 liest, dazu OpenPrintTag. Gleiche Bauform: ein Drop-in-Ersatz. Nur bei Elechouse." } }
+      ] },
+    { "id": "adc", "kind": "one", "default": "nau",
+      "title": { "en": "Weighing", "de": "Wiegen" },
+      "hint": { "en": "pick one", "de": "eins wählen" },
+      "options": [
+        { "id": "nau", "name": "NAU7802", "image": "nau7802.png", "parts": ["nau"],
+          "sub": { "en": "Quiet 24-bit converter on I2C. Our recommendation.",
+                   "de": "Rauscharmer 24-Bit-Wandler am I2C. Unsere Empfehlung." } },
+        { "id": "hx711", "name": "HX711", "image": "hx711.png", "parts": ["hx711"],
+          "sub": { "en": "Cheapest, same shop as the load cell. Two data wires, soldered.",
+                   "de": "Am günstigsten, im selben Shop wie die Wägezelle. Zwei Datenadern, gelötet." } }
+      ] },
+    { "id": "usb", "kind": "one", "default": "solder",
+      "title": { "en": "USB-C in the case", "de": "USB-C im Gehäuse" },
+      "hint": { "en": "pick one", "de": "eins wählen" },
+      "options": [
+        { "id": "solder", "name": { "en": "Plug and socket", "de": "Stecker und Buchse" }, "image": "usbc_socket.png", "parts": ["usb_plug", "usb_socket"],
+          "sub": { "en": "Solder it yourself. Take the 4-pin variants, they keep the data lines.",
+                   "de": "Selbst löten. Nimm die 4-Pin-Varianten, sie behalten die Datenleitungen." } },
+        { "id": "pigtail", "name": { "en": "Panel mount cable", "de": "Einbaukabel" }, "image": "usbc_mount.png", "parts": ["usb_pigtail"],
+          "sub": { "en": "Plug and play, nothing to solder. One seller, the price includes shipping.",
+                   "de": "Einstecken, nichts zu löten. Ein Händler, der Preis enthält den Versand." } }
+      ] },
+    { "id": "extras", "kind": "many",
+      "title": { "en": "Extras", "de": "Extras" },
+      "hint": { "en": "built into the scale", "de": "werden eingebaut" },
+      "options": [
+        { "id": "climate", "name": { "en": "Climate sensor SHT41", "de": "Klimasensor SHT41" }, "image": "sht41.png", "parts": ["sht41"],
+          "sub": { "en": "Temperature and humidity at the spool.", "de": "Temperatur und Luftfeuchte an der Spule." } },
+        { "id": "speaker", "name": { "en": "Speaker", "de": "Lautsprecher" }, "image": "speaker.png", "parts": ["speaker"], "default": true,
+          "sub": { "en": "8 Ohm 2 W box with MX1.25 plug. Beeps on scan and write.", "de": "8-Ohm-2-W-Box mit MX1.25-Stecker. Piept beim Scannen und Schreiben." } }
+      ] },
+    { "id": "supplies", "kind": "many",
+      "title": { "en": "Supplies and tools", "de": "Zubehör und Werkzeug" },
+      "hint": { "en": "not part of the scale", "de": "nicht Teil der Waage" },
+      "options": [
+        { "id": "ntag", "name": { "en": "NTAG215 stickers", "de": "NTAG215-Sticker" }, "image": "ntag215.png", "parts": ["ntag"],
+          "sub": { "en": "For your own spools. Also on Amazon or in a local shop.", "de": "Für eigene Spulen. Auch bei Amazon oder im Laden um die Ecke." } },
+        { "id": "mifare", "name": "MIFARE Classic 1K", "image": "mifare1k.png", "parts": ["mifare"],
+          "sub": { "en": "Only to write Creality-style tags.", "de": "Nur zum Schreiben von Creality-Tags." } },
+        { "id": "debug", "name": { "en": "Debug board", "de": "Debug-Board" }, "image": "espdb.png", "parts": ["debug"],
+          "sub": { "en": "Hardly needed: only for firmware work, makes recovery safer.", "de": "Kaum noch nötig: nur für Arbeit an der Firmware, macht das Wiederherstellen sicherer." } }
+      ] }
+  ],
+
+  "debugWhen": [ { "reader": "pn7160" }, { "adc": "hx711" }, { "climate": true } ],
+
+  "wiring": [
+    { "when": { "reader": "pn532" }, "title": { "en": "PN532, switches on I2C", "de": "PN532, Schalter auf I2C" },
+      "rows": [ { "from": "I/O 1 (5 V)", "to": "VCC" }, { "from": "I/O 2 (GND)", "to": "GND" }, { "from": "I/O 3 (SDA)", "to": "SDA" },
+                { "from": "I/O 4 (SCL)", "to": "SCL" }, { "from": "I/O 7 (GPIO14)", "to": "RSTPDN" }, { "from": "I/O 8 (GPIO21)", "to": "IRQ" } ] },
+    { "when": { "reader": "pn7160" }, "title": "PN7160",
+      "rows": [ { "from": "I/O 1 (5 V)", "to": "VANT" }, { "from": { "en": "DEBUG 2 (3.3 V)", "de": "DEBUG 2 (3,3 V)" }, "to": "VDD" },
+                { "from": "I/O 2 (GND)", "to": "GND" }, { "from": "I/O 3 (SDA)", "to": "SDA" }, { "from": "I/O 4 (SCL)", "to": "SCL" },
+                { "from": "I/O 7 (GPIO14)", "to": "VEN" }, { "from": "I/O 8 (GPIO21)", "to": "IRQ" } ] },
+    { "when": { "adc": "nau" }, "title": "NAU7802",
+      "rows": [ { "from": "I/O 1 (5 V)", "to": "VIN", "testing": true }, { "from": "I/O 2 (GND)", "to": "GND" },
+                { "from": "I/O 3 (SDA)", "to": "SDA" }, { "from": "I/O 4 (SCL)", "to": "SCL" } ] },
+    { "when": { "adc": "hx711" }, "title": "HX711",
+      "rows": [ { "from": { "en": "DEBUG 2 (3.3 V)", "de": "DEBUG 2 (3,3 V)" }, "to": "VCC" }, { "from": "I/O 2 (GND)", "to": "GND" },
+                { "from": "I/O 5 (GPIO12)", "to": "SCK" }, { "from": "I/O 6 (GPIO13)", "to": "DT" } ] },
+    { "when": {}, "title": { "en": "Load cell, usual colours: check your cell", "de": "Wägezelle, übliche Farben: an deiner Zelle prüfen" },
+      "rows": [ { "from": { "en": "red", "de": "rot" }, "to": "E+" }, { "from": { "en": "black", "de": "schwarz" }, "to": "E-" },
+                { "from": { "en": "green", "de": "grün" }, "to": "A+" }, { "from": { "en": "white", "de": "weiß" }, "to": "A-" } ] },
+    { "when": { "climate": true }, "title": "SHT41",
+      "rows": [ { "from": { "en": "DEBUG 2 (3.3 V)", "de": "DEBUG 2 (3,3 V)" }, "to": "VIN", "testing": { "adc": "nau" } },
+                { "from": "I/O 2 (GND)", "to": "GND" }, { "from": "I/O 3 (SDA)", "to": "SDA" }, { "from": "I/O 4 (SCL)", "to": "SCL" } ] },
+    { "when": { "speaker": true }, "title": { "en": "Speaker", "de": "Lautsprecher" },
+      "rows": [ { "from": { "en": "Speaker plug", "de": "Lautsprecher-Stecker" }, "to": { "en": "SPK socket", "de": "SPK-Buchse" } } ] },
+    { "when": { "reader": "pn7160", "adc": "hx711", "climate": false }, "title": "Pull-ups",
+      "rows": [ { "from": { "en": "4.7 kOhm from SDA and from SCL to 3.3 V, only if the reader drops out",
+                            "de": "4,7 kOhm von SDA und von SCL nach 3,3 V, nur wenn der Reader aussetzt" }, "testing": true } ] }
+  ],
+
+  "steps": [
+    { "when": {}, "anchor": { "en": "1-order-the-parts-print-the-case", "de": "1-teile-bestellen-gehause-drucken" },
+      "title": { "en": "Order the parts and print the case", "de": "Teile bestellen und Gehäuse drucken" },
+      "text": { "en": "The case is on MakerWorld.", "de": "Das Gehäuse liegt auf MakerWorld." } },
+    { "when": {}, "anchor": { "en": "2-flash-first-just-to-test", "de": "2-zuerst-flashen-nur-zum-testen" },
+      "title": { "en": "Flash first, just to test", "de": "Zuerst flashen, nur zum Testen" },
+      "text": { "en": "Web flasher in Chrome or Edge. The firmware finds your reader and converter by itself.", "de": "Web-Flasher in Chrome oder Edge. Die Firmware erkennt Reader und Wandler selbst." } },
+    { "when": { "reader": "pn532" }, "anchor": { "en": "3-pn532-switches-to-i2c", "de": "3-pn532-schalter-auf-i2c" },
+      "title": { "en": "Set the PN532 to I2C", "de": "PN532 auf I2C stellen" },
+      "text": { "en": "Two small switches on the board.", "de": "Zwei kleine Schalter auf der Platine." } },
+    { "when": {}, "anchor": { "en": "4-wiring", "de": "4-verkabeln" },
+      "title": { "en": "Build the harness and solder", "de": "Kabelbaum bauen und löten" },
+      "text": { "en": "Following your wiring above.", "de": "Nach deiner Verkabelung oben." } },
+    { "when": {}, "anchor": { "en": "5-load-cell-to-the-nau7802", "de": "5-wagezelle-an-die-nau7802" },
+      "title": { "en": "Connect the load cell", "de": "Wägezelle anschließen" },
+      "text": { "en": "Four wires to the converter.", "de": "Vier Adern an den Wandler." } },
+    { "when": {}, "anchor": { "en": "6-screw-down-the-load-cell", "de": "6-wagezelle-verschrauben" },
+      "title": { "en": "Screw down the load cell", "de": "Wägezelle verschrauben" } },
+    { "when": { "usb": "solder" }, "anchor": { "en": "7-fit-the-usb-c-socket-close-the-case", "de": "7-usb-c-buchse-einbauen-gehause-schlieen" },
+      "title": { "en": "Solder plug and socket, fit them, close the case", "de": "Stecker und Buchse löten, einbauen, Gehäuse schließen" } },
+    { "when": { "usb": "pigtail" }, "anchor": { "en": "7-fit-the-usb-c-socket-close-the-case", "de": "7-usb-c-buchse-einbauen-gehause-schlieen" },
+      "title": { "en": "Fit the USB-C cable, close the case", "de": "USB-C-Kabel einbauen, Gehäuse schließen" } },
+    { "when": {}, "anchor": { "en": "8-power-on-set-up-calibrate", "de": "8-einschalten-einrichten-kalibrieren" },
+      "title": { "en": "Power on, set up, calibrate", "de": "Einschalten, einrichten, kalibrieren" },
+      "text": { "en": "Wi-Fi, your backend, one known weight.", "de": "WLAN, dein Backend, ein bekanntes Gewicht." } }
+  ]
+}
