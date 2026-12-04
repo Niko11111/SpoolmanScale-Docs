@@ -100,8 +100,8 @@ is what counts.
                                     ┌──────────────────────┐
                                     │ E+ ── Load cell RED   │
                                     │ E- ── Load cell BLACK │
-                                    │ A+ ── Load cell WHITE │
-                                    │ A- ── Load cell GREEN │
+                                    │ A+ ── Load cell GREEN │
+                                    │ A- ── Load cell WHITE │
                                     └──────────────────────┘
     ```
 
@@ -143,8 +143,8 @@ load cell goes into the screw terminals:
 |---|---|---|
 | Red | E+ | Excitation + |
 | Black | E- | Excitation - |
-| White | A+ | Signal + |
-| Green | A- | Signal - |
+| Green | A+ | Signal + |
+| White | A- | Signal - |
 
 Twist the wires and lay them without strain. If the scale shows negative
 values, swap A+ and A-.

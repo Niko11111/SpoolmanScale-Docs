@@ -216,8 +216,8 @@ Die vier Adern der Wägezelle kommen in die Schraubklemmen der NAU7802:
 |---|---|
 | Rot | E+ |
 | Schwarz | E- |
-| Weiß | A+ |
-| Grün | A- |
+| Grün | A+ |
+| Weiß | A- |
 
 **Verdrill die vier Adern** und leg sie ohne Zug. Ein Kabel, das an der Zelle
 zieht oder lose herumliegt, lässt die Anzeige springen.

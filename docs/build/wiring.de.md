@@ -100,8 +100,8 @@ Pinnummer.
                                     ┌──────────────────────┐
                                     │ E+ ── Wägezelle ROT   │
                                     │ E- ── Wägezelle SCHW. │
-                                    │ A+ ── Wägezelle WEISS │
-                                    │ A- ── Wägezelle GRÜN  │
+                                    │ A+ ── Wägezelle GRÜN  │
+                                    │ A- ── Wägezelle WEISS │
                                     └──────────────────────┘
     ```
 
@@ -143,8 +143,8 @@ SCL). Die Wägezelle kommt in die Schraubklemmen:
 |---|---|---|
 | Rot | E+ | Speisung + |
 | Schwarz | E- | Speisung - |
-| Weiß | A+ | Signal + |
-| Grün | A- | Signal - |
+| Grün | A+ | Signal + |
+| Weiß | A- | Signal - |
 
 Adern verdrillen und ohne Zug legen. Zeigt die Waage negative Werte, A+ und A-
 tauschen.

@@ -126,8 +126,8 @@ führt direkt dorthin.
 Die Waage liest bei leerer Plattform stark negativ und hat seit dem Start nie
 ein positives Gewicht gesehen. Auflegen macht die Zahl **kleiner** statt größer.
 
-**Abhilfe:** an der NAU7802 die beiden Signaladern tauschen, A+ (weiß) und
-A- (grün). Danach neu tarieren und kalibrieren.
+**Abhilfe:** an der NAU7802 die beiden Signaladern tauschen, A+ (grün) und
+A- (weiß). Danach neu tarieren und kalibrieren.
 
 !!! warning "Nach dem Verkabeln neu kalibrieren"
     Eine Kalibrierung, die bei falscher Verkabelung entstanden ist, bleibt
@@ -144,7 +144,7 @@ Der Messwert schwankt dauerhaft, obwohl auf der Plattform nichts bewegt wird.
 
 Das ist typisch für eine **lose Ader** an der NAU7802.
 
-**Prüfe:** E+ (rot), E- (schwarz), A+ (weiß) und A- (grün) auf kalte
+**Prüfe:** E+ (rot), E- (schwarz), A+ (grün) und A- (weiß) auf kalte
 Lötstellen. Prüfe außerdem, ob ein Kabel gegen die Wiegeplattform drückt.
 
 ---

@@ -78,8 +78,8 @@ The load cell's four wires go to the screw terminals:
 |---|---|---|
 | Red | `E+` | Excitation + |
 | Black | `E-` | Excitation - |
-| White | `A+` | Signal + |
-| Green | `A-` | Signal - |
+| Green | `A+` | Signal + |
+| White | `A-` | Signal - |
 
 If the numbers go down when you add weight, A+ and A- are swapped, see
 [Load cell reversed](../help/index.md#load-cell-reversed). On ready-made

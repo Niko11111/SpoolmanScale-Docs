@@ -78,8 +78,8 @@ Die vier Adern der Wägezelle gehen an die Schraubklemmen:
 |---|---|---|
 | Rot | `E+` | Speisung + |
 | Schwarz | `E-` | Speisung - |
-| Weiß | `A+` | Signal + |
-| Grün | `A-` | Signal - |
+| Grün | `A+` | Signal + |
+| Weiß | `A-` | Signal - |
 
 Werden die Zahlen beim Auflegen kleiner, sind A+ und A- vertauscht, siehe
 [Wägezelle verpolt](../help/index.md#wagezelle-verpolt). Bei fertigen

@@ -213,8 +213,8 @@ The four wires of the load cell go into the NAU7802's screw terminals:
 |---|---|
 | Red | E+ |
 | Black | E- |
-| White | A+ |
-| Green | A- |
+| Green | A+ |
+| White | A- |
 
 **Twist the four wires** and lay them without strain. A cable that pulls on
 the cell or lies loose makes the reading jump.

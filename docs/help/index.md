@@ -124,7 +124,7 @@ The scale reads far below zero with an empty platform and has never seen a
 positive weight since it started. Loading it makes the number go **down**
 instead of up.
 
-**Fix:** swap the two signal wires on the NAU7802, A+ (white) and A- (green).
+**Fix:** swap the two signal wires on the NAU7802, A+ (green) and A- (white).
 Then tare and calibrate again.
 
 !!! warning "Recalibrate after fixing the wiring"
@@ -141,7 +141,7 @@ The reading keeps swinging although nothing on the platform is moving.
 
 That is typical for a **loose wire** on the NAU7802.
 
-**Check:** E+ (red), E- (black), A+ (white) and A- (green) for cold solder
+**Check:** E+ (red), E- (black), A+ (green) and A- (white) for cold solder
 joints. Also check whether a cable is pressing against the weighing platform.
 
 ---
