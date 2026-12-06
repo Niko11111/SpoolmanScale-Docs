@@ -239,6 +239,12 @@ die Kalibrierung sofort, **Verstanden** verschiebt sie auf später.
 
 Einzelheiten in [Wiegen & Kalibrieren](weighing.md).
 
+Direkt nach der Kalibrierung, auch wenn du sie auf später verschoben hast,
+fragt die Einrichtung nach der **Wägezelle**: Tipp die Zeile an und wähle die
+Nennlast, die auf dem Aufkleber deiner Zelle steht. **Weiter** ohne Auswahl
+lässt die Prüfung aus. Was die Einstellung bewirkt, steht unter
+[Wägezelle](weighing.md#wagezelle).
+
 !!! note "Ohne Wägezelle"
     Ein Gerät ohne Wägezelle überspringt das. Schalte
     **Einstellungen → Spulen & Waage → Waage vorhanden** aus und starte neu: Das Gerät

@@ -231,6 +231,11 @@ calibration straight away, **Got it!** leaves it for later.
 
 Details and the finer points in [Weighing & calibration](weighing.md).
 
+Right after the calibration, even if you left it for later, the setup asks for
+the **Load cell**: tap the row and pick the rated load printed on your cell's
+label. **Next** without a pick leaves the check off. What the setting does is
+in [Load cell](weighing.md#load-cell).
+
 !!! note "No load cell fitted"
     A device built without a load cell skips this. Turn off
     **Settings → Spools & scale → Scale fitted** and restart: the device then works as

@@ -37,6 +37,43 @@ nicht neu kalibriert, hat das Gewicht danach auf neue Weise falsch.
 
 ---
 
+## Wägezelle
+
+**Einstellungen → Spulen & Waage → Wägezelle**
+
+Hier stellst du ein, wie viel deine Wägezelle tragen darf: **Nicht
+eingestellt**, 1, 2, 3, 5, 10 oder 20 kg. Die Nennlast steht auf dem Aufkleber
+der Zelle. Die Bauanleitung empfiehlt 2 kg. Dieselbe Einstellung findest du in
+der [Weboberfläche](web.md) bei der Kalibrierung.
+
+| Last auf der Zelle | Was passiert |
+|---|---|
+| unter der Nennlast | nichts, wie gewohnt |
+| ab der Nennlast (100 %) | gelbes Banner **Überlast - Wägezelle über Nennlast**. Gewogen und gespeichert wird weiter |
+| über 120 % | rotes Banner **Außer Messbereich - nicht gespeichert**, das Gewicht wird rot. Nichts geht an Spoolman, FilaMan oder BamBuddy |
+
+Bei einer 2-kg-Zelle heißt das: Bis 2400 g erscheint nur der Hinweis. 120 % ist
+die sichere Überlast laut Datenblatt der YZC-133. Darüber kann sich die Zelle
+dauerhaft verbiegen, und jede Messung liegt außerhalb ihres Messbereichs.
+
+Die Sperre gilt für jeden Weg, auf dem ein Gewicht vom Teller ins Lager geht:
+**Gewicht updaten**, das automatische Wiegen, die AMS-Zuordnung, das Anlegen
+einer neuen Spule und ein gewogenes Leerspulengewicht. Die Waage sagt dir in
+einem Fenster **Nicht gespeichert**, warum. Nimm die Spule ab und wiege neu.
+
+!!! info "Gezählt wird die ganze Last"
+    Die Waage zählt die Last ab dem Nullpunkt der Kalibrierung, nicht ab dem
+    letzten TARE. Hast du mit einer Spule auf der Plattform tariert, zeigt die
+    Anzeige 0 g, die Zelle trägt die Spule aber trotzdem. Dafür muss die Waage
+    einmal mit einer Firmware kalibriert worden sein, die diese Einstellung
+    kennt. Bis dahin steht in der Zeile **Nennlast 2 kg, neu kalibrieren**, und
+    die Waage zählt ab dem letzten TARE.
+
+**Nicht eingestellt** ist die Voreinstellung und prüft nichts. Eine Waage nach
+dem Update verhält sich also genau wie vorher.
+
+---
+
 ## Tarieren
 
 **TARE** setzt die Waage bei leerer Plattform auf null. Mach das, wann immer der

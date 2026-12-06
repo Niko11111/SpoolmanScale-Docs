@@ -52,6 +52,20 @@ der Pi.
     - Prüfen, ob das Spulengewicht im Bestand richtig hinterlegt ist
     - Beutelgewicht anpassen über **Einstellungen → Spulen & Waage → Beutelgewicht**
 
+??? question "Banner „Überlast“ oder „Außer Messbereich - nicht gespeichert“"
+    Auf der Wägezelle liegt mehr, als unter **Einstellungen → Spulen & Waage →
+    Wägezelle** eingestellt ist: ab der Nennlast der gelbe Hinweis, über 120 %
+    das rote Banner, und dann wird nichts gespeichert.
+
+    - Spule abnehmen. Das rote Banner geht weg, sobald die Last wieder unter
+      120 % liegt
+    - Stimmt die eingestellte Größe mit dem Aufkleber deiner Zelle überein?
+    - Hast du mit etwas auf der Plattform tariert? Die Waage zählt die ganze
+      Last auf der Zelle, auch wenn die Anzeige 0 g zeigt. Plattform leer
+      räumen und TARE drücken
+    - Im Log steht bei jedem Überschreiten eine Zeile `Load cell:` mit Gramm,
+      Prozent und dem Höchstwert
+
 ---
 
 ## NFC

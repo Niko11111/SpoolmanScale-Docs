@@ -35,6 +35,42 @@ correcting the wires without recalibrating leaves the weight wrong in a new way.
 
 ---
 
+## Load cell
+
+**Settings → Spools & scale → Load cell**
+
+Tell the scale how much its load cell may carry: **Not set**, 1, 2, 3, 5, 10 or
+20 kg. The rated load is on the cell's label. The build guide recommends 2 kg.
+The same setting is in the [web interface](web.md), next to the calibration.
+
+| Load on the cell | What happens |
+|---|---|
+| below the rated load | nothing, as usual |
+| from the rated load (100 %) | amber banner **Overload - load cell over rated load**. Weighing and saving go on |
+| above 120 % | red banner **Out of range - weight not saved**, the weight turns red. Nothing goes to Spoolman, FilaMan or BamBuddy |
+
+On a 2 kg cell that means only the notice up to 2400 g. 120 % is the safe
+overload in the YZC-133 datasheet. Beyond it the cell can bend for good, and
+every reading is outside the range it was made to measure.
+
+The block covers every way a weight gets from the pad into the inventory:
+**Update Weight**, the automatic weighing, the AMS assignment, creating a new
+spool and a weighed empty spool weight. A **Not saved** popup tells you why.
+Take the spool off and weigh again.
+
+!!! info "The whole load counts"
+    The scale counts the load from the calibration's zero, not from the last
+    TARE. If you tared with a spool on the platform, the display reads 0 g but
+    the cell still carries the spool. For that the scale has to be calibrated
+    once with a firmware that knows this setting. Until then the row says
+    **Rated load 2 kg, calibrate again**, and the scale counts from the last
+    TARE.
+
+**Not set** is the default and checks nothing, so an updated scale behaves
+exactly as before.
+
+---
+
 ## Tare
 
 **TARE** zeroes the scale with the platform empty. Do it whenever the empty

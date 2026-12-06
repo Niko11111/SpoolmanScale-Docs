@@ -48,6 +48,19 @@ Problems the scale cannot work out by itself: network, backend, tags, the Pi.
     - Check if the spool weight is set correctly in Spoolman
     - Update bag weight via **Settings → Spools & scale → Bag weight**
 
+??? question "Banner \"Overload\" or \"Out of range - weight not saved\""
+    The load cell carries more than is set under **Settings → Spools & scale →
+    Load cell**: from the rated load the amber notice, above 120 % the red
+    banner, and then nothing is saved.
+
+    - Take the spool off. The red banner goes once the load is back under 120 %
+    - Does the size set match the label on your cell?
+    - Did you tare with something on the platform? The scale counts the whole
+      load on the cell, even when the display reads 0 g. Clear the platform
+      and press TARE
+    - Every crossing leaves a `Load cell:` line in the log, with grams, percent
+      and the peak
+
 ---
 
 ## NFC
