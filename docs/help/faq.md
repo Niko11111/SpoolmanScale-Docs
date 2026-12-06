@@ -116,6 +116,16 @@ locations, and the weights leave the screen.
 
 ---
 
+### How much power does it draw? Can it run on a battery?
+
+A USB-C power supply with 5 V and at least 1 A is enough. In deep sleep, which
+is on from the factory, the scale draws about a tenth of what it draws awake.
+A battery works, but is still experimental: the display board has no charger
+of its own, so it takes extra modules. Values, the sleep modes and the parts:
+[Power & battery](../build/power.md).
+
+---
+
 ### Why this display, and will there be a bigger one?
 
 The WT32-SC01 Plus was a choice at the very start, and it gives a small, tidy

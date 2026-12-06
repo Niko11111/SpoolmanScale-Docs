@@ -148,6 +148,7 @@ plugins:
             Assembly: Zusammenbau
             Printing the case: Gehäuse drucken
             The parts in detail: Die Bauteile im Detail
+            Power & battery: Strom & Akku
             Use: Benutzen
             Flashing & first setup: Flashen & Ersteinrichtung
             Your first spools: Deine ersten Spulen
@@ -203,6 +204,7 @@ nav:
     - Assembly: build/assembly.md
     - Printing the case: build/case.md
     - The parts in detail: build/parts.md
+    - Power & battery: build/power.md
   - Use:
     - use/index.md
     - Your first spools: use/first-spools.md

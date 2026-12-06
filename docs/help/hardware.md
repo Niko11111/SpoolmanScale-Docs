@@ -75,7 +75,8 @@ Showing the same UI on a bigger display works like this:
   and they are best run on a battery. A board that already has the connector,
   the voltage converter and the charging electronics saves a separate board
   for each of them. It is not a must: a really good board without it would
-  still win.
+  still win. What works with today's board and what it takes:
+  [Running on a battery](../build/power.md#battery).
 - **One free pin that can wake the board from deep sleep**, for the NFC reader's
   interrupt: it has to be a pin from the chip's low-power part (on the ESP32-S3
   GPIO 0 to 21, not a boot pin), at 3.3 V and with a pull-up, so that the reader

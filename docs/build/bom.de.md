@@ -69,6 +69,8 @@ vorhanden** ausschalten.
 
 ## Weiteres Material
 
+- Ein USB-C-Netzteil mit 5 V und mindestens 1 A. Warum, und was die Waage
+  zieht: [Strom & Akku](power.md)
 - Dünne Litze in 6 Farben (schwarz, rot, gelb, grün, orange, violett, je etwa 30 bis 40 cm)
 - Dünner Schrumpfschlauch (1,5 bis 3 mm) für jede Lötstelle und die unbenutzten DEBUG-Adern
 - Schrauben, wofür welche ist steht unter [Zusammenbau](assembly.md#schrauben):

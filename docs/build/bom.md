@@ -66,6 +66,8 @@ scale → Scale fitted**.
 
 ## Other material
 
+- A USB-C power supply with 5 V and at least 1 A. Why, and what the scale
+  draws: [Power & battery](power.md)
 - Thin wire in 6 colours (black, red, yellow, green, orange, violet, about 30 to 40 cm each)
 - Thin heat shrink tubing (1.5 to 3 mm) for every solder joint and for the unused DEBUG wires
 - Screws, what each one is for is under [Assembly](assembly.md#screws):

@@ -125,5 +125,5 @@ Unten rechts. Vier Kacheln:
 |---|---|
 | **Verbindung** | WLAN, Bluetooth und der Etikettendrucker, Filamentverwaltung mit Adresse und Zugangsdaten, **Weitere Optionen** für das aktive Backend |
 | **Waage** | **AMS ansehen** (FilaMan und BamBuddy, mit AMS), [Beutelgewicht](weighing.md), [Trocknungserinnerung](drying.md), Ortsabfrage bei Entnahme, [Tag-Schreiben](tags.md), Last Used Modus, Kalibrierung, **Waage vorhanden** |
-| **Display** | Helligkeit, Dimmen nach, Bildschirm aus nach, Tiefschlaf nach |
+| **Display** | Helligkeit, Dimmen nach, Bildschirm aus nach, Tiefschlaf nach ([was das an Strom spart](../build/power.md#modes)) |
 | **System** | [Weboberfläche](web.md), [Firmware](updating.md), Sprache mit Zeitzone und Datumsformat, Info, [NFC-Reset prüfen](../help/pn532-reset.md), Neustart, Werksreset |

@@ -77,6 +77,8 @@ Dieselbe UI auf einem größeren Display zu zeigen, geht so:
   laufen am liebsten mit Akku. Ein Board, das Anschluss, Spannungswandler und
   Ladeelektronik schon hat, spart für jedes davon eine eigene Platine. Es ist kein
   Muss: Ein richtig gutes Board ohne diese Funktion würde trotzdem gewinnen.
+  Was mit dem heutigen Board geht und was man dafür braucht:
+  [Akkubetrieb](../build/power.md#battery).
 - **Ein freier Pin, der das Board aus dem Deep Sleep wecken kann**, für den
   Interrupt des NFC-Readers: Er muss aus dem Low-Power-Teil des Chips stammen (beim
   ESP32-S3 GPIO 0 bis 21, kein Boot-Pin), mit 3,3 V arbeiten und einen Pull-up

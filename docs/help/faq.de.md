@@ -121,6 +121,16 @@ Tags und setzt Lagerorte, die Gewichte verschwinden vom Bildschirm.
 
 ---
 
+### Wie viel Strom zieht die Waage? Läuft sie mit Akku?
+
+Ein USB-C-Netzteil mit 5 V und mindestens 1 A reicht. Im Tiefschlaf, der ab
+Werk an ist, zieht die Waage etwa ein Zehntel von dem, was sie wach braucht.
+Ein Akku geht, ist aber noch experimentell: Das Display-Board hat keine eigene
+Ladeschaltung, es braucht also zusätzliche Module. Werte, Schlafmodi und Teile:
+[Strom & Akku](../build/power.md).
+
+---
+
 ### Warum dieses Display, und gibt es ein größeres?
 
 Die WT32-SC01 Plus war eine Entscheidung ganz am Anfang, und sie ergibt ein kleines,
