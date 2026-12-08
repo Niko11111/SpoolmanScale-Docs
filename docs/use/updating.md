@@ -2,7 +2,7 @@
 
 ![System settings](../assets/images/ui/en/14_system.png)
 
-After the [first flash](index.md#first-flash-the-web-flasher) updates run on the
+After the [first flash](setup.md#first-flash-the-web-flasher) updates run on the
 device or from your browser, without the USB cable.
 
 !!! note "Still on the old memory layout? One update over USB"
@@ -62,7 +62,7 @@ goes.
 The firmware page of the [web interface](web.md) does the same thing with more
 room to read, and works from a phone.
 
-![The Firmware page in the browser](../assets/images/ui/en/web_firmware.png){ width="420" }
+![The Firmware page in the browser](../assets/images/web/en/firmware.png)
 
 !!! note "Needs Maintenance"
     The firmware page sits behind the **Maintenance** switch, which is off by
@@ -96,7 +96,7 @@ The full history is on the
 version carries its own notes.
 
 !!! tip "Testers welcome"
-    Three backends, four tag formats and a lot of hardware combinations are more
+    Four backends, many tag formats and a lot of hardware combinations are more
     than one workbench can cover. If something goes wrong on a pre-release, say so on
     [Discord](https://discord.gg/K3KmKnrWhP) or open an issue. That is what it
     is for.

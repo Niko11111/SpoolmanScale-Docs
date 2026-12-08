@@ -56,7 +56,7 @@ Lieber alles in einem Warenkorb? Ein Nutzer aus der Community hat eine
 AliExpress-Liste mit Teilen für den Aufbau mit PN532 zusammengestellt, die
 ebenfalls gut funktionieren (noch die ältere Liste von vor 0.9.0, ein Update
 folgt bald):
-👉 [SpoolmanScale-Teileliste auf AliExpress](https://www.aliexpress.com/p/wish-manage/share.html?spm=a2g0o.cart.headerAcount.6.321738dayZTIa0&wishGroupId=800000022363334&smbPageCode=wishlist-amp&spreadId=E95BDFF0E1B4367408F1423D8C0ABF206981C084C10F93E3EE124B0AFA678D69)
+:material-arrow-right-circle-outline: [SpoolmanScale-Teileliste auf AliExpress](https://www.aliexpress.com/p/wish-manage/share.html?spm=a2g0o.cart.headerAcount.6.321738dayZTIa0&wishGroupId=800000022363334&smbPageCode=wishlist-amp&spreadId=E95BDFF0E1B4367408F1423D8C0ABF206981C084C10F93E3EE124B0AFA678D69)
 
 Warum diese Teile, PN532 oder PN7160, NAU7802 oder HX711, und warum kein
 größeres Display: [Hardware-Entscheidungen](../help/hardware.md).
@@ -69,8 +69,8 @@ vorhanden** ausschalten.
 
 ## Weiteres Material
 
-- Ein USB-C-Netzteil mit 5 V und mindestens 1 A. Warum, und was die Waage
-  zieht: [Strom & Akku](power.md)
+- Ein Netzteil mit 5 V und mindestens 1 A, am besten USB-A mit einem Kabel
+  von USB-A auf USB-C. Warum: [Strom & Akku](power.md)
 - Dünne Litze in 6 Farben (schwarz, rot, gelb, grün, orange, violett, je etwa 30 bis 40 cm)
 - Dünner Schrumpfschlauch (1,5 bis 3 mm) für jede Lötstelle und die unbenutzten DEBUG-Adern
 - Schrauben, wofür welche ist steht unter [Zusammenbau](assembly.md#schrauben):

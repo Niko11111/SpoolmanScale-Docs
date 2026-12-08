@@ -13,15 +13,15 @@ Alles, was die Waage über die Spule vor dir weiß, auf einem Bildschirm.
 
 | Bereich | Zeigt |
 |---|---|
-| Kopfzeile | Firmware-Version und Status-Chips: SD-Karte, Bluetooth, WLAN, NFC, SCL (Wägezelle), AMS und das Backend-Kürzel |
+| Kopfzeile | Firmware-Version und Status-Chips: SD-Karte, Bluetooth, WLAN, NFC, SCL (Wägezelle), AMS und das Backend-Kürzel; mit den optionalen Teilen auch Raumklima und Akku |
 | Statuszeile | was die Waage gerade tut, jeden [Diagnosebefund](../help/index.md), den Scan-Zähler |
-| Spule | ID, Material, Filamentname, Farbfeld, Hersteller, Temperatur und der Knopf **Mehr Info** |
+| Spule | ID, Material, Filamentname, Farbfeld (antippen für eine große Ansicht), Hersteller, Temperatur und der Knopf **Mehr Info** |
 | Darunter | letzte Benutzung, letzte Trocknung |
 | Rest | was dein Bestand als Restmenge führt |
 | Waage - Spule | das Filament, das gerade auf der Waage liegt, ohne die leere Spule. Darunter das Gesamtgewicht und das Gewicht ohne Beutel |
 | Diff | Waage minus Bestand, damit du auf einen Blick siehst, was ein Druck verbraucht hat |
-| **TARE** | setzt die Waage auf null |
-| Unten | **Gewicht updaten** und **Heute getrocknet**. Bei einem Tag, der noch nicht verknüpft ist, **Spule verknüpfen** und **Spule kopieren** |
+| **TARE** | setzt die Waage auf null; gedrückt halten, um [eine Leerspule abzuziehen](first-spools.md#leerspule-abziehen) |
+| Unten | **Gewicht updaten** und **Heute getrocknet**. Bei einem Tag, der noch nicht verknüpft ist, **Spule verknüpfen** und **Neu / Kopie**. Ohne gelesenen Tag und ohne geladene Spule **Spule per ID** |
 | Unten rechts | Einstellungen |
 
 Zwei der Chips in der Kopfzeile sind Knöpfe:
@@ -32,7 +32,7 @@ Zwei der Chips in der Kopfzeile sind Knöpfe:
 - **AMS** öffnet die AMS-Ansicht. Er erscheint nur mit FilaMan oder BamBuddy,
   und nur, wenn dein Drucker ein AMS hat.
 
-Das Backend-Kürzel (**SPM**, **FLM**, **BBY** oder **BBS**) wird rot, wenn der
+Das Backend-Kürzel (**SPM**, **SPY**, **FLM**, **BBY** oder **BBS**) wird rot, wenn der
 Server nicht antwortet. Ein rotes **SCL!** heißt, die Wägezelle antwortet
 nicht.
 
@@ -113,7 +113,7 @@ Unten rechts. Vier Kacheln:
 
     ![Einstellungen](../assets/images/ui/de/10_settings.png)
 
-=== "Anzeige"
+=== "Display/Ton"
 
     ![Anzeige-Einstellungen](../assets/images/ui/de/13_display.png)
 
@@ -124,6 +124,6 @@ Unten rechts. Vier Kacheln:
 | Kachel | Enthält |
 |---|---|
 | **Verbindung** | WLAN, Bluetooth und der Etikettendrucker, Filamentverwaltung mit Adresse und Zugangsdaten, **Weitere Optionen** für das aktive Backend |
-| **Waage** | **AMS ansehen** (FilaMan und BamBuddy, mit AMS), [Beutelgewicht](weighing.md), [Trocknungserinnerung](drying.md), Ortsabfrage bei Entnahme, [Tag-Schreiben](tags.md), Last Used Modus, Kalibrierung, **Waage vorhanden** |
-| **Display** | Helligkeit, Dimmen nach, Bildschirm aus nach, Tiefschlaf nach ([was das an Strom spart](../build/power.md#modes)) |
+| **Spulen & Waage** | **AMS ansehen** (FilaMan und BamBuddy, mit AMS), [Beutelgewicht](weighing.md), [Trocknungserinnerung](drying.md), Ortsabfrage bei Entnahme, [Tag-Schreiben](tags.md), Last Used Modus, Kalibrierung, **Waage vorhanden** |
+| **Display/Ton** | Helligkeit, Dimmen nach, Bildschirm aus nach, Tiefschlaf nach ([was das an Strom spart](../build/power.md#modes)), Ton mit dem optionalen Lautsprecher |
 | **System** | [Weboberfläche](web.md), [Firmware](updating.md), Sprache mit Zeitzone und Datumsformat, Info, [NFC-Reset prüfen](../help/pn532-reset.md), Neustart, Werksreset |

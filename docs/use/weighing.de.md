@@ -8,17 +8,19 @@
 
 Eine nie kalibrierte Waage rechnet mit einem groben Näherungswert. Bei einer
 2-kg-Zelle liegt das Gewicht damit ungefähr richtig, kann aber um ein Viertel
-danebenliegen; bei einer 1-kg- oder 5-kg-Zelle um mehr als das Doppelte. Die
+danebenliegen; eine 1-kg-Zelle zeigt etwa das Doppelte, eine 5-kg-Zelle
+weniger als die Hälfte. Die
 Statuszeile sagt deshalb **Nicht kalibriert: Gewicht stimmt nicht**, bis du
-kalibriert hast. Firmware bis 0.8.3 zeigt stattdessen den Rohwert des Wandlers,
-eine sechsstellige Zahl.
+kalibriert hast.
 
 **Einstellungen → Spulen & Waage → Kalibrierung**
 
-1. Plattform leer räumen und **TARE** drücken. Die Anzeige muss auf 0 gehen.
+1. Auflagefläche leeren und **Nullen** antippen.
 2. Ein Gewicht auflegen, das du genau kennst. Ideal sind etwa **1000 g** - eine
-   volle Spule, auf einer Küchenwaage nachgewogen, reicht völlig.
-3. Dieses Gewicht in Gramm eintippen und auf **Berechnen** drücken.
+   volle Spule, auf einer Küchenwaage nachgewogen, reicht völlig. In Gramm
+   eintippen.
+3. **Berechnen** antippen und das Live-Gewicht prüfen: **Passt**, oder
+   **Nochmal**.
 
 ![Kalibrierung](../assets/images/ui/de/19_calibration.png)
 
@@ -40,37 +42,18 @@ nicht neu kalibriert, hat das Gewicht danach auf neue Weise falsch.
 ## Tarieren
 
 **TARE** setzt die Waage bei leerer Plattform auf null. Mach das, wann immer der
-Leerwert von der Null weggelaufen ist.
+Leerwert von der Null weggelaufen ist, oder lass **Auto-Tara (leere Waage)**
+unter **Einstellungen → Spulen & Waage** eine langsame Drift selbst
+zurückholen.
 
-### Leerspule abziehen
-
-Für eine Spule ohne Tag und ohne Eintrag, oder wenn du die Waage als
-Küchenwaage nutzt: **TARE gedrückt halten**. Es öffnet sich dieselbe Liste wie
-beim [Anlegen](first-spools.md#leerspule-beim-anlegen-wahlen), oben steht
-**Kein Abzug**. Wähle eine Leerspule oder gib ihr Gewicht ein.
-
-![TARE halten: welche Leerspule abgezogen wird](../assets/images/ui/de/ws_tare_list.png)
-
-Ab dann zieht die Waage dieses Gewicht von der Anzeige ab: leer zeigt sie
-zum Beispiel -189 g, mit einer Spule von 1189 g darauf 1000 g. Unter **TARE**
-steht der Abzug, hier -189. Einmal kurz **TARE** drücken setzt die Waage wieder
-auf null, und der Abzug ist weg.
-
-![Der Abzug unter TARE, die Waage zeigt das Netto](../assets/images/ui/de/ws_tare_offset.png)
-
-Der Abzug gilt nur für die Anzeige, solange keine Spule mit eigenem
-Leergewicht erkannt ist. An dein Backend geht nichts davon, und nach einem
-Neustart ist er weg.
+**TARE** gedrückt halten zieht eine Leerspule von der Anzeige ab:
+[Leerspule abziehen](first-spools.md#leerspule-abziehen).
 
 ---
 
 ## Leergewicht der Spule
 
-Eine angefangene Spule zeigt das Restfilament: Gewicht auf der Waage minus
-Leerspule. Stimmt das Leergewicht nicht, tippe auf **Update Weight**, dann
-**Optionen**, und wiege die leere Spule oder gib das Gewicht ein. Je nach
-Backend wählst du, ob es für diese Spule gilt, für alle Spulen des Filaments
-oder für alle des Herstellers. Einzelheiten und Bilder unter
+Falsches Leergewicht bei einer angefangenen Spule: siehe
 [Deine ersten Spulen](first-spools.md#angefangene-spule-und-leergewicht).
 
 ---
@@ -92,14 +75,16 @@ eine unverpackte, und dein Bestand stimmt in beiden Fällen.
 
 ## Gewicht automatisch speichern
 
-Sobald eine Spule erkannt ist und das Gewicht **3 Sekunden ruhig** steht,
-speichert die Waage von selbst. Ruhig heißt: weniger als **0,5 g** Bewegung.
+Sobald eine Spule erkannt ist und das Gewicht etwa **4 Sekunden** ruhig
+steht, speichert die Waage von selbst, **ohne** Beutelgewicht. Ein
+Fortschrittsbalken zeigt die Wartezeit. Abschalten kannst du das mit
+**Automatisch senden** im Popup **Gewicht updaten**, wenn du lieber selbst
+drückst.
 
-Ein Fortschrittsbalken zeigt die Wartezeit, du siehst also, dass gleich
-geschrieben wird, statt dich zu fragen, ob es passiert ist.
-
-- Gespeichert wird **ohne** Beutelgewicht, im Bestand steht also die Spule allein
-- Abschaltbar über **Auto deaktivieren**, wenn du lieber selbst drückst
+Zwei Fälle speichert sie nie von selbst: weniger als die Hälfte des
+Leerspulengewichts auf der Waage (eine heruntergekippte Spule) und eine Spule,
+die mehr als 5 g schwerer ist, als der Bestand sagt. Im zweiten Fall fragt ein
+Tippen, ob ein Beutel drauf ist oder es eine andere Spule ist.
 
 Nach dem Speichern, automatisch oder über **Gewicht updaten**, zeigen der
 Füllstandsbalken und seine Farbe sofort die neue Menge.
@@ -107,16 +92,6 @@ Füllstandsbalken und seine Farbe sofort die neue Menge.
 !!! info "FilaMan ohne Tag"
     Bei FilaMan wird auch eine Spule ohne Tag automatisch gespeichert, solange
     das eingeschaltet ist, nicht nur über den Knopf.
-
----
-
-## Ganze Gramm
-
-Die Waage zeigt und schreibt überall **ganze Gramm**.
-
-Spoolman leitete `used_weight` aus der gesendeten Nachkommastelle ab und machte
-daraus Zahlen wie `251,70000000000005 g`. Mit ganzen Gramm hört das ab der
-nächsten Wägung auf.
 
 ---
 
@@ -142,6 +117,5 @@ vorhanden** aus und starte neu:
 - **Kalibrierung** und **Beutelgewicht** verschwinden aus dem Menü
 - die Waage meldet die fehlende Wägezelle nicht mehr als Defekt
 
-Den Schalter gibt es auch auf der Seite **Einstellungen** der
-[Weboberfläche](web.md), in der Karte **Panel**, mit einem Knopf zum Neustarten
-daneben. Zurück geht es auf demselben Weg.
+Den Schalter gibt es auch in der [Weboberfläche](web.md), unter
+**Einstellungen**, **Spulen & Waage**.

@@ -2,7 +2,7 @@
 
 ![System-Einstellungen](../assets/images/ui/de/14_system.png)
 
-Nach dem [ersten Flash](index.md#der-erste-flash-der-web-flasher) laufen Updates
+Nach dem [ersten Flash](setup.md#der-erste-flash-der-web-flasher) laufen Updates
 am Gerät oder aus dem Browser, ohne USB-Kabel.
 
 !!! note "Noch auf der alten Speicheraufteilung? Ein Update per USB"
@@ -64,7 +64,7 @@ Sie lädt, schreibt und startet von selbst neu und meldet dabei, wie weit sie is
 Die Firmware-Seite der [Weboberfläche](web.md) tut dasselbe mit mehr Platz zum
 Lesen und funktioniert auch vom Handy.
 
-![Die Seite Firmware im Browser](../assets/images/ui/de/web_firmware.png){ width="420" }
+![Die Seite Firmware im Browser](../assets/images/web/de/firmware.png)
 
 !!! note "Braucht Wartung"
     Die Firmware-Seite liegt hinter dem Schalter **Wartung**, und der ist
@@ -98,7 +98,7 @@ Die vollständige Historie steht auf der
 Version bringt ihre eigenen Notizen mit.
 
 !!! tip "Tester willkommen"
-    Drei Backends, vier Tag-Formate und jede Menge Hardware-Kombinationen sind
+    Vier Backends, viele Tag-Formate und jede Menge Hardware-Kombinationen sind
     mehr, als eine Werkbank abdecken kann. Wenn auf einer Vorabversion etwas klemmt, sag
     Bescheid, im [Discord](https://discord.gg/K3KmKnrWhP) oder als Issue. Genau
     dafür ist sie da.

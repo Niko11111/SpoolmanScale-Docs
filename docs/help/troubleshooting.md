@@ -77,7 +77,7 @@ Problems the scale cannot work out by itself: network, backend, tags, the Pi.
       type them. Flash the current version with the web flasher, which then
       also asks for the WiFi
     - Hidden network: it does not appear in the list. Use **Set up by phone**
-      and type its name, see [Step 2 - WiFi](../use/index.md#step-2-wifi)
+      and type its name, see [WiFi in the first setup](../use/setup.md#wifi)
     - Move closer to the router during setup
 
 ??? question "Can't reach the backend from the scale"

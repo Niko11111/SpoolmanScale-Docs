@@ -3,7 +3,7 @@
   <img src="../assets/images/logo_trans_4.png" width="200"/>
   </div>
   <h1>SpoolmanScale</h1>
-  <p>Quelloffene ESP32-S3-Filamentwaage mit NFC - spricht mit Spoolman, FilaMan und BamBuddy. Keine Cloud<a href="#cloud-note">*</a>. Kein Abo. Läuft einfach.</p>
+  <p>Quelloffene ESP32-S3-Filamentwaage mit NFC - arbeitet mit Spoolman, FilaMan und BamBuddy in deinem Netz, oder mit Spooly online. Läuft einfach.</p>
 
   <div class="tx-hero__badges">
     <img src="https://img.shields.io/github/v/release/Niko11111/SpoolmanScale?label=Firmware&color=28d49a&style=flat-square" alt="Version">
@@ -28,8 +28,7 @@
   <img src="../assets/images/product_4.jpeg" alt="SpoolmanScale" />
 </div>
 
-!!! info "Neu: spoolmanscale.com"
-    Alles an einem Ort auf der brandneuen Website, [www.spoolmanscale.com](https://spoolmanscale.com/?ref=docs).
+!!! info "Bausatz"
     Keine Lust, die Teile selbst zu besorgen und zu löten? Ich arbeite an einem
     Bausatz, [trag dich in die Warteliste ein](https://spoolmanscale.com/?ref=docs#kit).
 
@@ -39,74 +38,42 @@
 
 Eine eigenständige Filamentwaage für den 3D-Druck. Leg eine Spule auf, und sie
 erkennt das Filament an dessen NFC-Tag, zeigt den Rest an und gleicht sich mit
-deiner Filamentverwaltung ab - ohne dass du einen Browser aufmachen musst.
+deiner Filamentverwaltung ab - ohne dass du einen Browser aufmachen musst. Sie
+braucht eine [Filamentverwaltung](use/backends.md), dort liegen deine Spulen:
+Spoolman, FilaMan oder BamBuddy in deinem Netz, oder Spooly online.
 
 ---
 
-## Neu in v0.8.3
+## Neu in 0.9
 
-- 🧵 **Spulen an der Waage anlegen** - aus einem Bambu-Tag oder einem leeren
-  NTAG: Hersteller, Material und Farbe aus der SpoolmanDB, FilaMans FilamentDB
-  oder BamBuddys Katalog wählen, und die Spule ist in einem Zug angelegt und
-  verknüpft.
-- ♻️ **Tag beim Archivieren freigeben** - archivierst du eine leere Spule, bietet
-  die Waage an, ihren Tag zu lösen; ein aufliegender NTAG wird gelöscht und ist
-  bereit für die nächste Spule.
-- 🏷️ **Etiketten auf mehr Druckern** - NIIMBOT B1 und M2 (300 dpi) und der
-  Phomemo M110S kommen zu M220, M110 und M100. Der Editor im Browser hat fünf
-  Anordnungen und viele weitere Felder. [Etikettendrucker](use/printers.md)
-- 🪟 **In BamBuddy oder FilaMan** - die Weboberfläche der Waage als Seite in
-  deinem Backend, in dessen hellem oder dunklem Modus.
-- ⚖️ **Auto-Tara und Beutel optional** - eine langsame Drift auf der leeren Waage
-  geht auf null zurück, und ohne Beutel zeigt der Hauptbildschirm zwei Zeilen
-  statt vier.
-- 🎨 **BamBuddy-Themes** und sieben Farbvorlagen.
+- :material-cloud-outline: **Spooly, das erste Online-Backend** - kein eigener Server nötig. [Backends](use/backends.md)
+- :material-chip: **Mehr Hardware** - der PN7160-Reader mit OpenPrintTag, der HX711, ein Lautsprecher, ein Raumklimasensor und eine Akkuanzeige, alles optional
+- :material-nfc-variant: **Mehr Tag-Formate** - TigerTag, Creality CFS, Snapmaker und OpenPrintTag werden gelesen und zu Spulen, TigerTag und Creality CFS auch geschrieben
+- :material-palette-outline: **Neuer Look** - viele Screens überarbeitet, eine geführte Ersteinrichtung, und fast alle Einstellungen auch im Browser
+- :material-weather-night: **0.9.1 und 0.9.2** - Bluetooth-Drucker gehen an der Waage wieder, auch der Phomemo M110, und der Tiefschlaf zieht etwa 0,02 A statt 0,10 A. [Strom & Akku](build/power.md)
 
-!!! note "Noch auf 0.7.x?"
-    0.8.3 braucht die Speicheraufteilung, die mit 0.8.0 kam. Hatte deine Waage
-    dieses eine USB-Update nie, zeigt sie statt des Updates einen QR-Code zum
-    [Web-Flasher](https://niko11111.github.io/SpoolmanScale/): verbinden,
-    **Update** wählen, etwa 2 Minuten, alle Einstellungen bleiben. Danach kommen
-    Updates wie gewohnt über WLAN. [Mehr](use/updating.md)
+!!! tip "Spooly Pro: 20 % auf das erste Jahr"
+    Die Waage braucht Spooly Pro, die 14 Tage Testphase zählen mit. Mit dem Code
+    `SPOOLMANSCALE` gibt es 20 % auf das erste Jahr, Monats- oder Jahresabo, bis 31.12.2026. Gilt
+    nur beim Abschluss auf [spooly.eu/pro](https://spooly.eu/pro), nicht in der
+    iPhone- oder Android-App.
 
-[Alle Release Notes auf GitHub :material-arrow-right:](https://github.com/Niko11111/SpoolmanScale/releases/tag/v0.8.3){ .md-button }
+[Alle Release Notes auf GitHub :material-arrow-right:](https://github.com/Niko11111/SpoolmanScale/releases){ .md-button }
 
 ---
 
 ## Was sie kann
 
-- 🔌 **Drei Backends** - [Spoolman, FilaMan oder BamBuddy](use/backends.md),
-  auch über HTTPS, Spoolman auch hinter Schlüssel oder Passwort. Jederzeit
-  umschaltbar, die Einstellungen der anderen bleiben.
-- 📡 **Erkennung per NFC** - Spule auflegen, sie wird erkannt: NTAG, Bambu Labs
-  eigene Tags mit Farbname, Trocknung und Länge, MIFARE Classic, auf Wunsch ein
-  Tag auf jeder Seite der Spule. [NFC-Tags](use/tags.md)
-- 🧵 **Neue Spulen ohne Browser** - Filament und Spule direkt an der Waage
-  anlegen, aus einem Bambu-Tag oder einem leeren NTAG.
-- ✍️ **Tags beschreiben** - als OpenSpool, FilaMan oder Anycubic ACE, von selbst
-  oder auf Nachfrage, mit jedem Backend.
-- ⚖️ **Präzise Waage** - 24-Bit-NAU7802 an einer 2-kg-Wägezelle. Tarieren,
-  Auto-Tara, Beutelgewicht, Live-Differenz zum Bestand. [Wiegen](use/weighing.md)
-- 🏷️ **Etikettendruck** - per Bluetooth auf Druckern von Phomemo und NIIMBOT,
-  mit QR-Code zur Spule und einem Etiketten-Editor im Browser.
-  [Etiketten](use/labels.md)
-- 🖨️ **AMS-Ansicht** - mit FilaMan und BamBuddy: jedes Fach mit Spule,
-  Restmenge und Trocknung, die Trocknung direkt aus der Karte eintragen.
-- 💧 **Trocknungserinnerung** - je Material oder eine Regel für alles, mit
-  Multiplikator für luftdichte Lagerung. [Trocknung & Lagerort](use/drying.md)
-- 🎨 **Themes** - dunkel oder hell, im Look von Spoolman, FilaMan oder
-  BamBuddy, oder in deinen eigenen Farben.
-- 🌐 **Weboberfläche** - einzelne Seiten in drei Sprachen, Firmware-Update im
-  Browser, auf dem Handy genauso brauchbar, auf Wunsch auch in BamBuddy oder
-  FilaMan. [Weboberfläche](use/web.md)
-- 🩺 **Sie sagt, was ihr fehlt** - die Waage prüft sich selbst und benennt den
-  Fehler im Klartext, mit Abhilfe. [Was die Waage dir sagt](help/index.md)
-- 🔄 **Updates über WLAN** - die Waage prüft GitHub selbst und installiert
-  drahtlos. [Aktualisieren](use/updating.md)
-- 🏠 **Vollständig lokal** - keine Cloud\*, kein Konto. Läuft im eigenen Netz.
-
-<p id="cloud-note"><small>* Die Waage selbst braucht keine Cloud und kein Konto. Auf Wunsch kann
-sie aber auch ein Backend nutzen, das im Internet läuft.</small></p>
+- :material-nfc-search-variant: **Liest die Tags vieler Hersteller** - Bambu Lab, Creality CFS, Snapmaker, Anycubic ACE, TigerTag, OpenSpool und FilaMan, mit dem PN7160 auch OpenPrintTag. [Spulen, Tags & Drucker](use/compatibility.md)
+- :material-pencil-outline: **Verknüpft und beschreibt Tags** - verknüpft jeden NTAG-Sticker und jede MIFARE-Karte mit einer Spule und schreibt fünf Formate. [NFC-Tags](use/tags.md)
+- :material-plus-circle-outline: **Neue Spulen an der Waage** - aus dem Tag des Herstellers, einem leeren Tag oder ganz ohne Tag. [Deine ersten Spulen](use/first-spools.md)
+- :material-scale: **Wiegen** - Tarieren, Auto-Tara, Leerspulengewichte und die Differenz zum Bestand. [Wiegen & Kalibrieren](use/weighing.md)
+- :material-printer-3d: **AMS-Ansicht** - mit FilaMan und BamBuddy, bis zu zwölf Einheiten, jedes Fach mit seiner Spule. [AMS-Ansicht](use/ams.md)
+- :material-water-outline: **Trocknung und Lagerort** - eine Trocknungserinnerung je Material, Lagerorte beim Abnehmen der Spule. [Trocknung & Lagerort](use/drying.md)
+- :material-label-outline: **Etiketten** - auf Bluetooth-Druckern von Phomemo und NIIMBOT, mit QR-Code zur Spule. [Bluetooth & Etiketten](use/labels.md)
+- :material-web: **Weboberfläche** - fast alle Einstellungen, ein Etiketten-Editor, Tags, das Log und Firmware-Updates. [Die Weboberfläche](use/web.md)
+- :material-update: **Updates über WLAN** - an der Waage oder im Browser. [Aktualisieren](use/updating.md)
+- :material-stethoscope: **Sie sagt, was ihr fehlt** - die Waage benennt den Fehler im Klartext, mit Abhilfe. [Was die Waage dir sagt](help/index.md)
 
 ---
 
@@ -114,16 +81,15 @@ sie aber auch ein Backend nutzen, das im Internet läuft.</small></p>
 
 | Bauteil | Teil |
 |---|---|
-| Mikrocontroller | ESP32-S3 (WT32-SC01 Plus) |
-| Display | 3,5" IPS 480x320, kapazitiver Touch |
-| NFC-Reader | PN532 (I²C, `0x24`) |
-| Waagen-ADC | NAU7802 (I²C, `0x2A`) |
-| Wägezelle | 2 kg Einpunkt (5 kg geht auch) |
+| Display-Board | WT32-SC01 Plus (ESP32-S3, 3,5" Touch, 480x320) |
+| NFC-Reader | PN532, oder PN7160 (nötig für OpenPrintTag) |
+| Wägezellen-Verstärker | NAU7802, oder HX711 |
+| Wägezelle | YZC-133, 2 kg (5 kg geht auch) |
+| Optional | Lautsprecher, Raumklimasensor, Akkuanzeige |
 | Gehäuse | 3D-gedruckt, kostenlos auf MakerWorld |
 
-Etwa **60 bis 75 Euro** an Teilen. Dank des neuen EU-Zolls auf Pakete aus
-China sind es bei einer Bestellung aus der EU eher **100 Euro**. Einzelheiten
-in der [Stückliste](build/bom.md).
+Welche Teile du brauchst und was dein Aufbau heute kostet: der
+[Konfigurator](build/bom.md).
 
 ---
 
@@ -131,15 +97,15 @@ in der [Stückliste](build/bom.md).
 
 === "Ich will eine bauen"
 
-    1. [Teile kaufen](build/bom.md)
+    1. [Stell deine Waage zusammen](build/bom.md)
     2. [Bauanleitung in 8 Schritten](build/index.md): flashen, verkabeln,
        zusammenbauen, kalibrieren
 
 === "Ich habe schon eine"
 
+    - [Flashen & Ersteinrichtung](use/setup.md)
+    - [Deine ersten Spulen](use/first-spools.md)
     - [Firmware aktualisieren](use/updating.md)
-    - [Was in v0.8.3 neu ist](https://github.com/Niko11111/SpoolmanScale/releases/tag/v0.8.3)
-    - [Die Weboberfläche](use/web.md)
 
 === "Etwas stimmt nicht"
 
@@ -147,13 +113,12 @@ in der [Stückliste](build/bom.md).
     - [Troubleshooting](help/troubleshooting.md)
     - [FAQ](help/faq.md)
 
-=== "Ich brauche einen Server"
+=== "Noch keine Filamentverwaltung"
 
-    Die Waage braucht Spoolman, FilaMan oder BamBuddy irgendwo im Netz.
-    [SpoolmanScale Pro](pro/index.md) macht einen Raspberry Pi zu diesem
-    Server: mit einem Befehl installiert, danach über eine Webseite
-    umgeschaltet, gesichert und aktualisiert, und die Waage zieht mit.
-
+    Am einfachsten ist **Spooly**, online, ohne Server zu Hause:
+    [Backends](use/backends.md). Willst du selbst eine betreiben, macht
+    [SpoolmanScale Pro](pro/index.md) einen Raspberry Pi zu diesem Server,
+    mit einem Befehl installiert und über eine Webseite verwaltet.
 
 ---
 

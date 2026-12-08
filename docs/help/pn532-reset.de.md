@@ -1,12 +1,14 @@
 # PN532-Reset nachrüsten
 
-Nur für Waagen, die **vor September 2026** gebaut wurden. Wer nach der aktuellen
-[Bauanleitung](../build/index.md) baut, hat den Draht schon richtig.
+Das Umlöten betrifft nur Waagen, die **vor September 2026** gebaut wurden; wer
+nach der aktuellen [Bauanleitung](../build/index.md) baut, hat den Draht schon
+richtig. Die [Prüfung](#prufen) gilt für jede Waage mit PN532.
 
-**Musst du das machen?** Nein. Der Leser kam auch ohne Reset immer sauber hoch,
-und eine Waage, die nie umgelötet wird, verhält sich genau wie bisher. Die Waage
-schlägt den Umbau nur Geräten vor, bei denen der Leser sich wirklich schon
-einmal festgefahren hat.
+**Musst du das machen?** Für den Alltag nicht: Eine Waage, die nie umgelötet
+wird, verhält sich wie bisher. Das [Aufwachen aus dem Tiefschlaf per
+NFC-Tag](../build/power.md#modes) braucht aber den Reset-Draht und IRQ an Pin 8
+([Verdrahtung](../build/wiring.md)), und sein Schalter bleibt gesperrt, bis die
+Prüfung den Reset bestätigt hat.
 
 ---
 
@@ -42,8 +44,3 @@ treibt sie nie.
     Fährt sich der PN532 fest, ist ein Hardware-Reset das stärkste Mittel. Ohne
     ihn kann die Waage den Leser nur über I2C neu ansprechen. Das reicht in den
     meisten Fällen, aber nicht in allen.
-
-    Der Test zieht die Leitung fünf Millisekunden auf Masse und schaut, ob der
-    Leser das merkt. Er arbeitet mit offenem Kollektor, senkt also nur und
-    treibt nie. Auf einer Waage mit der alten Verdrahtung kann er dem Ausgang
-    des Moduls deshalb nichts entgegensetzen.

@@ -10,6 +10,7 @@ with placeholders:
     <!-- parts:rate -->             the euro to dollar rate, e.g. 1.17
     <!-- parts:asof -->             the date of the prices, e.g. December 2026
     <!-- parts:delivered-total -->  what the PN7160 order cost delivered
+    <!-- parts:total -->            the parts total without shipping, e.g. 59 to 92 €
 
 The build fails on a broken reference (unknown part, shop or image), so a typo
 in the data never reaches the site. Price conversion must match price() in
@@ -179,25 +180,38 @@ def delivered_text(data, lang):
         duty=usd(d["dutyUsd"]), vat=usd(d["vatUsd"]), total=usd(d["totalUsd"]), eur=money(d["totalEur"], lang, "eur"))
 
 
+def cost_sum(data, cur):
+    """Lowest and highest parts total over the cost rows, shipping and duty left out."""
+    separate = [p for row in data["cost"] if row["kind"] == "range" for p in row["parts"]]
+    low = high = 0
+    for row in data["cost"]:
+        if row["kind"] == "range":
+            r = part_range(data, row["parts"][0], cur)
+        elif row["kind"] == "build":
+            r = build_range(data, row, cur, separate)
+        else:
+            continue
+        low, high = low + r[0], high + r[1]
+    return low, high
+
+
 def cost_table(data, lang):
     cur = "eur" if lang == "de" else "usd"
     separate = [p for row in data["cost"] if row["kind"] == "range" for p in row["parts"]]
-    lines, low, high = [WORDS[lang]["cost_head"], "|---|---|"], 0, 0
+    lines = [WORDS[lang]["cost_head"], "|---|---|"]
     for row in data["cost"]:
         label, kind = tr(row["label"], lang), row["kind"]
         if kind == "range":
-            r = part_range(data, row["parts"][0], cur)
-            low, high, value = low + r[0], high + r[1], range_text(data, row, lang, cur)
+            value = range_text(data, row, lang, cur)
         elif kind == "build":
             r = build_range(data, row, cur, separate)
-            low, high = low + r[0], high + r[1]
             value = "%s %s" % (money_range(r[0], r[1], lang, cur), tr(row["suffix"], lang))
         elif kind == "delivered":
             value = delivered_text(data, lang)
         elif kind == "text":
             value = tr(row["text"], lang)
         else:
-            label, value = "**%s**" % label, "**%s**" % money_range(low, high, lang, cur)
+            label, value = "**%s**" % label, "**%s**" % money_range(*cost_sum(data, cur), lang, cur)
         lines.append("| %s | %s |" % (label, value))
     return "\n".join(lines)
 
@@ -250,6 +264,9 @@ def render(name, data, lang):
         return rate.replace(".", ",") if lang == "de" else rate
     if name == "asof":
         return tr(data["asOf"], lang)
+    if name == "total":
+        cur = "eur" if lang == "de" else "usd"
+        return money_range(*cost_sum(data, cur), lang, cur)
     if name == "delivered-total":
         return money(data["delivered"]["totalUsd"], lang, "usd")
     raise PluginError("unknown parts placeholder: %s" % name)

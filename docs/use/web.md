@@ -45,7 +45,7 @@ trust. **Password** on the same screen protects both with 4 to 8 digits.
 | **Logs** | where the log goes and how much, read and download it | Maintenance |
 | **Firmware** | update from GitHub or upload a file | Maintenance |
 
-![The Status page](../assets/images/ui/en/web_status.png){ width="420" }
+![The Status page](../assets/images/web/en/status.png)
 
 ## Empty spools
 
@@ -55,9 +55,9 @@ spool on the scale and press **From the scale** once the line at the top says
 "steady", or type the weight. **Save** keeps them on the scale, the same for
 every backend. On the scale they appear under **My spools**, when you
 [add a spool](first-spools.md#choosing-the-empty-spool-when-you-add-a-spool) and
-for the [offset on TARE](weighing.md#taking-off-an-empty-spool).
+for the [offset on TARE](first-spools.md#taking-off-an-empty-spool).
 
-![The Empty spools page](../assets/images/ui/en/web_spools.png){ width="560" }
+![The Empty spools page](../assets/images/web/en/spools.png)
 
 ---
 
@@ -68,7 +68,7 @@ inventory, with the differences highlighted. Pick the format, then write, erase
 or just link the tag. The tag has to be on the reader. More in
 [NFC tags](tags.md).
 
-![The Tags page](../assets/images/ui/en/web_tags.png){ width="420" }
+![The Tags page](../assets/images/web/en/tags.png)
 
 ---
 
@@ -81,7 +81,7 @@ or just link the tag. The tag has to be on the reader. More in
 - Read, filter and download the logs. The **Session log** below shows the
   lines since the last start.
 
-![The Logs page](../assets/images/ui/en/web_logs.png){ width="420" }
+![The Logs page](../assets/images/web/en/logs.png)
 
 ---
 

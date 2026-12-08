@@ -47,23 +47,23 @@ Daten zurückschreiben oder den Tag neu beschreiben.
 
 | Format | Chip | Offen? | Lesen | Finden oder anlegen | Hinweise |
 |---|---|---|---|---|---|
-| **Bambu Lab** | MIFARE Classic | verschlüsselt, Schlüssel aus der UID ableitbar | **Funktioniert** | **Funktioniert**, alle Backends | wird nie beschrieben |
-| **Jeder NTAG-Sticker** | NTAG 213/215/216 | n. z. | **Funktioniert** | Verknüpfen per UID **funktioniert** | empfohlen: NTAG215 |
-| **OpenSpool** | NTAG 215/216, JSON | offen | **Funktioniert** | **Funktioniert** | auch auf Spulen von eSun und Elegoo; keine Produkt-ID auf dem Tag |
-| **FilaMan** | NTAG | offen | **Funktioniert** | **Funktioniert** | |
-| **Anycubic ACE** | NTAG | uns ist kein offizielles Dokument bekannt | **Funktioniert** | **Funktioniert** | die Waage schreibt es auch |
-| **Snapmaker** | MIFARE Classic | uns ist kein offizielles Dokument bekannt | **Funktioniert** (automatisch) | **Funktioniert** | Schlüssel und Aufbau: teils unbekannt |
-| **Creality CFS** | MIFARE Classic | verschlüsselt, nicht offiziell veröffentlicht | **Funktioniert** (automatisch) | **Funktioniert** | die Waage schreibt es auch |
-| **TigerTag** | NTAG21x | offen, nicht verschlüsselt (optionale Signatur) | **Funktioniert** | **Funktioniert** | Katalog-Tags tragen eine Produkt-ID: der beste Fall zum Abgleichen; die Waage schreibt es auch |
-| **OpenTag3D** | NTAG 215/216 | offen | **Geplant** | **Geplant** | von mehreren kleineren Filamentmarken und Werkzeugen genutzt |
-| **Elegoo (Canvas)** | NTAG | uns ist kein offizielles Dokument bekannt | **Geplant** | **Geplant** | braucht Tester |
-| **Qidi (Qidi Box)** | MIFARE Classic | uns ist kein offizielles Dokument bekannt | **Geplant**, zuerst Lesen | **Geplant** | Schlüssel und Aufbau: uns unbekannt |
-| **Prusa OpenPrintTag** | ISO 15693 (NFC-V) | offen | **Funktioniert mit dem PN7160** | **Funktioniert mit dem PN7160** | nicht mit dem PN532, siehe [OpenPrintTag](#openprinttag); die Waage schreibt das Restgewicht zurück |
-| Flashforge | | | **Unbekannt** | | |
+| **Bambu Lab** | MIFARE Classic | verschlüsselt, Schlüssel aus der UID ableitbar | :material-check-circle:{ .st-ok } **Funktioniert** | :material-check-circle:{ .st-ok } **Funktioniert**, alle Backends | wird nie beschrieben |
+| **Jeder NTAG-Sticker** | NTAG 213/215/216 | n. z. | :material-check-circle:{ .st-ok } **Funktioniert** | :material-check-circle:{ .st-ok } Verknüpfen per UID **funktioniert** | empfohlen: NTAG215 |
+| **OpenSpool** | NTAG 215/216, JSON | offen | :material-check-circle:{ .st-ok } **Funktioniert** | :material-check-circle:{ .st-ok } **Funktioniert** | auch auf Spulen von eSun und Elegoo; keine Produkt-ID auf dem Tag |
+| **FilaMan** | NTAG | offen | :material-check-circle:{ .st-ok } **Funktioniert** | :material-check-circle:{ .st-ok } **Funktioniert** | |
+| **Anycubic ACE** | NTAG | uns ist kein offizielles Dokument bekannt | :material-check-circle:{ .st-ok } **Funktioniert** | :material-check-circle:{ .st-ok } **Funktioniert** | die Waage schreibt es auch |
+| **Snapmaker** | MIFARE Classic | uns ist kein offizielles Dokument bekannt | :material-check-circle:{ .st-ok } **Funktioniert** (automatisch) | :material-check-circle:{ .st-ok } **Funktioniert** | Schlüssel und Aufbau: teils unbekannt |
+| **Creality CFS** | MIFARE Classic | verschlüsselt, nicht offiziell veröffentlicht | :material-check-circle:{ .st-ok } **Funktioniert** (automatisch) | :material-check-circle:{ .st-ok } **Funktioniert** | die Waage schreibt es auch |
+| **TigerTag** | NTAG21x | offen, nicht verschlüsselt (optionale Signatur) | :material-check-circle:{ .st-ok } **Funktioniert** | :material-check-circle:{ .st-ok } **Funktioniert** | Katalog-Tags tragen eine Produkt-ID: der beste Fall zum Abgleichen; die Waage schreibt es auch |
+| **OpenTag3D** | NTAG 215/216 | offen | :material-progress-clock:{ .st-plan } **Geplant** | :material-progress-clock:{ .st-plan } **Geplant** | von mehreren kleineren Filamentmarken und Werkzeugen genutzt |
+| **Elegoo (Canvas)** | NTAG | uns ist kein offizielles Dokument bekannt | :material-progress-clock:{ .st-plan } **Geplant** | :material-progress-clock:{ .st-plan } **Geplant** | braucht Tester |
+| **Qidi (Qidi Box)** | MIFARE Classic | uns ist kein offizielles Dokument bekannt | :material-progress-clock:{ .st-plan } **Geplant**, zuerst Lesen | :material-progress-clock:{ .st-plan } **Geplant** | Schlüssel und Aufbau: uns unbekannt |
+| **Prusa OpenPrintTag** | ISO 15693 (NFC-V) | offen | :material-check-circle:{ .st-ok } **Funktioniert mit dem PN7160** | :material-check-circle:{ .st-ok } **Funktioniert mit dem PN7160** | nicht mit dem PN532, siehe [OpenPrintTag](#openprinttag); die Waage schreibt das Restgewicht zurück |
+| Flashforge | | | :material-help-circle-outline:{ .st-plan } **Unbekannt** | | |
 | Sunlu, eSun | bei einigen Spulen TigerTag | | siehe TigerTag | | andere Tags: unbekannt |
-| Polymaker, Overture, Jayo | | | **Unbekannt** | | |
-| Sovol, Kingroon | | | **Unbekannt** | | |
-| Paramount, Fillamentum, 3DJake, Extrudr | | | **Unbekannt** | | |
+| Polymaker, Overture, Jayo | | | :material-help-circle-outline:{ .st-plan } **Unbekannt** | | |
+| Sovol, Kingroon | | | :material-help-circle-outline:{ .st-plan } **Unbekannt** | | |
+| Paramount, Fillamentum, 3DJake, Extrudr | | | :material-help-circle-outline:{ .st-plan } **Unbekannt** | | |
 
 </div>
 
@@ -121,16 +121,16 @@ sagen, welche Spule eingelegt ist, braucht die Waage einen Weg von außen.
 
 | Drucker oder System | Liest Tags selbst | Weg, die eingelegte Spule zu melden | In SpoolmanScale |
 |---|---|---|---|
-| **Bambu Lab** (AMS) | eigene verschlüsselte Tags | MQTT, braucht LAN-Modus und Developer-Modus (Bambu bietet für diesen Modus keinen Kundensupport) | [AMS-Ansicht](ams.md) mit BamBuddy oder FilaMan **funktioniert** |
-| **Klipper mit Moonraker** (Voron, Sovol, Kingroon und andere) | kein eigener Reader | ja, ein HTTP-Aufruf an Moonraker | **Geplant**, braucht Spoolman |
-| **Happy Hare** | nein | ja, ein G-Code-Befehl | **Geplant**, später |
-| **AFC / BoxTurtle** | nein | ja, ein G-Code-Befehl | **Geplant**, braucht Spoolman |
-| **Creality K2 mit CFS** | CFS-Tags | **Unbekannt** | Tags lesen, anlegen und schreiben **funktioniert** |
-| **Snapmaker U1** | eigene Tags, andere brauchen Community-Firmware (laut Community, nicht laut Snapmaker) | **Unbekannt** | Lesen und Anlegen **funktioniert** |
-| **Qidi (Qidi Box)** | Qidi-Tags | **Unbekannt** | **Geplant** |
-| **Elegoo (Canvas)** | Elegoo-Tags | **Unbekannt** | **Geplant** |
-| **Anycubic (ACE Pro)** | ACE-Tags | **Unbekannt**, wir haben keinen dokumentierten Weg gefunden | Tags lesen, anlegen und schreiben **funktioniert** |
-| **Prusa Core One** | OpenPrintTag, mit Zusatz-Reader | kein Weg von außen gefunden | mit dem PN7160 Lesen und Anlegen **funktioniert**, siehe [OpenPrintTag](#openprinttag) |
+| **Bambu Lab** (AMS) | eigene verschlüsselte Tags | MQTT, braucht LAN-Modus und Developer-Modus (Bambu bietet für diesen Modus keinen Kundensupport) | :material-check-circle:{ .st-ok } [AMS-Ansicht](ams.md) mit BamBuddy oder FilaMan **funktioniert** |
+| **Klipper mit Moonraker** (Voron, Sovol, Kingroon und andere) | kein eigener Reader | ja, ein HTTP-Aufruf an Moonraker | :material-progress-clock:{ .st-plan } **Geplant**, braucht Spoolman |
+| **Happy Hare** | nein | ja, ein G-Code-Befehl | :material-progress-clock:{ .st-plan } **Geplant**, später |
+| **AFC / BoxTurtle** | nein | ja, ein G-Code-Befehl | :material-progress-clock:{ .st-plan } **Geplant**, braucht Spoolman |
+| **Creality K2 mit CFS** | CFS-Tags | **Unbekannt** | :material-check-circle:{ .st-ok } Tags lesen, anlegen und schreiben **funktioniert** |
+| **Snapmaker U1** | eigene Tags, andere brauchen Community-Firmware (laut Community, nicht laut Snapmaker) | **Unbekannt** | :material-check-circle:{ .st-ok } Lesen und Anlegen **funktioniert** |
+| **Qidi (Qidi Box)** | Qidi-Tags | **Unbekannt** | :material-progress-clock:{ .st-plan } **Geplant** |
+| **Elegoo (Canvas)** | Elegoo-Tags | **Unbekannt** | :material-progress-clock:{ .st-plan } **Geplant** |
+| **Anycubic (ACE Pro)** | ACE-Tags | **Unbekannt**, wir haben keinen dokumentierten Weg gefunden | :material-check-circle:{ .st-ok } Tags lesen, anlegen und schreiben **funktioniert** |
+| **Prusa Core One** | OpenPrintTag, mit Zusatz-Reader | kein Weg von außen gefunden | :material-check-circle:{ .st-ok } mit dem PN7160 Lesen und Anlegen **funktioniert**, siehe [OpenPrintTag](#openprinttag) |
 | Prusa XL, MK4S, MK3.9, MINI | **Unbekannt** (Prusas OpenPrintTag-Hilfeseite nennt die Familien MK4 und MK3.9, aber nicht, wie sie Tags lesen) | **Unbekannt** | |
 | Flashforge | **Unbekannt** | **Unbekannt** | |
 | OctoPrint | nein | über ein Plugin, Einzelheiten **unbekannt** | |

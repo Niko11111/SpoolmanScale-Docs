@@ -93,15 +93,16 @@ The full list with links is in the [Bill of materials](../build/bom.md).
 
 Prefer everything in one cart? A community member put together an AliExpress
 list with parts that work well too:
-👉 [SpoolmanScale parts list on AliExpress](https://www.aliexpress.com/p/wish-manage/share.html?spm=a2g0o.cart.headerAcount.6.321738dayZTIa0&wishGroupId=800000022363334&smbPageCode=wishlist-amp&spreadId=E95BDFF0E1B4367408F1423D8C0ABF206981C084C10F93E3EE124B0AFA678D69)
+:material-arrow-right-circle-outline: [SpoolmanScale parts list on AliExpress](https://www.aliexpress.com/p/wish-manage/share.html?spm=a2g0o.cart.headerAcount.6.321738dayZTIa0&wishGroupId=800000022363334&smbPageCode=wishlist-amp&spreadId=E95BDFF0E1B4367408F1423D8C0ABF206981C084C10F93E3EE124B0AFA678D69)
 
 ---
 
 ### Do I need a Raspberry Pi?
 
-No. SpoolmanScale is a standalone device. It needs a filament manager somewhere
-on your network - [Spoolman, FilaMan or BamBuddy](../use/backends.md) - and that
-can run anywhere: a NAS, a server, an existing Pi, a Docker host.
+No. SpoolmanScale is a standalone device, but it needs a
+[filament manager](../use/backends.md). Spooly runs online, with no server at
+home. Spoolman, FilaMan or BamBuddy run on your network, anywhere: a NAS, a
+server, an existing Pi, a Docker host.
 
 [SpoolmanScale Pro](../pro/index.md) turns a Raspberry Pi into such a
 server, set up and kept up to date from a web page.
@@ -138,9 +139,10 @@ The details are on [Hardware choices](hardware.md#bigger-display).
 
 ### What is planned for the hardware?
 
-Nothing is promised and there are no dates. The direction: the case stays small,
-an exchangeable NFC reader (ideally with a detachable antenna and ISO 15693),
-and a digital load cell over RS485. A Raspberry Pi inside the case is on hold.
+Since 0.9.0 the scale also runs with the PN7160 reader (ISO 15693, so
+OpenPrintTag) and the HX711. Beyond that nothing is promised and there are no
+dates. The direction: the case stays small, and a digital load cell over RS485.
+A Raspberry Pi inside the case is on hold.
 What the next board has to do, which boards we looked at and why not: see
 [Hardware choices](hardware.md).
 
@@ -150,12 +152,11 @@ What the next board has to do, which boards we looked at and why not: see
 
 ### Which spools, tags and printers work?
 
-The full list, with what works today, what is in development and what we do not
-know yet, is on [Spools, tags and printers](../use/compatibility.md). In short:
-Bambu Lab, NTAG stickers, OpenSpool, FilaMan and Anycubic ACE tags work,
-Snapmaker can be read, Creality is in development, and TigerTag, OpenTag3D,
-Elegoo and Qidi are planned. Prusa's OpenPrintTag does not work with today's
-reader, see [OpenPrintTag](../use/compatibility.md#openprinttag).
+The full list is on [Spools, tags and printers](../use/compatibility.md). In
+short: Bambu Lab, Creality CFS, Snapmaker, Anycubic ACE, TigerTag, OpenSpool,
+FilaMan and plain NTAG stickers work. Prusa's
+[OpenPrintTag](../use/compatibility.md#openprinttag) needs the PN7160 reader,
+the PN532 cannot read it. OpenTag3D, Elegoo and Qidi are planned.
 
 ---
 
@@ -189,18 +190,9 @@ deliberate.
 ### Can a spool have two tags?
 
 Yes, one on each side, so the spool is found whichever way round it lies. Right
-after linking, the scale asks for the second one. See
+after linking, the scale asks for the second one if **Ask for a second tag** is
+on. See
 [NFC tags](../use/tags.md#a-second-tag-per-spool).
-
----
-
-### What about Snapmaker, Creality or Prusa tags?
-
-**Snapmaker** tags can be read (an option in the web settings), **Creality**
-tags by their UID. **Prusa's OpenPrintTag** uses a radio standard the PN532
-cannot read. See
-[OpenPrintTag](../use/compatibility.md#openprinttag) and
-[Hardware choices](hardware.md#nfc-reader).
 
 ---
 
@@ -218,15 +210,6 @@ physics behind it is on [NFC tags](../use/tags.md#positioning-closer-is-not-bett
 
 Yes, any time, and your entries for the others are kept. The display clears and
 the spool on the pad is looked up again at the new backend.
-
----
-
-### Why does it say six digits instead of grams?
-
-The scale has never been calibrated, so it is showing the converter's raw value.
-That holds up to firmware 0.8.3; newer versions show a rough weight and say that
-it is wrong. Either is normal on a new build. See
-[Scale not calibrated](index.md#scale-not-calibrated).
 
 ---
 
@@ -250,14 +233,16 @@ appear in the scan.
 No. The web flasher asks for it right after flashing, and on the scale
 **Set up by phone** lets you enter it on your phone instead. Typing it on the
 touchscreen still works, with every character. See
-[Step 2 - WiFi](../use/index.md#step-2-wifi).
+[WiFi in the first setup](../use/setup.md#wifi).
 
 ---
 
 ### Does it need the internet?
 
-No. Everything runs on your own network, with no cloud, no account and no
-subscription. Only two things reach outside when there is internet: the clock is
+Not with Spoolman, FilaMan or BamBuddy: everything runs on your own network,
+with no cloud, no account and no subscription. Spooly is the exception, an
+online service that needs a Spooly Pro subscription. Otherwise only two things
+reach outside when there is internet: the clock is
 set from a public time server, and once a day the scale asks GitHub whether
 there is a new firmware. That check can be switched off with **Auto check** on
 the firmware update screen.
@@ -275,8 +260,7 @@ a password (4 to 8 digits).
 
 ### Which label printer can I use?
 
-The **Phomemo M220** and M110S and the **NIIMBOT B1**, M2 and D110 M work over
-Bluetooth Low Energy, more are experimental. See the
+Phomemo and NIIMBOT printers over Bluetooth Low Energy. Which models: see the
 [label printers](../use/printers.md) and [Bluetooth & labels](../use/labels.md).
 
 ---

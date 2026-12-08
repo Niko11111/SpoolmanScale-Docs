@@ -15,11 +15,11 @@ in the [build guide, step 4](index.md#4-wiring).
 
     | Part | 5 V (I/O 1) | 3.3 V (DEBUG 2) | GND | SDA, SCL (I/O 3, 4) | Other |
     |---|---|---|---|---|---|
-    | PN532 | VCC | | ✓ | ✓ | RSTPDN (I/O 7), IRQ (I/O 8) |
-    | PN7160 | VANT | VDD | ✓ | ✓ | VEN (I/O 7), IRQ (I/O 8) |
-    | NAU7802 | VIN for now, see below; being checked | | ✓ | ✓ | |
-    | HX711 | | VCC | ✓ | | SCK (I/O 5), DT (I/O 6) |
-    | SHT41, climate | | VIN | ✓ | ✓ | |
+    | PN532 | VCC | | :material-check: | :material-check: | RSTPDN (I/O 7), IRQ (I/O 8) |
+    | PN7160 | VANT | VDD | :material-check: | :material-check: | VEN (I/O 7), IRQ (I/O 8) |
+    | NAU7802 | VIN for now, see below; being checked | | :material-check: | :material-check: | |
+    | HX711 | | VCC | :material-check: | | SCK (I/O 5), DT (I/O 6) |
+    | SHT41, climate | | VIN | :material-check: | :material-check: | |
     | Speaker | | | | | own SPK socket, 2-pin |
 
     The climate sensor boards have two Qwiic sockets and through-hole solder
@@ -40,9 +40,9 @@ PicoBlade. Cables for JST GH have the same pitch but do not fit.
 
 | Socket | Pins | Cable |
 |---|---|---|
-| **I/O** | 8 | 8-pin MX1.25 cable, **buy separately** |
+| **I/O** | 8 | <span class="part" tabindex="0" data-img="cable_8p">8-pin MX1.25 cable<span class="part-card">8-pin MX1.25 cable for the I/O socket</span></span>, **buy separately** |
 | **DEBUG** | 7 | the 7-pin cable that comes with the display |
-| **SPK** | 2 | 2-pin MX1.25 cable, only for the optional speaker (no function yet) |
+| **SPK** | 2 | 2-pin MX1.25 cable, only for the optional speaker |
 
 - You need DEBUG only with the HX711 or the PN7160: they take their 3.3 V
   from there.
@@ -64,21 +64,24 @@ The 8-pin cable fills the socket completely. The 7-pin cable that comes with
 the display goes in **flush to the left**, leaving pin 8 empty. The PN532 and
 the NAU7802 hang **in parallel** on the same four wires.
 
-| Pin | Colour | Signal | PN532 | NAU7802 |
+!!! danger "Careful: these are only example colours"
+    They belong to the 8-pin cable in the photos; yours may differ by maker
+    and plug. In the display's 7-pin cable pin 7 is brown and pin 8 is
+    missing. What counts is the pin number.
+
+| Pin | Colour | Signal | <span class="part" tabindex="0" data-img="pn532">PN532<span class="part-card">NFC reader PN532</span></span> | <span class="part" tabindex="0" data-img="nau7802">NAU7802<span class="part-card">ADC for the load cell</span></span> |
 |---|---|---|---|---|
-| **1** | Red | 5 V | VCC | VIN |
-| **2** | Black | GND | GND | GND |
-| **3** | Yellow | GPIO10 (SDA) | SDA | SDA |
-| **4** | Green | GPIO11 (SCL) | SCL | SCL |
-| **5** | Blue | GPIO12 | | |
-| **6** | White | GPIO13 | | |
-| **7** | Orange | GPIO14 (reset) | RSTPDN | |
-| **8** | Violet | GPIO21 (IRQ) | IRQ | |
+| **1** | <span class="wire red">Red</span> | 5 V | VCC | VIN |
+| **2** | <span class="wire black">Black</span> | GND | GND | GND |
+| **3** | <span class="wire yellow">Yellow</span> | GPIO10 (SDA) | SDA | SDA |
+| **4** | <span class="wire green">Green</span> | GPIO11 (SCL) | SCL | SCL |
+| **5** | <span class="wire blue">Blue</span> | GPIO12 | | |
+| **6** | <span class="wire white">White</span> | GPIO13 | | |
+| **7** | <span class="wire orange">Orange</span> | GPIO14 (reset) | RSTPDN | |
+| **8** | <span class="wire violet">Violet</span> | GPIO21 (IRQ) | IRQ | |
 
 Pins 5 and 6 are used only by the HX711 (SCK and DT, firmware 0.9.0
-onwards). The colours are those of the 8-pin cable in the photos. In the display's 7-pin
-cable pin 7 is brown and pin 8 is missing. With other cables, the pin number
-is what counts.
+onwards).
 
 ??? more "Overall plan as text"
     ```
@@ -141,10 +144,10 @@ load cell goes into the screw terminals:
 
 | Wire | Terminal | Function |
 |---|---|---|
-| Red | E+ | Excitation + |
-| Black | E- | Excitation - |
-| Green | A+ | Signal + |
-| White | A- | Signal - |
+| <span class="wire red">Red</span> | E+ | Excitation + |
+| <span class="wire black">Black</span> | E- | Excitation - |
+| <span class="wire green">Green</span> | A+ | Signal + |
+| <span class="wire white">White</span> | A- | Signal - |
 
 Twist the wires and lay them without strain. If the scale shows negative
 values, swap A+ and A-.

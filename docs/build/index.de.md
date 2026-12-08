@@ -18,8 +18,9 @@ Du hast schon eine Waage? Dann willst du eher
 ## 1. Teile bestellen, Gehäuse drucken
 
 Alles steht in der [Stückliste](bom.md): WT32-SC01 Plus, PN532, NAU7802,
-2-kg-Wägezelle, USB-C-Einbaubuchse, 8-poliges Kabel, Schrauben, Litze. Rechne mit **60 bis 75
-Euro** und **6 bis 15 Tagen** Lieferzeit.
+2-kg-Wägezelle, USB-C-Einbaubuchse, 8-poliges Kabel, Schrauben, Litze. Rechne mit
+**<!-- parts:total -->** (nur Teile, ohne Versand und Zoll) und **6 bis 15
+Tagen** Lieferzeit.
 
 Mit dem neuen EU-Zoll auf Pakete aus China kostet eine Bestellung bei
 AliExpress aus der EU eher **100 Euro**. Es lohnt sich, die Teile
@@ -104,7 +105,7 @@ Ein Video vom Aufbau kommt bald.
 ??? more "Plan: Standardaufbau mit NAU7802 und PN532"
     So ist die Waage in dieser Anleitung gebaut. Rot, Schwarz, Gelb und Grün
     gehen als Y an beide Platinen, Orange und Violett nur an den PN532. Der
-    Lautsprecher ist optional, die Firmware nutzt ihn noch nicht.
+    Lautsprecher ist optional und gibt Rückmeldung per Ton.
 
     [![Plan: Display, PN532, NAU7802 und Wägezelle, Lautsprecher optional](../assets/images/wiring_plan_standard.png)](../assets/images/wiring_plan_standard.png)
 
@@ -260,8 +261,10 @@ nichts mehr. Der Adapter liegt auf derselben Druckplatte wie der Boden.
 Arbeite langsam, das Flachbandkabel und sein Stecker sind empfindlich:
 
 1. I/O-Kabel von der Platine abziehen.
-2. Verriegelung am Stecker des Flachbandkabels öffnen und das Kabel
-   herausziehen, ohne daran zu reißen.
+2. Stecker des Flachbandkabels öffnen: die schwarze Lasche mit dem
+   Fingernagel nach oben klappen (sie klappt nur auf, abnehmen lässt sie sich
+   nicht). Dann gleitet das Kabel ohne Kraft heraus. Nie bei geschlossener
+   Lasche daran ziehen.
 3. Platine vorsichtig aus ihrer Kunststoffhalterung am Display lösen.
 4. Adapter in die Halterung einsetzen (Foto 1 und 2).
 5. Platine in den Adapter setzen, Flachbandkabel wieder einstecken und
@@ -297,8 +300,8 @@ auf einen davon hinaus:
 
 Jetzt wird die Waage eingerichtet: Strom dran und die Einrichtung
 durchgehen, Sprache, WLAN, Server. Alles Schritt für Schritt unter
-[Flashen & Ersteinrichtung](../use/index.md). Am Ende fragt die Waage nach der
-Kalibrierung: **Jetzt kalibrieren** antippen.
+[Flashen & Ersteinrichtung](../use/setup.md). Der letzte
+Schritt ist die Kalibrierung: gleich machen, nicht **Später**.
 
 !!! danger "Ohne Kalibrierung stimmt kein Gewicht"
     Eine neue Waage weiß nicht, wie schwer etwas ist, bis du es ihr einmal
@@ -315,7 +318,7 @@ Kalibrierung: **Jetzt kalibrieren** antippen.
 Danach: [Deine ersten Spulen](../use/first-spools.md).
 
 ??? more "Etwas geht nicht?"
-    Die Waage prüft sich bei jedem Start selbst und sagt in der Statusleiste,
+    Die Waage prüft sich bei jedem Start selbst und sagt in der Statuszeile,
     was fehlt. Was jede Meldung bedeutet, steht unter
     [Was die Waage dir sagt](../help/index.md). Passt bei dir ein Teil nicht,
     sag es auf [Discord](https://discord.gg/K3KmKnrWhP) oder

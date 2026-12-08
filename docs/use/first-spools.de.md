@@ -1,9 +1,9 @@
 # Deine ersten Spulen
 
 Die Waage erkennt eine Spule an ihrem NFC-Tag. Du brauchst ein
-[Backend](backends.md) (Spoolman, FilaMan oder BamBuddy) und für jede Spule ein
-Tag. Manche Spulen haben schon eins eingebaut, bei allen anderen klebst du
-einen Sticker auf.
+[Backend](backends.md) (Spoolman, FilaMan, BamBuddy oder Spooly) und am besten
+für jede Spule einen Tag. Manche Spulen haben schon einen eingebaut, bei allen anderen klebst du
+einen Sticker auf. Ohne Tag geht es auch: [Spulen ohne Tag](#spulen-ohne-tag).
 
 ---
 
@@ -11,42 +11,21 @@ einen Sticker auf.
 
 Leg die Spule auf. Kennt dein Backend sie noch nicht, fragt die Waage, ob sie
 sie anlegen soll. Hersteller, Material und Farbe kommen aus dem Tag, das
-Gewicht misst die Waage. Das geht heute bei **Bambu Lab**.
+Gewicht misst die Waage. Das geht mit Bambu Lab, Creality CFS, Snapmaker,
+Anycubic ACE, TigerTag, OpenSpool und FilaMan, mit dem PN7160-Reader auch mit
+OpenPrintTag. Welcher Tag mit welchem Reader geht:
+[Spulen, Tags & Drucker](compatibility.md).
 
 ![Die Karte für eine Spule, die noch nicht im Backend steht](../assets/images/ui/de/fs01_bambu_card.png)
 
 ![Anlegen: Filament und Spule aus den Daten des Tags](../assets/images/ui/de/fs02_bambu_create.png)
-
-Immer mehr Hersteller bauen NFC-Tags in ihre Spulen. Wir wollen sie alle
-lesen, damit du eine Spule mit einem Tap anlegst oder verknüpfst. Das gilt auch
-für Spulen, die du selbst mit einem beschriebenen Tag ausgestattet hast. So
-steht es heute:
-
-| Format | Stand |
-|---|---|
-| Bambu Lab | Anlegen aus dem Tag **funktioniert** |
-| OpenSpool | wird gelesen, Anlegen aus den Daten in Aussicht |
-| FilaMan | wird gelesen, Anlegen aus den Daten in Aussicht |
-| Anycubic ACE | wird gelesen, Anlegen aus den Daten in Aussicht |
-| Snapmaker | wird gelesen (Schalter in den Web-Einstellungen), Anlegen in Aussicht |
-| Creality CFS | in Arbeit (Firmware 0.8.4) |
-| TigerTag | in Aussicht |
-| OpenTag3D | in Aussicht |
-| Elegoo Canvas | in Aussicht |
-| Qidi Box | in Aussicht |
-| Prusa OpenPrintTag | noch nicht möglich, Hardware-Upgrade in Planung |
-
-Jeder Tag mit einem NTAG-Chip wird außerdem an seiner UID erkannt und lässt sich
-mit einer Spule verknüpfen. Die vollständige Liste mit allen Details steht unter
-[Spulen, Tags & Drucker](compatibility.md). Das sind Absichten, keine Zusagen
-und keine Termine.
 
 Was auf einem fremden Tag steht, kann jeder hineinschreiben. Die Waage zeigt
 darum immer, was sie anlegen will, bevor sie es tut.
 
 ---
 
-## Spule ohne Tag
+## Einen Tag aufkleben
 
 Klebe einen **NTAG215**-Sticker (rund, 25 mm) außen auf den Flansch, 55 mm von
 der Spulenmitte. Nicht auf Metall. 50 Stück kosten etwa 10 Euro/Dollar. Welche
@@ -86,10 +65,58 @@ Spulen-ID deines Backends ein.
 
 ![Die Liste, zuerst nach Hersteller](../assets/images/ui/de/fs14_link_vendor.png)
 
-Das geht mit jedem Tag, auch mit denen, die schon Daten tragen. Die Daten auf
-dem Tag zu nutzen, um die richtige Spule vorzuschlagen, ist in Aussicht. Mehr
+Das geht mit jedem Tag, auch mit denen, die schon Daten tragen. Die Spule, deren
+Restgewicht zur Waage passt, steht oben. Mehr
 zum Verknüpfen und zu Spulen mit mehreren Tags steht unter
 [NFC-Tags](tags.md).
+
+---
+
+## Spulen ohne Tag
+
+Eine Spule geht auch ganz ohne Tag. Die Waage kennt sie dann nur an ihrer
+Nummer.
+
+### Per ID finden
+
+Leg die Spule auf und tippe auf **Spule per ID**. Gib die ID aus deinem Backend
+oder vom Etikett ein, tippe auf **Suchen**, dann auf **Diese Spule**. Die
+Statuszeile sagt **Per ID geladen - kein Tag**. Gespeichert wird das Gewicht
+erst, wenn du **Gewicht updaten** tippst.
+
+![Die Spule hinter ID 9](../assets/images/ui/de/nt02_id_found.png)
+
+![Per ID geladen: die Daten der Spule, das Gewicht noch zu speichern](../assets/images/ui/de/nt03_id_loaded.png)
+
+### Neu anlegen
+
+Im selben Feld, vor der ersten Ziffer, auf **Neue Spule** tippen. Eine aktive
+oder archivierte Spule als Vorlage wählen, oder **Neu aus Datenbank**. Nach
+**Anlegen** zeigt die Waage die neue Nummer: Schreib sie auf die Spule. Ein
+Etikett vom [Etikettendrucker](labels.md) trägt sie groß.
+
+![Spule per ID: Neue Spule vor der ersten Ziffer](../assets/images/ui/de/nt01_id_pad.png)
+
+![Die Nummer der neuen Spule](../assets/images/ui/de/nt04_new_created.png)
+
+### Leerspule abziehen { #leerspule-abziehen }
+
+Für eine Spule, die die Waage nicht kennt, oder als Küchenwaage: **TARE
+gedrückt halten**. Es öffnet sich dieselbe Liste wie beim
+[Anlegen](#leerspule-beim-anlegen-wahlen), oben steht **Kein Abzug**. Wähle
+eine Leerspule oder gib ihr Gewicht ein.
+
+![TARE halten: welche Leerspule abgezogen wird](../assets/images/ui/de/ws_tare_list.png)
+
+Ab dann zieht die Waage dieses Gewicht von der Anzeige ab: leer zeigt sie
+zum Beispiel -240 g, mit einer Spule von 1240 g darauf 1000 g. Unter **TARE**
+steht der Abzug, hier -240. Ein Tipp auf **TARE** nimmt den Abzug weg und
+behält die Null; der nächste Tipp tariert wie gewohnt.
+
+![Der Abzug unter TARE, die Waage zeigt das Netto](../assets/images/ui/de/ws_tare_offset.png)
+
+Der Abzug ändert nur die Anzeige, solange keine Spule mit eigenem Leergewicht
+erkannt ist. Nichts davon geht an dein Backend, und ein Neustart löscht ihn.
 
 ---
 
@@ -111,7 +138,7 @@ Unter **Optionen** stellst du für die neue Spule den **Preis** und die
 **Leerspule** öffnet die Liste:
 
 - **Automatisch**: das Leergewicht aus dem Backend, wie bisher
-- die zwei, die du **zuletzt** gewählt hast
+- die zwei, die du zuletzt gewählt hast
 - **Meine Spulen**: deine eigenen, angelegt auf der Web-Seite
   [Leerspulen](web.md#leerspulen)
 - **Vom Server**: Hersteller deines Backends mit Leergewicht, bei BamBuddy
@@ -137,10 +164,10 @@ Ein Beispiel: Ein Bambu-Refill mit 1000 g auf einer Sunlu-Spule mit 189 g wiegt
 
 Die Waage rechnet *Gewicht auf der Waage minus Leerspule*. Das Leergewicht
 kommt als Startwert aus der Datenbank deines Backends (Spule, dann Filament,
-dann Hersteller), sonst gelten 250 g.
+dann Hersteller). Ist keins hinterlegt, bietet die Waage an, eins einzugeben.
 
 Stimmt der Wert nicht, zum Beispiel bei Billigware oder einem selbst gedruckten
-Kern: Tippe auf **Update Weight**, dann **Optionen**, und wähle **Leere Spule
+Kern: Tippe auf **Gewicht updaten**, dann **Optionen**, und wähle **Leere Spule
 wiegen** oder **Leergewicht eingeben**. Danach wählst du, wofür der Wert gilt.
 **Leerspule wählen** öffnet dieselbe Liste wie beim Anlegen; der Wert gilt dann
 nur für diese Spule.

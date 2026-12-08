@@ -8,6 +8,16 @@ straight there.
 This page lists every finding it can report, so you can search for the text you
 are looking at.
 
+Something the status bar does not show?
+
+<div class="grid cards" markdown>
+
+-   :material-wrench-outline:{ .lg .middle } [**Troubleshooting**](troubleshooting.md): network, backend, tags, the Pi
+-   :material-frequently-asked-questions:{ .lg .middle } [**FAQ**](faq.md): short answers
+-   :material-forum-outline:{ .lg .middle } [**Discord**](https://discord.gg/K3KmKnrWhP): ask the community
+
+</div>
+
 ![The status bar naming a fault](../assets/images/ui/en/07_main_diag.png)
 
 ![The diagnosis popup](../assets/images/ui/en/08_diag_popup.png)

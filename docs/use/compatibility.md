@@ -44,23 +44,23 @@ a new spool from it, and writing data back or rewriting the tag.
 
 | Format | Chip | Open? | Read | Find or create | Notes |
 |---|---|---|---|---|---|
-| **Bambu Lab** | MIFARE Classic | encrypted, keys derivable from the UID | **Works** | **Works**, all backends | never written |
-| **Any NTAG sticker** | NTAG 213/215/216 | n/a | **Works** | link by UID **works** | recommended: NTAG215 |
-| **OpenSpool** | NTAG 215/216, JSON | open | **Works** | **Works** | also on eSun and Elegoo spools; no product ID on the tag |
-| **FilaMan** | NTAG | open | **Works** | **Works** | |
-| **Anycubic ACE** | NTAG | no official document known to us | **Works** | **Works** | the scale writes it too |
-| **Snapmaker** | MIFARE Classic | no official document known to us | **Works** (automatic) | **Works** | keys and layout: partly unknown |
-| **Creality CFS** | MIFARE Classic | encrypted, not officially published | **Works** (automatic) | **Works** | the scale writes it too |
-| **TigerTag** | NTAG21x | open, not encrypted (optional signature) | **Works** | **Works** | catalogue tags carry a product ID: the best case for matching; the scale writes it too |
-| **OpenTag3D** | NTAG 215/216 | open | **Planned** | **Planned** | used by several smaller filament brands and tools |
-| **Elegoo (Canvas)** | NTAG | no official document known to us | **Planned** | **Planned** | needs testers |
-| **Qidi (Qidi Box)** | MIFARE Classic | no official document known to us | **Planned**, reading first | **Planned** | keys and layout: unknown to us |
-| **Prusa OpenPrintTag** | ISO 15693 (NFC-V) | open | **Works with the PN7160** | **Works with the PN7160** | not with the PN532, see [OpenPrintTag](#openprinttag); the scale writes the remaining weight back |
-| Flashforge | | | **Unknown** | | |
+| **Bambu Lab** | MIFARE Classic | encrypted, keys derivable from the UID | :material-check-circle:{ .st-ok } **Works** | :material-check-circle:{ .st-ok } **Works**, all backends | never written |
+| **Any NTAG sticker** | NTAG 213/215/216 | n/a | :material-check-circle:{ .st-ok } **Works** | :material-check-circle:{ .st-ok } link by UID **works** | recommended: NTAG215 |
+| **OpenSpool** | NTAG 215/216, JSON | open | :material-check-circle:{ .st-ok } **Works** | :material-check-circle:{ .st-ok } **Works** | also on eSun and Elegoo spools; no product ID on the tag |
+| **FilaMan** | NTAG | open | :material-check-circle:{ .st-ok } **Works** | :material-check-circle:{ .st-ok } **Works** | |
+| **Anycubic ACE** | NTAG | no official document known to us | :material-check-circle:{ .st-ok } **Works** | :material-check-circle:{ .st-ok } **Works** | the scale writes it too |
+| **Snapmaker** | MIFARE Classic | no official document known to us | :material-check-circle:{ .st-ok } **Works** (automatic) | :material-check-circle:{ .st-ok } **Works** | keys and layout: partly unknown |
+| **Creality CFS** | MIFARE Classic | encrypted, not officially published | :material-check-circle:{ .st-ok } **Works** (automatic) | :material-check-circle:{ .st-ok } **Works** | the scale writes it too |
+| **TigerTag** | NTAG21x | open, not encrypted (optional signature) | :material-check-circle:{ .st-ok } **Works** | :material-check-circle:{ .st-ok } **Works** | catalogue tags carry a product ID: the best case for matching; the scale writes it too |
+| **OpenTag3D** | NTAG 215/216 | open | :material-progress-clock:{ .st-plan } **Planned** | :material-progress-clock:{ .st-plan } **Planned** | used by several smaller filament brands and tools |
+| **Elegoo (Canvas)** | NTAG | no official document known to us | :material-progress-clock:{ .st-plan } **Planned** | :material-progress-clock:{ .st-plan } **Planned** | needs testers |
+| **Qidi (Qidi Box)** | MIFARE Classic | no official document known to us | :material-progress-clock:{ .st-plan } **Planned**, reading first | :material-progress-clock:{ .st-plan } **Planned** | keys and layout: unknown to us |
+| **Prusa OpenPrintTag** | ISO 15693 (NFC-V) | open | :material-check-circle:{ .st-ok } **Works with the PN7160** | :material-check-circle:{ .st-ok } **Works with the PN7160** | not with the PN532, see [OpenPrintTag](#openprinttag); the scale writes the remaining weight back |
+| Flashforge | | | :material-help-circle-outline:{ .st-plan } **Unknown** | | |
 | Sunlu, eSun | TigerTag on some spools | | see TigerTag | | other tags: unknown |
-| Polymaker, Overture, Jayo | | | **Unknown** | | |
-| Sovol, Kingroon | | | **Unknown** | | |
-| Paramount, Fillamentum, 3DJake, Extrudr | | | **Unknown** | | |
+| Polymaker, Overture, Jayo | | | :material-help-circle-outline:{ .st-plan } **Unknown** | | |
+| Sovol, Kingroon | | | :material-help-circle-outline:{ .st-plan } **Unknown** | | |
+| Paramount, Fillamentum, 3DJake, Extrudr | | | :material-help-circle-outline:{ .st-plan } **Unknown** | | |
 
 </div>
 
@@ -126,16 +126,16 @@ is loaded, the scale needs a way in from outside.
 
 | Printer or system | Reads tags itself | A way to tell it the loaded spool | In SpoolmanScale |
 |---|---|---|---|
-| **Bambu Lab** (AMS) | its own encrypted tags | MQTT, needs LAN mode and Developer Mode (Bambu gives no customer support for this mode) | [AMS view](ams.md) with BamBuddy or FilaMan **works** |
-| **Klipper with Moonraker** (Voron, Sovol, Kingroon and others) | no built-in reader | yes, an HTTP call to Moonraker | **Planned**, needs Spoolman |
-| **Happy Hare** | no | yes, a G-code command | **Planned**, later |
-| **AFC / BoxTurtle** | no | yes, a G-code command | **Planned**, needs Spoolman |
-| **Creality K2 with CFS** | CFS tags | **Unknown** | reading, creating and writing tags **Works** |
-| **Snapmaker U1** | its own tags, others need community firmware (community reports, not Snapmaker) | **Unknown** | reading and creating **Works** |
-| **Qidi (Qidi Box)** | Qidi tags | **Unknown** | **Planned** |
-| **Elegoo (Canvas)** | Elegoo tags | **Unknown** | **Planned** |
-| **Anycubic (ACE Pro)** | ACE tags | **Unknown**, we found no documented way | reading, creating and writing tags **Works** |
-| **Prusa Core One** | OpenPrintTag, with a reader add-on | no way from outside found | with the PN7160 reading and creating **Works**, see [OpenPrintTag](#openprinttag) |
+| **Bambu Lab** (AMS) | its own encrypted tags | MQTT, needs LAN mode and Developer Mode (Bambu gives no customer support for this mode) | :material-check-circle:{ .st-ok } [AMS view](ams.md) with BamBuddy or FilaMan **works** |
+| **Klipper with Moonraker** (Voron, Sovol, Kingroon and others) | no built-in reader | yes, an HTTP call to Moonraker | :material-progress-clock:{ .st-plan } **Planned**, needs Spoolman |
+| **Happy Hare** | no | yes, a G-code command | :material-progress-clock:{ .st-plan } **Planned**, later |
+| **AFC / BoxTurtle** | no | yes, a G-code command | :material-progress-clock:{ .st-plan } **Planned**, needs Spoolman |
+| **Creality K2 with CFS** | CFS tags | **Unknown** | :material-check-circle:{ .st-ok } reading, creating and writing tags **Works** |
+| **Snapmaker U1** | its own tags, others need community firmware (community reports, not Snapmaker) | **Unknown** | :material-check-circle:{ .st-ok } reading and creating **Works** |
+| **Qidi (Qidi Box)** | Qidi tags | **Unknown** | :material-progress-clock:{ .st-plan } **Planned** |
+| **Elegoo (Canvas)** | Elegoo tags | **Unknown** | :material-progress-clock:{ .st-plan } **Planned** |
+| **Anycubic (ACE Pro)** | ACE tags | **Unknown**, we found no documented way | :material-check-circle:{ .st-ok } reading, creating and writing tags **Works** |
+| **Prusa Core One** | OpenPrintTag, with a reader add-on | no way from outside found | :material-check-circle:{ .st-ok } with the PN7160 reading and creating **Works**, see [OpenPrintTag](#openprinttag) |
 | Prusa XL, MK4S, MK3.9, MINI | **Unknown** (Prusa's OpenPrintTag help page lists the MK4 and MK3.9 families, but not how they read tags) | **Unknown** | |
 | Flashforge | **Unknown** | **Unknown** | |
 | OctoPrint | no | through a plugin, details **Unknown** | |

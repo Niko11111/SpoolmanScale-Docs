@@ -14,11 +14,13 @@ without taking the spool out.
 
 ## The grid
 
-![AMS view with three units](../assets/images/ui/en/ams_01_grid.png)
+![AMS view of an H2D with two units and the external holder](../assets/images/ui/en/ams_01_grid.png)
 
-Each unit has a row: **AMS 1**, **AMS 2**, **AMS HT 1** and **External**. Every
-filled bay is a tile in the filament's colour with material, colour and
-remaining amount. The bay the printer is feeding from has a green frame.
+Each unit has a row, the external holder too. Every filled bay is a tile in the
+filament's colour with material, colour and remaining amount. The bay the
+printer is feeding from has a green frame and a short stroke below it, the way
+to the nozzle. On a printer with two nozzles, such as the H2D, the bays the
+nozzles hold carry **L** or **R**, filled for the nozzle in use.
 Humidity, temperature and a running drying cycle stand next to the unit name.
 
 Above the grid stand the printer and what it is doing. With several printers,
@@ -31,7 +33,7 @@ printer is offline, the grid shows its last known state.
 
 Tap a filled bay and the card opens.
 
-![Bay card](../assets/images/ui/en/ams_02_card_article_number.png)
+![Bay card](../assets/images/ui/en/ams_02_card.png)
 
 It shows the spool your backend has assigned to the bay: ID, material, name,
 remaining filament, vendor, colour, location, last used and last dried. The

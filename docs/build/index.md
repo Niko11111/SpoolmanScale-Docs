@@ -17,8 +17,9 @@ Already have a scale? You probably want
 ## 1. Order the parts, print the case
 
 Everything is in the [bill of materials](bom.md): WT32-SC01 Plus, PN532,
-NAU7802, 2 kg load cell, USB-C panel mount, 8-pin cable, screws, wire. Plan on **€60 to
-€75** and **6 to 15 days** of shipping.
+NAU7802, 2 kg load cell, USB-C panel mount, 8-pin cable, screws, wire. Plan on
+**<!-- parts:total -->** (parts only, without shipping and customs) and **6 to
+15 days** of shipping.
 
 If you order from the EU, the new EU duty on parcels from China brings an
 AliExpress order to around **€100**. It pays to look for the
@@ -102,7 +103,7 @@ A build video is coming soon.
 ??? more "Plan: standard build with NAU7802 and PN532"
     This is how the scale in this guide is built. Red, black, yellow and green
     split into a Y to both boards, orange and violet go to the PN532 only. The
-    speaker is optional, the firmware does not use it yet.
+    speaker is optional and gives acoustic feedback.
 
     [![Plan: display, PN532, NAU7802 and load cell, speaker optional](../assets/images/wiring_plan_standard.png)](../assets/images/wiring_plan_standard.png)
 
@@ -257,8 +258,9 @@ bracket is on the same print plate as the base.
 Work slowly, the ribbon cable and its connector are delicate:
 
 1. Unplug the I/O cable from the board.
-2. Open the latch on the ribbon cable connector and pull the cable out without
-   yanking it.
+2. Open the ribbon cable connector: flip its black latch up with a fingernail
+   (it hinges, it does not come off). Then the cable slides out without force.
+   Never pull it out with the latch closed.
 3. Carefully free the board from its plastic holder on the display.
 4. Fit the bracket into the holder (photos 1 and 2).
 5. Put the board into the bracket, plug the ribbon cable back in and close the
@@ -293,8 +295,8 @@ request came down to one of them:
 ## 8. Power on, set up, calibrate
 
 Now the scale gets set up: power it and go through the setup, language, WiFi,
-server. Step by step under [Flashing & first setup](../use/index.md). At the
-end the scale asks about calibration: tap **Calibrate now**.
+server. Step by step under [Flashing & first setup](../use/setup.md). The
+last step is the calibration: do it right away, not **Later**.
 
 !!! danger "Without calibration no weight is right"
     A new scale does not know how heavy anything is until you show it once.

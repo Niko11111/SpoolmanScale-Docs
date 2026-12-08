@@ -3,7 +3,7 @@
   <img src="assets/images/logo_trans_4.png" width="200"/>
   </div>
   <h1>SpoolmanScale</h1>
-  <p>Open-source ESP32-S3 filament scale with NFC - talks to Spoolman, FilaMan and BamBuddy. No cloud<a href="#cloud-note">*</a>. No subscription. Just works.</p>
+  <p>Open-source ESP32-S3 filament scale with NFC - works with Spoolman, FilaMan and BamBuddy on your network, or Spooly online. Just works.</p>
 
   <div class="tx-hero__badges">
     <img src="https://img.shields.io/github/v/release/Niko11111/SpoolmanScale?label=Firmware&color=28d49a&style=flat-square" alt="Version">
@@ -28,8 +28,7 @@
   <img src="assets/images/product_4.jpeg" alt="SpoolmanScale" />
 </div>
 
-!!! info "New: spoolmanscale.com"
-    Everything in one place on the brand-new website, [www.spoolmanscale.com](https://spoolmanscale.com/?ref=docs).
+!!! info "Kit"
     Don't want to source and solder the parts yourself? I'm working on a kit,
     [join the waitlist](https://spoolmanscale.com/?ref=docs#kit).
 
@@ -39,71 +38,42 @@
 
 A standalone filament scale for 3D printing. Put a spool on it and it identifies
 the filament from its NFC tag, shows what is left, and syncs with your filament
-manager - without opening a browser.
+manager - without opening a browser. It needs a
+[filament manager](use/backends.md), your spools live there: Spoolman, FilaMan
+or BamBuddy on your network, or Spooly online.
 
 ---
 
-## New in v0.8.3
+## New in 0.9
 
-- 🧵 **Create spools on the scale** - from a Bambu tag, or from a blank NTAG:
-  pick maker, material and colour from SpoolmanDB, FilaMan's FilamentDB or
-  BamBuddy's catalogue, and the spool is created and linked in one go.
-- ♻️ **Free the tag on archive** - archive an empty spool and the scale offers
-  to unlink its tag; an NTAG on the pad is erased, ready for the next spool.
-- 🏷️ **Labels on more printers** - NIIMBOT B1 and M2 (300 dpi) and the Phomemo
-  M110S join the M220, M110 and M100. The editor in the browser has five
-  arrangements and many more fields. [Label printers](use/printers.md)
-- 🪟 **Inside BamBuddy or FilaMan** - the scale's web interface as a page in
-  your backend, in its light or dark mode.
-- ⚖️ **Auto-tare and optional bag** - a slow drift on the empty pad goes back to
-  zero, and without a bag the main screen shows two lines instead of four.
-- 🎨 **BamBuddy themes** and seven colour presets.
+- :material-cloud-outline: **Spooly, the first online backend** - no server of your own needed. [Backends](use/backends.md)
+- :material-chip: **More hardware** - the PN7160 reader with OpenPrintTag, the HX711, a speaker, a room climate sensor and a battery gauge, all optional
+- :material-nfc-variant: **More tag formats** - TigerTag, Creality CFS, Snapmaker and OpenPrintTag are read and turned into spools, TigerTag and Creality CFS are written too
+- :material-palette-outline: **A new look** - many screens reworked, a guided first setup, and almost every setting in the browser too
+- :material-weather-night: **0.9.1 and 0.9.2** - Bluetooth printers work on the scale again, the Phomemo M110 too, and deep sleep draws about 0.02 A instead of 0.10 A. [Power & battery](build/power.md)
 
-!!! note "Coming from 0.7.x?"
-    0.8.3 needs the memory layout that came with 0.8.0. If your scale never
-    had that one USB update, it shows a QR code to the
-    [web flasher](https://niko11111.github.io/SpoolmanScale/) instead of
-    updating: connect, choose **Update**, about 2 minutes, all settings are
-    kept. From then on updates arrive over the air. [More](use/updating.md)
+!!! tip "Spooly Pro: 20 % off the first year"
+    The scale needs Spooly Pro, the 14-day trial counts. With the code
+    `SPOOLMANSCALE` you get 20 % off the first year, monthly or yearly, until 31 December 2026.
+    Only when you subscribe at [spooly.eu/pro](https://spooly.eu/pro), not in
+    the iPhone or Android app.
 
-[All release notes on GitHub :material-arrow-right:](https://github.com/Niko11111/SpoolmanScale/releases/tag/v0.8.3){ .md-button }
+[All release notes on GitHub :material-arrow-right:](https://github.com/Niko11111/SpoolmanScale/releases){ .md-button }
 
 ---
 
 ## What it does
 
-- 🔌 **Three backends** - [Spoolman, FilaMan or BamBuddy](use/backends.md),
-  also over HTTPS, Spoolman also behind a key or password. Switch any time,
-  your settings for the others are kept.
-- 📡 **NFC identification** - put a spool down and it is identified: NTAG,
-  Bambu Lab's own tags with colour name, drying and length, MIFARE Classic, a
-  tag on each side of the spool if you like. [NFC tags](use/tags.md)
-- 🧵 **New spools without a browser** - create filament and spool right at the
-  scale, from a Bambu tag or a blank NTAG.
-- ✍️ **Writing tags** - OpenSpool, FilaMan or Anycubic ACE format, on its own
-  or on request, with every backend.
-- ⚖️ **Precision scale** - 24-bit NAU7802 on a 2 kg load cell. Tare, auto-tare,
-  bag weight, live difference to your inventory. [Weighing](use/weighing.md)
-- 🏷️ **Label printing** - over Bluetooth on Phomemo and NIIMBOT printers, with
-  a QR code to the spool and a label editor in the browser.
-  [Labels](use/labels.md)
-- 🖨️ **AMS view** - with FilaMan and BamBuddy: every bay with its spool,
-  remaining filament and drying, and the drying recorded right from the card.
-- 💧 **Drying reminder** - per material or one rule for everything, with a
-  multiplier for airtight storage. [Drying & location](use/drying.md)
-- 🎨 **Themes** - dark or light, in the look of Spoolman, FilaMan or BamBuddy,
-  or in your own colours.
-- 🌐 **Web interface** - separate pages in three languages, firmware updates
-  from the browser, just as usable on a phone, and shown inside BamBuddy or
-  FilaMan if you like. [Web interface](use/web.md)
-- 🩺 **It says what is wrong** - the scale checks itself and names the fault in
-  plain words, with the fix. [What the scale is telling you](help/index.md)
-- 🔄 **Updates over WiFi** - the scale checks GitHub itself and installs over
-  the air. [Updating](use/updating.md)
-- 🏠 **Fully local** - no cloud\*, no account. Runs on your own network.
-
-<p id="cloud-note"><small>* The scale itself needs no cloud and no account. If you want, it can
-also use a backend that runs on the internet.</small></p>
+- :material-nfc-search-variant: **Reads the tags of many makers** - Bambu Lab, Creality CFS, Snapmaker, Anycubic ACE, TigerTag, OpenSpool and FilaMan, with the PN7160 also OpenPrintTag. [Spools, tags & printers](use/compatibility.md)
+- :material-pencil-outline: **Links and writes tags** - links any NTAG sticker or MIFARE card to a spool and writes five formats. [NFC tags](use/tags.md)
+- :material-plus-circle-outline: **New spools at the scale** - from a maker's tag, a blank tag or without any tag. [Your first spools](use/first-spools.md)
+- :material-scale: **Weighing** - tare, auto-tare, empty spool weights and the difference to your inventory. [Weighing & calibration](use/weighing.md)
+- :material-printer-3d: **AMS view** - with FilaMan and BamBuddy, up to twelve units, every bay with its spool. [AMS view](use/ams.md)
+- :material-water-outline: **Drying and location** - a drying reminder per material, locations when you take a spool off. [Drying & location](use/drying.md)
+- :material-label-outline: **Labels** - on Bluetooth printers from Phomemo and NIIMBOT, with a QR code to the spool. [Bluetooth & labels](use/labels.md)
+- :material-web: **Web interface** - nearly every setting, a label editor, tags, the log and firmware updates. [The web interface](use/web.md)
+- :material-update: **Updates over WiFi** - on the device or from the browser. [Updating](use/updating.md)
+- :material-stethoscope: **It says what is wrong** - the scale names the fault in plain words, with the fix. [What the scale is telling you](help/index.md)
 
 ---
 
@@ -111,16 +81,15 @@ also use a backend that runs on the internet.</small></p>
 
 | Component | Part |
 |---|---|
-| Microcontroller | ESP32-S3 (WT32-SC01 Plus) |
-| Display | 3.5" IPS 480x320, capacitive touch |
-| NFC reader | PN532 (I²C, `0x24`) |
-| Scale ADC | NAU7802 (I²C, `0x2A`) |
-| Load cell | 2 kg single point (5 kg works too) |
+| Display board | WT32-SC01 Plus (ESP32-S3, 3.5" touch, 480x320) |
+| NFC reader | PN532, or PN7160 (needed for OpenPrintTag) |
+| Load cell amplifier | NAU7802, or HX711 |
+| Load cell | YZC-133, 2 kg (5 kg works too) |
+| Optional | speaker, room climate sensor, battery gauge |
 | Enclosure | 3D printed, free on MakerWorld |
 
-Around **€60 to €75** in parts. Thanks to the new EU duty on parcels from
-China, it is around **€100** if you order from the EU. Details on the
-[bill of materials](build/bom.md).
+Which parts you need and what your build costs today: the
+[configurator](build/bom.md).
 
 ---
 
@@ -128,15 +97,15 @@ China, it is around **€100** if you order from the EU. Details on the
 
 === "I want to build one"
 
-    1. [Buy the parts](build/bom.md)
+    1. [Put your build together](build/bom.md)
     2. [Build guide in 8 steps](build/index.md): flash, wire, assemble,
        calibrate
 
 === "I have one already"
 
+    - [Flashing & first setup](use/setup.md)
+    - [Your first spools](use/first-spools.md)
     - [Updating the firmware](use/updating.md)
-    - [What is new in v0.8.3](https://github.com/Niko11111/SpoolmanScale/releases/tag/v0.8.3)
-    - [The web interface](use/web.md)
 
 === "Something is wrong"
 
@@ -144,13 +113,12 @@ China, it is around **€100** if you order from the EU. Details on the
     - [Troubleshooting](help/troubleshooting.md)
     - [FAQ](help/faq.md)
 
-=== "I need a server"
+=== "No filament manager yet"
 
-    The scale needs Spoolman, FilaMan or BamBuddy running somewhere.
+    The easiest is **Spooly**, online, with no server at home:
+    [Backends](use/backends.md). To host one yourself,
     [SpoolmanScale Pro](pro/index.md) turns a Raspberry Pi into that
-    server: installed with one command, then switched, backed up and
-    updated from a web page, with the scale taken along.
-
+    server, installed with one command and managed from a web page.
 
 ---
 

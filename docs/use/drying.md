@@ -38,6 +38,45 @@ you dry everything on the same rhythm.
 
 ---
 
+## Room climate
+
+With the optional climate sensor (SHT41), humidity and temperature stand in
+the header. Tap them for the last 24 hours.
+
+![The room climate over the last 24 hours](../assets/images/ui/en/dry_clim_screen.png)
+
+The thresholds above are days at ordinary room air. Switch on **Count room
+climate** in the drying reminder, and every day since the last drying counts
+with the humidity it had:
+
+| Humidity that day | Counts as |
+|---|---|
+| 40 % | 0.8 days |
+| 50 % | 1 day |
+| 60 % | 1.2 days |
+| 75 % | 1.5 days |
+
+A day counts at most double and at least half. A day without a reading, before
+the sensor came or with the scale off, counts as one, so the climate takes
+effect bit by bit. In material mode it applies only to materials not stored
+airtight. Keep the filament in the same room as the scale.
+
+![Count room climate, beside it the humidity right now](../assets/images/ui/en/dry_clim_switch.png)
+
+The same spool, dried two months ago, with thresholds of 30 and 90 days. Left at
+room air it is yellow; right, at 75 % humidity, the two months count as about
+90 days and it turns red.
+
+<div class="grid" markdown>
+
+![At room air: yellow](../assets/images/ui/en/dry_clim_off.png)
+
+![At 75 % humidity: red](../assets/images/ui/en/dry_clim_on.png)
+
+</div>
+
+---
+
 ## Recording a drying run
 
 When you take a spool out of the dryer, put it on the scale, tap **Dried today**

@@ -5,6 +5,11 @@ Netzteil mit **5 V und mindestens 1 A**. Gemessen habe ich höchstens 0,30 A bei
 voller Helligkeit. Die Spitzen, wenn WLAN und Bluetooth senden, sind noch nicht
 gemessen. Darum die Reserve.
 
+!!! tip "Lieber ein USB-A-Netzteil"
+    Es muss kein USB-C-Netzteil sein. Ein einfaches **USB-A-Netzteil mit einem
+    Kabel von USB-A auf USB-C** ist die sicherere Wahl: Die Waage geht damit
+    zuverlässig an, egal mit welchem Adapter.
+
 ---
 
 ## Was die Waage zieht { #consumption }
@@ -37,7 +42,7 @@ WLAN entfällt. Spürbar weniger zieht die Waage nur im Tiefschlaf.
 ### Tiefschlaf, Wecken per NFC aus
 
 Am sparsamsten. Antippen des Displays weckt die Waage. Ab Werk ist das an:
-dimmen nach 5 min, Tiefschlaf nach 20 min (**Einstellungen → Display**). Seit
+dimmen nach 5 min, Tiefschlaf nach 20 min (**Einstellungen → Display/Ton**). Seit
 0.9.1 sind dabei auch Reader und Panel aus.
 
 ### Tiefschlaf, Wecken per NFC an

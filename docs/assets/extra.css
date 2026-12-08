@@ -478,6 +478,18 @@
   opacity: 0.85;
 }
 
+/* Browser pictures of the scale's web interface: 16:9 like a monitor, at the
+   full width of the text; a click opens them large. */
+.md-typeset p > img[src*="/web/"] {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.2rem auto;
+  border-radius: 10px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  cursor: zoom-in;
+}
+
 /* Lightbox */
 .ssc-lightbox {
   display: none;
@@ -846,4 +858,60 @@
   .ssc-print-only { display: block; }
   .ssc-card, .ssc-draft, .ssc-note, .md-typeset ol.ssc-steps li { break-inside: avoid; }
   .ssc-draft, .ssc-note, .ssc-tag, .ssc-step { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* ---------- Wire colours as pills (wiring tables) ---------- */
+/* A dot in the wire's colour before the name, so a table reads at a glance
+   without coloured text. White and yellow get a border to show on light pages. */
+.md-typeset .wire { display: inline-flex; align-items: center; gap: .4em; white-space: nowrap; }
+.md-typeset .wire::before {
+  content: ""; width: .95em; height: .95em; border-radius: 50%;
+  background: var(--wire); box-shadow: inset 0 0 0 1px rgba(0,0,0,.28);
+}
+.md-typeset .wire.red    { --wire: #e53935; }
+.md-typeset .wire.black  { --wire: #212121; }
+/* Black and white dots get a ring, else they vanish on the dark or light page. */
+.md-typeset .wire.black::before, .md-typeset .wire.white::before { box-shadow: 0 0 0 1px var(--md-default-fg-color--light); }
+.md-typeset .wire.yellow { --wire: #fdd835; }
+.md-typeset .wire.green  { --wire: #43a047; }
+.md-typeset .wire.blue   { --wire: #1e88e5; }
+.md-typeset .wire.white  { --wire: #ffffff; }
+.md-typeset .wire.orange { --wire: #fb8c00; }
+.md-typeset .wire.violet { --wire: #8e24aa; }
+.md-typeset .wire.brown  { --wire: #6d4c41; }
+
+/* ---------- A part name that shows its photo on hover ---------- */
+/* The caption sits hidden inside the name, the photo is named by data-img;
+   parthover.js shows both in one floating box (.part-pop), so no table edge
+   can cut it off. */
+.md-typeset .part { border-bottom: 1px dotted currentColor; cursor: help; }
+.md-typeset .part .part-card { display: none; }
+.part-pop {
+  display: none; position: fixed; z-index: 30; width: 17.5rem; max-width: calc(100vw - 24px);
+  padding: .6rem; border-radius: .6rem; text-align: center;
+  background: var(--md-default-bg-color); box-shadow: 0 8px 28px rgba(0,0,0,.35);
+  font-size: .75rem; line-height: 1.35; color: var(--md-default-fg-color);
+  pointer-events: none;
+}
+.part-pop.shown { display: block; }
+.part-pop img { display: block; width: 100%; margin-bottom: .4rem; border-radius: .4rem; }
+
+/* ---------- Status icons (compatibility tables) ---------- */
+.md-typeset .st-ok   { color: #10b981; }
+.md-typeset .st-part { color: #f59e0b; }
+.md-typeset .st-plan { color: var(--md-default-fg-color--lighter); }
+
+/* ---------- Icons in the accent colour ---------- */
+.md-typeset .grid.cards .lg.middle,
+.md-typeset ul .twemoji:first-child { color: var(--md-primary-fg-color); }
+
+/* ---------- Configurator: a part photo grows on hover ---------- */
+/* The labels on the boards are small; a pointer over the photo shows it at
+   about twice the size, above its neighbours. Touch screens keep the plain size. */
+@media (hover: hover) {
+  .ssc-option img { transition: transform .15s ease; transform-origin: center top; }
+  .ssc-option img:hover {
+    position: relative; z-index: 20; transform: scale(2.4);
+    background: var(--ssc-card); border-radius: .4em; box-shadow: 0 8px 28px rgba(0,0,0,.35);
+  }
 }

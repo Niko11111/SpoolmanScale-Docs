@@ -4,11 +4,13 @@
 ![Spoolman](../assets/images/backends/Logo_Spoolman.png)
 ![FilaMan](../assets/images/backends/filaman_logo.png)
 ![BamBuddy](../assets/images/backends/BamBuddy_logo.png)
+![Spooly](../assets/images/backends/spooly_logo.png)
 </div>
 
-SpoolmanScale spricht mit drei Filamentverwaltungen. Eine ist jeweils aktiv,
-gewählt unter **Einstellungen → Verbindung → Filamentverwaltung** oder auf der
-Backend-Seite der [Weboberfläche](web.md). Beim Wechsel bleibt erhalten, was du
+SpoolmanScale arbeitet mit vier Filamentverwaltungen: Spoolman, FilaMan und
+BamBuddy *im eigenen Netz, kostenlos*, und Spooly *online, ohne eigenen
+Server*. Eine ist jeweils aktiv, gewählt unter **Einstellungen → Verbindung →
+Filamentverwaltung** oder auf der Backend-Seite der [Weboberfläche](web.md). Beim Wechsel bleibt erhalten, was du
 für die anderen eingetragen hast, und die aufliegende Spule wird beim neuen
 Backend neu abgefragt.
 
@@ -18,16 +20,16 @@ Backend neu abgefragt.
 
 ![Backend-Auswahl am Gerät](../assets/images/ui/de/17_backend.png)
 
-| | Spoolman | FilaMan | BamBuddy |
-|---|---|---|---|
-| Üblicher Port | `7912` | `8083` | `8000` |
-| Zugangsdaten | keine | Device-Token **und** API-Key | ein API-Key, optional |
-| Wiegen, verknüpfen, [Tags schreiben](tags.md), kopieren, archivieren, Lagerort, Trocknung | ja | ja | ja |
-| Zweiter Tag pro Spule | ab 0.27 | ab 1.3.1 | - |
-| Tara je Filament oder Hersteller | ja | ja | - |
-| Spule aus einem Tag anlegen | ja | ja | ja |
-| [AMS-Ansicht](ams.md) | - | ja | ja |
-| Browser folgt der Waage | ab 0.27 | ab 1.3.7 | - |
+| | Spoolman | FilaMan | BamBuddy | Spooly |
+|---|---|---|---|---|
+| Üblicher Port | `7912` | `8083` | `8000` | fest hinterlegt |
+| Zugangsdaten | keine | Device-Token **und** API-Key | ein API-Key, optional | ein Schlüssel |
+| Wiegen, verknüpfen, [Tags schreiben](tags.md), kopieren, archivieren, Lagerort, Trocknung | ja | ja | ja | ja |
+| Zweiter Tag pro Spule | ab 0.27 | ab 1.3.1 | - | ja |
+| Tara je Filament oder Hersteller | ja | ja | - | ja |
+| Spule aus einem Tag anlegen | ja | ja | ja | ja |
+| [AMS-Ansicht](ams.md) | - | ja | ja | - |
+| Browser folgt der Waage | ab 0.27 | ab 1.3.7 | - | - |
 
 !!! note "Ohne Port geht es auf 80"
     Das Adressfeld nimmt `Host` oder `Host:Port`. Ohne Port geht die Anfrage an
@@ -35,7 +37,7 @@ Backend neu abgefragt.
 
 ---
 
-## Die drei
+## Die vier
 
 === "Spoolman"
 
@@ -52,7 +54,11 @@ Backend neu abgefragt.
 
     **Ältere Spoolman-Versionen** speichern den Tag in einem Zusatzfeld. Fehlende
     Felder legt die Waage beim ersten Schreiben selbst an, vorher ist nichts
-    einzurichten.
+    einzurichten. Welches Feld: **Einstellungen → Verbindung → Weitere Optionen →
+    Spoolman Extra-Felder → Tag-Feld** (`tag` als Voreinstellung, `nfc_id` oder
+    `card_uids`, wenn ein anderes Werkzeug den Namen schon nutzt). Die UID steht
+    als reines Hex darin, `04B9E542447080`, wie bei jedem anderen Werkzeug rund
+    um Spoolman.
 
     !!! tip "Nutzt du auch OpenSpoolman?"
         OpenSpoolman kennt die nativen Tags noch nicht. Stell
@@ -64,17 +70,8 @@ Backend neu abgefragt.
     ![FilaMan](../assets/images/backends/filaman_logo.png){ .backend-logo }
 
     Der volle Umfang, dazu, was FilaMan selbst mitbringt. Es braucht zwei
-    Zugänge:
-
-    | Zugang | Anzulegen in FilaMan |
-    |---|---|
-    | API-Key | Zahnrad neben dem Benutzernamen → **API Keys** |
-    | Device-Token | **Admin-Bereich → Geräte → Gerät erstellen** |
-
-    Beim Anlegen eines Geräts bekommst du einen 6-stelligen Code: Gib ihn an der
-    Waage ein, und sie tauscht ihn gegen das Token. FilaMan zeigt Key und Code
-    nur einmal. Schritt für Schritt in der
-    [Ersteinrichtung](index.md#schritt-3-backend-wahlen).
+    Zugänge, einen API-Key und ein Device-Token; wie du sie anlegst, mit
+    Bildern: [Ersteinrichtung](setup.md#backend).
 
     **Tags von FilaMan.** FilaMan kann der Waage einen Tag zum Schreiben
     schicken, den du am Gerät bestätigst, und die Waage bitten, einen Tag zu
@@ -98,18 +95,33 @@ Backend neu abgefragt.
 
     **BamBuddy führt seinen Bestand an einem von zwei Orten:** in der eigenen
     Datenbank oder in Spoolman hinter BamBuddy. Die Waage findet heraus, welcher
-    es ist, und zeigt es in der Statusleiste: `Inventar: BamBuddy` oder
+    es ist, und zeigt es in der Statuszeile: `Inventar: BamBuddy` oder
     `Inventar: Spoolman`.
 
     **AMS.** Ist **Nach dem Wiegen ins AMS** an, wiegst du die Spule, hebst sie
     ab und tippst auf das Fach. Mehr unter [AMS-Ansicht](ams.md).
 
-    !!! warning "Keine Tara je Filament oder Hersteller"
-        BamBuddy kennt keine Filamente oder Hersteller als eigene Objekte, an
-        denen ein Tarawert hängen könnte. Trag das Leerspulengewicht je Spule
-        ein oder nimm das [Beutelgewicht](weighing.md#beutelgewicht). Das geht
-        nur mit dem eigenen Inventar von BamBuddy. Mit Spoolman hinter BamBuddy
-        trägst du das Leergewicht im Spoolman selbst ein.
+=== "Spooly"
+
+    ![Spooly](../assets/images/backends/spooly_logo.png){ .backend-logo }
+
+    Online auf [spooly.eu](https://spooly.eu/community/spoolmanscale), ohne
+    Server zu Hause. Die Adresse ist schon eingetragen, nur ein Schlüssel kommt
+    dazu. Nötig ist **Spooly Pro**, weil Spooly seine Schnittstelle nur für
+    Pro-Konten öffnet; die 14 Tage Testphase zählen mit.
+
+    1. In Spooly unter **Einstellungen › Drucker & Geräte › Geräte & Schlüssel**
+       einen Schlüssel der Art **Waage** anlegen.
+    2. An der Waage unter *Online, ohne eigenen Server* **Spooly** wählen und den
+       Schlüssel im Browser eintragen; die Waage zeigt die Adresse.
+
+    Spooly holt außerdem deine Drucke aus Bambu Cloud, Prusa Connect und
+    Anycubic Cloud, Klipper-Drucker in der Beta über die
+    [Spooly Bridge](https://github.com/Blanus-1/spooly-bridge).
+
+    Einen anderen Online-Dienst mit der Schnittstelle von Spoolman trägst du
+    unter **Internet → Anderer Dienst** ein, mit Adresse und Schlüssel im
+    Browser.
 
 ---
 
@@ -120,8 +132,12 @@ Jedes Backend hat ein paar eigene Optionen, unter
 aktiven Backends, und das **?** daneben erklärt jede am Gerät.
 
 - **Spoolman:** Tag-Feld und Zusatzfelder, **Auch in Extra-Feld**, mehrere Tags
-  pro Spule, **Zweites Tag abfragen**, **Chip-UID mitschreiben** (Happy Hare).
-- **FilaMan:** **Zweites Tag abfragen**, verknüpfen und wiegen ohne Nachfrage,
+  pro Spule, **Zweiten Tag abfragen**, **Chip-UID mitschreiben** (Happy Hare).
+- **FilaMan:** **Zweiten Tag abfragen**, verknüpfen und wiegen ohne Nachfrage,
   Tags schreiben, die FilaMan schickt, **Auto AMS-Zuordnung**.
 - **BamBuddy:** wohin das Trocknungsdatum geht (standardmäßig ins Notizfeld),
   **Nach dem Wiegen ins AMS**.
+
+Einen **zweiten Server** für jedes Backend, etwa einen Testserver, gibt es als
+Karte auf der Backend-Seite der [Weboberfläche](web.md): Wechseln tauscht
+Adressen und Zugangsdaten, das aktive Backend bleibt.

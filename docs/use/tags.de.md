@@ -118,7 +118,7 @@ ansehen. Der Tag muss dafür auf dem Leser liegen.
 Ein Tag auf jeder Seite der Spule, und sie wird erkannt, egal wie herum sie
 liegt. Direkt nach dem Verknüpfen fragt die Waage nach dem zweiten: Spule
 umdrehen, fertig. Die Frage schaltest du unter **Einstellungen → Verbindung →
-Weitere Optionen → Zweites Tag abfragen** ein oder aus.
+Weitere Optionen → Zweiten Tag abfragen** ein oder aus.
 
 Das braucht ein Backend, das mehrere Tags pro Spule kennt: Spoolman 0.27 oder
 neuer mit nativen Tags (oder dem Feld `card_uids`), oder FilaMan 1.3.1 oder

@@ -16,11 +16,11 @@ Zeichnung steht in der [Bauanleitung, Schritt 4](index.md#4-verkabeln).
 
     | Teil | 5 V (I/O 1) | 3,3 V (DEBUG 2) | GND | SDA, SCL (I/O 3, 4) | Sonst |
     |---|---|---|---|---|---|
-    | PN532 | VCC | | ✓ | ✓ | RSTPDN (I/O 7), IRQ (I/O 8) |
-    | PN7160 | VANT | VDD | ✓ | ✓ | VEN (I/O 7), IRQ (I/O 8) |
-    | NAU7802 | VIN vorerst, siehe unten; wird geprüft | | ✓ | ✓ | |
-    | HX711 | | VCC | ✓ | | SCK (I/O 5), DT (I/O 6) |
-    | SHT41, Klima | | VIN | ✓ | ✓ | |
+    | PN532 | VCC | | :material-check: | :material-check: | RSTPDN (I/O 7), IRQ (I/O 8) |
+    | PN7160 | VANT | VDD | :material-check: | :material-check: | VEN (I/O 7), IRQ (I/O 8) |
+    | NAU7802 | VIN vorerst, siehe unten; wird geprüft | | :material-check: | :material-check: | |
+    | HX711 | | VCC | :material-check: | | SCK (I/O 5), DT (I/O 6) |
+    | SHT41, Klima | | VIN | :material-check: | :material-check: | |
     | Lautsprecher | | | | | eigene SPK-Buchse, 2-polig |
 
     Die Klimasensor-Boards haben zwei Qwiic-Buchsen und Lötpads zum Durchstecken.
@@ -41,9 +41,9 @@ PicoBlade. Kabel für JST GH haben dasselbe Raster, passen aber nicht.
 
 | Buchse | Pole | Kabel |
 |---|---|---|
-| **I/O** | 8 | 8-poliges MX1.25-Kabel, **extra kaufen** |
+| **I/O** | 8 | <span class="part" tabindex="0" data-img="cable_8p">8-poliges MX1.25-Kabel<span class="part-card">8-poliges MX1.25-Kabel für die I/O-Buchse</span></span>, **extra kaufen** |
 | **DEBUG** | 7 | das 7-polige aus dem Lieferumfang |
-| **SPK** | 2 | 2-poliges MX1.25-Kabel, nur für den optionalen Lautsprecher (noch ohne Funktion) |
+| **SPK** | 2 | 2-poliges MX1.25-Kabel, nur für den optionalen Lautsprecher |
 
 - DEBUG brauchst du nur mit HX711 oder PN7160: Dort holen sie ihre 3,3 V.
 - **Unbenutzte DEBUG-Adern einzeln isolieren** oder kurz abschneiden: Pin 1
@@ -64,21 +64,23 @@ Das 8-polige Kabel füllt die Buchse ganz. Das 7-polige, das dem Display
 beiliegt, gehört **bündig links** hinein, dann bleibt Pin 8 leer. PN532 und
 NAU7802 hängen **parallel** an denselben vier Adern.
 
-| Pin | Farbe | Signal | PN532 | NAU7802 |
-|---|---|---|---|---|
-| **1** | Rot | 5 V | VCC | VIN |
-| **2** | Schwarz | GND | GND | GND |
-| **3** | Gelb | GPIO10 (SDA) | SDA | SDA |
-| **4** | Grün | GPIO11 (SCL) | SCL | SCL |
-| **5** | Blau | GPIO12 | | |
-| **6** | Weiß | GPIO13 | | |
-| **7** | Orange | GPIO14 (Reset) | RSTPDN | |
-| **8** | Violett | GPIO21 (IRQ) | IRQ | |
+!!! danger "Achtung, das sind nur Beispielfarben"
+    Sie gehören zum 8-poligen Kabel auf den Fotos, deines kann je nach
+    Hersteller und Stecker anders aussehen. Im 7-poligen Kabel des Displays
+    ist Pin 7 braun, und Pin 8 fehlt. Es zählt die Pinnummer.
 
-Pin 5 und 6 nutzt nur der HX711 (SCK und DT, ab Firmware 0.9.0). Die Farben
-gelten für das 8-polige Kabel auf den Fotos. Im 7-poligen Kabel des
-Displays ist Pin 7 braun, und Pin 8 fehlt. Bei anderen Kabeln zählt die
-Pinnummer.
+| Pin | Farbe | Signal | <span class="part" tabindex="0" data-img="pn532">PN532<span class="part-card">NFC-Reader PN532</span></span> | <span class="part" tabindex="0" data-img="nau7802">NAU7802<span class="part-card">AD-Wandler für die Wägezelle</span></span> |
+|---|---|---|---|---|
+| **1** | <span class="wire red">Rot</span> | 5 V | VCC | VIN |
+| **2** | <span class="wire black">Schwarz</span> | GND | GND | GND |
+| **3** | <span class="wire yellow">Gelb</span> | GPIO10 (SDA) | SDA | SDA |
+| **4** | <span class="wire green">Grün</span> | GPIO11 (SCL) | SCL | SCL |
+| **5** | <span class="wire blue">Blau</span> | GPIO12 | | |
+| **6** | <span class="wire white">Weiß</span> | GPIO13 | | |
+| **7** | <span class="wire orange">Orange</span> | GPIO14 (Reset) | RSTPDN | |
+| **8** | <span class="wire violet">Violett</span> | GPIO21 (IRQ) | IRQ | |
+
+Pin 5 und 6 nutzt nur der HX711 (SCK und DT, ab Firmware 0.9.0).
 
 ??? more "Gesamtplan als Text"
     ```
@@ -141,10 +143,10 @@ SCL). Die Wägezelle kommt in die Schraubklemmen:
 
 | Ader | Klemme | Funktion |
 |---|---|---|
-| Rot | E+ | Speisung + |
-| Schwarz | E- | Speisung - |
-| Grün | A+ | Signal + |
-| Weiß | A- | Signal - |
+| <span class="wire red">Rot</span> | E+ | Speisung + |
+| <span class="wire black">Schwarz</span> | E- | Speisung - |
+| <span class="wire green">Grün</span> | A+ | Signal + |
+| <span class="wire white">Weiß</span> | A- | Signal - |
 
 Adern verdrillen und ohne Zug legen. Zeigt die Waage negative Werte, A+ und A-
 tauschen.

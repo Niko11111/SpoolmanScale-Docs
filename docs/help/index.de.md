@@ -8,6 +8,16 @@ direkt dorthin.
 Diese Seite listet jeden Befund auf, den sie melden kann, damit du den Text
 findest, den du gerade vor dir hast.
 
+Etwas, das die Statuszeile nicht zeigt?
+
+<div class="grid cards" markdown>
+
+-   :material-wrench-outline:{ .lg .middle } [**Troubleshooting**](troubleshooting.md): Netzwerk, Backend, Tags, der Pi
+-   :material-frequently-asked-questions:{ .lg .middle } [**FAQ**](faq.md): kurze Antworten
+-   :material-forum-outline:{ .lg .middle } [**Discord**](https://discord.gg/K3KmKnrWhP): die Community fragen
+
+</div>
+
 ![Die Statuszeile benennt einen Fehler](../assets/images/ui/de/07_main_diag.png)
 
 ![Das Diagnose-Popup](../assets/images/ui/de/08_diag_popup.png)

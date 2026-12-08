@@ -39,6 +39,46 @@ im selben Rhythmus trocknest.
 
 ---
 
+## Raumklima
+
+Mit dem optionalen Klimasensor (SHT41) stehen Luftfeuchte und Temperatur in
+der Kopfzeile. Ein Tippen darauf zeigt die letzten 24 Stunden.
+
+![Das Raumklima der letzten 24 Stunden](../assets/images/ui/de/dry_clim_screen.png)
+
+Die Schwellen oben sind Tage bei normaler Raumluft. Schaltest du in der
+Trocknungserinnerung **Raumklima einrechnen** an, zählt jeder Tag seit dem
+letzten Trocknen mit der Luftfeuchte, die er hatte:
+
+| Luftfeuchte an dem Tag | Zählt als |
+|---|---|
+| 40 % | 0,8 Tage |
+| 50 % | 1 Tag |
+| 60 % | 1,2 Tage |
+| 75 % | 1,5 Tage |
+
+Ein Tag zählt höchstens doppelt und mindestens halb. Ein Tag ohne Messung, vor
+dem Sensor oder bei ausgeschalteter Waage, zählt als einer, deshalb wirkt das
+Klima erst nach und nach. Im Modus Material gilt es nur für Materialien, die
+nicht luftdicht lagern. Das Filament sollte im selben Raum wie die Waage
+lagern.
+
+![Raumklima einrechnen, daneben die Luftfeuchte gerade jetzt](../assets/images/ui/de/dry_clim_switch.png)
+
+Dieselbe Spule, vor zwei Monaten getrocknet, mit Schwellen von 30 und 90
+Tagen. Links bei normaler Raumluft gelb; rechts, bei 75 % Luftfeuchte, zählen
+die zwei Monate wie etwa 90 Tage, und sie wird rot.
+
+<div class="grid" markdown>
+
+![Bei normaler Raumluft: gelb](../assets/images/ui/de/dry_clim_off.png)
+
+![Bei 75 % Luftfeuchte: rot](../assets/images/ui/de/dry_clim_on.png)
+
+</div>
+
+---
+
 ## Eine Trocknung festhalten
 
 Wenn du eine Spule aus dem Trockner nimmst, leg sie auf die Waage, tippe auf

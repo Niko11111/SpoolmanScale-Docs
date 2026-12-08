@@ -86,7 +86,7 @@ der Pi.
       der dann auch nach dem WLAN fragt
     - Verstecktes Netz: Es taucht in der Liste nicht auf. **Per Handy
       einrichten** nehmen und den Namen eintippen, siehe
-      [Schritt 2 - WLAN](../use/index.md#schritt-2-wlan)
+      [WLAN in der Ersteinrichtung](../use/setup.md#wifi)
     - Bei der Einrichtung näher an den Router gehen
 
 ??? question "Backend von der Waage aus nicht erreichbar"

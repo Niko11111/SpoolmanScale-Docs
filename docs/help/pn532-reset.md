@@ -1,11 +1,13 @@
 # Retrofitting the PN532 reset
 
-Only for scales built **before September 2026**. If you build from the current
-[build guide](../build/index.md), the wire is already in the right place.
+The rewiring is only for scales built **before September 2026**; if you build
+from the current [build guide](../build/index.md), the wire is already in the
+right place. The [check](#checking) is for every scale with a PN532.
 
-**Do you have to?** No. The reader has always come up fine without a reset, and
-a scale that is never rewired behaves exactly as before. The scale only suggests
-the change to devices where the reader has actually locked up.
+**Do you have to?** For everyday use, no: a scale that is never rewired behaves
+as before. But [waking from deep sleep by an NFC tag](../build/power.md#modes)
+needs the reset wire and IRQ on pin 8 ([Wiring](../build/wiring.md)), and the
+switch for it stays locked until the check has confirmed the reset.
 
 ---
 
@@ -41,7 +43,3 @@ never drives it.
     When the PN532 locks up, a hardware reset is the strongest lever there is.
     Without it, the scale can only talk to the reader again over I2C. That
     handles most cases, but not all.
-
-    The test pulls the line to ground for five milliseconds and watches whether
-    the reader notices. It drives open drain, so it only ever sinks. On a scale
-    that still has the old wiring it cannot fight the module's output.

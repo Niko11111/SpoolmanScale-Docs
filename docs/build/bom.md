@@ -53,7 +53,7 @@ NAU7802 should be removable later. You still solder, see
 Prefer one cart? A community member put together an AliExpress list of parts
 for the PN532 build that also work well (the older list from before 0.9.0, an
 update follows soon):
-👉 [SpoolmanScale parts list on AliExpress](https://www.aliexpress.com/p/wish-manage/share.html?spm=a2g0o.cart.headerAcount.6.321738dayZTIa0&wishGroupId=800000022363334&smbPageCode=wishlist-amp&spreadId=E95BDFF0E1B4367408F1423D8C0ABF206981C084C10F93E3EE124B0AFA678D69)
+:material-arrow-right-circle-outline: [SpoolmanScale parts list on AliExpress](https://www.aliexpress.com/p/wish-manage/share.html?spm=a2g0o.cart.headerAcount.6.321738dayZTIa0&wishGroupId=800000022363334&smbPageCode=wishlist-amp&spreadId=E95BDFF0E1B4367408F1423D8C0ABF206981C084C10F93E3EE124B0AFA678D69)
 
 Why these parts, PN532 or PN7160, NAU7802 or HX711, and why no bigger
 display: [Hardware choices](../help/hardware.md).
@@ -66,8 +66,8 @@ scale → Scale fitted**.
 
 ## Other material
 
-- A USB-C power supply with 5 V and at least 1 A. Why, and what the scale
-  draws: [Power & battery](power.md)
+- A power supply with 5 V and at least 1 A, ideally USB-A with a USB-A to
+  USB-C cable. Why: [Power & battery](power.md)
 - Thin wire in 6 colours (black, red, yellow, green, orange, violet, about 30 to 40 cm each)
 - Thin heat shrink tubing (1.5 to 3 mm) for every solder joint and for the unused DEBUG wires
 - Screws, what each one is for is under [Assembly](assembly.md#screws):

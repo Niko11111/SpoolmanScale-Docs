@@ -36,7 +36,7 @@ dieser drei Punkte hinaus, und kein einziges Mal war es die Firmware:
    war es fast immer ein defektes Modul. Siehe
    [Ich habe alles geprüft](#ich-habe-alles-gepruft-und-es-geht-trotzdem-nicht).
 
-Die Waage prüft sich bei jedem Start selbst und sagt in der Statusleiste, was
+Die Waage prüft sich bei jedem Start selbst und sagt in der Statuszeile, was
 sie gefunden hat. Jede Meldung mit der wahrscheinlichen Ursache steht unter
 [Was die Waage dir sagt](index.md).
 
@@ -97,16 +97,16 @@ Die vollständige Liste mit Links steht in der [Stückliste](../build/bom.md).
 
 Lieber alles in einem Warenkorb? Ein Nutzer aus der Community hat eine
 AliExpress-Liste mit Teilen zusammengestellt, die ebenfalls gut funktionieren:
-👉 [SpoolmanScale-Teileliste auf AliExpress](https://www.aliexpress.com/p/wish-manage/share.html?spm=a2g0o.cart.headerAcount.6.321738dayZTIa0&wishGroupId=800000022363334&smbPageCode=wishlist-amp&spreadId=E95BDFF0E1B4367408F1423D8C0ABF206981C084C10F93E3EE124B0AFA678D69)
+:material-arrow-right-circle-outline: [SpoolmanScale-Teileliste auf AliExpress](https://www.aliexpress.com/p/wish-manage/share.html?spm=a2g0o.cart.headerAcount.6.321738dayZTIa0&wishGroupId=800000022363334&smbPageCode=wishlist-amp&spreadId=E95BDFF0E1B4367408F1423D8C0ABF206981C084C10F93E3EE124B0AFA678D69)
 
 ---
 
 ### Brauche ich einen Raspberry Pi?
 
-Nein. SpoolmanScale ist ein eigenständiges Gerät. Es braucht irgendwo im Netz
-eine Filamentverwaltung - [Spoolman, FilaMan oder BamBuddy](../use/backends.md) -
-und die kann überall laufen: auf einem NAS, einem Server, einem vorhandenen Pi,
-einem Docker-Host.
+Nein. SpoolmanScale ist ein eigenständiges Gerät, braucht aber eine
+[Filamentverwaltung](../use/backends.md). Spooly läuft online, ohne Server zu
+Hause. Spoolman, FilaMan oder BamBuddy laufen in deinem Netz, und zwar überall:
+auf einem NAS, einem Server, einem vorhandenen Pi, einem Docker-Host.
 
 [SpoolmanScale Pro](../pro/index.md) macht einen Raspberry Pi zu so einem
 Server, eingerichtet und aktuell gehalten über eine Webseite.
@@ -144,10 +144,10 @@ stehen unter [Hardware-Entscheidungen](hardware.md#bigger-display).
 
 ### Was ist an der Hardware geplant?
 
-Nichts ist zugesagt, und es gibt keine Termine. Die Richtung: Das Gehäuse bleibt
-klein, ein austauschbarer NFC-Reader (am besten mit absetzbarer Antenne und
-ISO 15693) und eine digitale Wägezelle über RS485. Ein Raspberry Pi im Gehäuse ist
-pausiert. Was das nächste Board können muss, welche Boards wir uns angesehen haben
+Seit 0.9.0 läuft die Waage auch mit dem PN7160-Reader (ISO 15693, also
+OpenPrintTag) und dem HX711. Darüber hinaus ist nichts zugesagt, und es gibt
+keine Termine. Die Richtung: Das Gehäuse bleibt klein, dazu eine digitale
+Wägezelle über RS485. Ein Raspberry Pi im Gehäuse ist pausiert. Was das nächste Board können muss, welche Boards wir uns angesehen haben
 und warum nicht: siehe [Hardware-Entscheidungen](hardware.md).
 
 ---
@@ -156,13 +156,11 @@ und warum nicht: siehe [Hardware-Entscheidungen](hardware.md).
 
 ### Welche Spulen, Tags und Drucker funktionieren?
 
-Die ganze Liste, mit dem, was heute geht, was in Entwicklung ist und was wir noch
-nicht wissen, steht unter [Spulen, Tags und Drucker](../use/compatibility.md).
-Kurz: Bambu Lab, NTAG-Sticker, OpenSpool, FilaMan und Anycubic-ACE-Tags
-funktionieren, Snapmaker kann gelesen werden, Creality ist in Entwicklung, und
-TigerTag, OpenTag3D, Elegoo und Qidi sind geplant. Prusas OpenPrintTag
-funktioniert mit dem heutigen Reader nicht, siehe
-[OpenPrintTag](../use/compatibility.md#openprinttag).
+Die ganze Liste steht unter [Spulen, Tags und Drucker](../use/compatibility.md).
+Kurz: Bambu Lab, Creality CFS, Snapmaker, Anycubic ACE, TigerTag, OpenSpool,
+FilaMan und einfache NTAG-Sticker funktionieren. Prusas
+[OpenPrintTag](../use/compatibility.md#openprinttag) braucht den PN7160-Reader,
+der PN532 kann es nicht lesen. OpenTag3D, Elegoo und Qidi sind geplant.
 
 ---
 
@@ -196,18 +194,9 @@ nie - das ist Absicht.
 ### Kann eine Spule zwei Tags haben?
 
 Ja, einen auf jeder Seite, damit die Spule gefunden wird, egal wie herum sie
-liegt. Direkt nach dem Verknüpfen fragt die Waage nach dem zweiten. Siehe
+liegt. Direkt nach dem Verknüpfen fragt die Waage nach dem zweiten, wenn
+**Zweiten Tag abfragen** an ist. Siehe
 [NFC-Tags](../use/tags.md#ein-zweiter-tag-pro-spule).
-
----
-
-### Was ist mit Snapmaker-, Creality- oder Prusa-Tags?
-
-**Snapmaker**-Tags werden gelesen (eine Option in den Web-Einstellungen),
-**Creality**-Tags über ihre UID. **Prusas OpenPrintTag** nutzt einen
-Funkstandard, den der PN532 nicht lesen kann. Siehe
-[OpenPrintTag](../use/compatibility.md#openprinttag) und
-[Hardware-Entscheidungen](hardware.md#nfc-reader).
 
 ---
 
@@ -225,15 +214,6 @@ unter [NFC-Tags](../use/tags.md#position-naher-ist-nicht-besser).
 
 Ja, jederzeit, und deine Eingaben für die anderen bleiben erhalten. Die Anzeige
 wird geleert und die aufliegende Spule beim neuen Backend neu abgefragt.
-
----
-
-### Warum stehen da sechs Ziffern statt Gramm?
-
-Die Waage ist nie kalibriert worden und zeigt deshalb den Rohwert des Wandlers.
-Das gilt bis Firmware 0.8.3; neuere Versionen zeigen ein grobes Gewicht und den
-Hinweis, dass es nicht stimmt. Bei einem frischen Aufbau ist beides normal. Siehe
-[Waage nicht kalibriert](index.md#waage-nicht-kalibriert).
 
 ---
 
@@ -257,16 +237,18 @@ der Suche nicht einmal auf.
 Nein. Der Web-Flasher fragt direkt nach dem Flashen danach, und an der Waage
 kannst du es über **Per Handy einrichten** am Handy eingeben. Am Touchscreen
 geht es weiterhin, mit allen Zeichen. Siehe
-[Schritt 2 - WLAN](../use/index.md#schritt-2-wlan).
+[WLAN in der Ersteinrichtung](../use/setup.md#wifi).
 
 ---
 
 ### Braucht es Internet?
 
-Nein. Alles läuft im eigenen Netz, ohne Cloud, ohne Konto, ohne Abo. Nur zwei
-Dinge gehen nach außen, wenn Internet da ist: Die Uhr wird von einem öffentlichen
+Nicht mit Spoolman, FilaMan oder BamBuddy: Alles läuft im eigenen Netz, ohne
+Cloud, ohne Konto, ohne Abo. Die Ausnahme ist Spooly, ein Online-Dienst, der ein
+Spooly-Pro-Abo braucht. Sonst gehen nur zwei Dinge nach außen, wenn Internet da
+ist: Die Uhr wird von einem öffentlichen
 Zeitserver gestellt, und einmal am Tag fragt die Waage bei GitHub, ob es neue
-Firmware gibt. Diese Prüfung lässt sich mit **Autom. Suche** im Screen für das
+Firmware gibt. Diese Prüfung lässt sich mit **Automatisch suchen** im Screen für das
 Firmware-Update abschalten.
 
 ---
@@ -282,9 +264,8 @@ und du kannst sie mit einem Passwort (4 bis 8 Ziffern) schützen.
 
 ### Welchen Etikettendrucker kann ich nutzen?
 
-Der **Phomemo M220** und der M110S sowie der **NIIMBOT B1**, der M2 und der
-D110 M laufen über Bluetooth Low Energy, weitere sind experimentell. Siehe die
-[Etikettendrucker](../use/printers.md) und [Bluetooth & Etiketten](../use/labels.md).
+Phomemo- und NIIMBOT-Drucker über Bluetooth Low Energy. Welche Modelle: siehe
+die [Etikettendrucker](../use/printers.md) und [Bluetooth & Etiketten](../use/labels.md).
 
 ---
 

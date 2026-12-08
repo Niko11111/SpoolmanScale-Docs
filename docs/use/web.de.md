@@ -47,7 +47,7 @@ bis 8 Ziffern.
 | **Logs** | wohin und wie viel protokolliert wird, Logs lesen und speichern | Wartung |
 | **Firmware** | Update von GitHub oder Datei hochladen | Wartung |
 
-![Die Seite Status](../assets/images/ui/de/web_status.png){ width="420" }
+![Die Seite Status](../assets/images/web/de/status.png)
 
 ## Leerspulen
 
@@ -57,9 +57,9 @@ die leere Spule auf und drück **Von der Waage**, sobald die Zeile oben „ruhig
 meldet, oder tipp das Gewicht ein. **Speichern** legt sie auf der Waage ab, für
 jedes Backend gleich. An der Waage stehen sie dann unter **Meine Spulen**, beim
 [Anlegen](first-spools.md#leerspule-beim-anlegen-wahlen) und beim
-[Abzug per TARE](weighing.md#leerspule-abziehen).
+[Abzug per TARE](first-spools.md#leerspule-abziehen).
 
-![Die Seite Leerspulen](../assets/images/ui/de/web_spools.png){ width="560" }
+![Die Seite Leerspulen](../assets/images/web/de/spools.png)
 
 ---
 
@@ -70,7 +70,7 @@ draufkäme, mit farbig markierten Unterschieden. Wähle das Format, dann schreib
 leere oder verknüpfe den Tag nur. Der Tag muss dafür auf dem Leser liegen. Mehr
 unter [NFC-Tags](tags.md).
 
-![Die Seite Tags](../assets/images/ui/de/web_tags.png){ width="420" }
+![Die Seite Tags](../assets/images/web/de/tags.png)
 
 ---
 
@@ -83,7 +83,7 @@ unter [NFC-Tags](tags.md).
 - Logs lesen, filtern und speichern. Das **Sitzungsprotokoll** darunter zeigt
   die Zeilen seit dem letzten Start.
 
-![Die Seite Logs](../assets/images/ui/de/web_logs.png){ width="420" }
+![Die Seite Logs](../assets/images/web/de/logs.png)
 
 ---
 

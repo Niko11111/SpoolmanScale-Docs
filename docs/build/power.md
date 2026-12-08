@@ -5,6 +5,11 @@ with **5 V and at least 1 A**. The most I have measured is 0.30 A at full
 brightness. The peaks while WiFi and Bluetooth transmit are not measured yet,
 hence the reserve.
 
+!!! tip "Use a USB-A power supply"
+    It does not have to be a USB-C charger. A plain **USB-A power supply with a
+    USB-A to USB-C cable** is the safer choice: the scale then switches on
+    reliably whatever adapter you use.
+
 ---
 
 ## What the scale draws { #consumption }
@@ -38,7 +43,7 @@ deep sleep.
 ### Deep sleep, wake by NFC off
 
 The most frugal mode. Tapping the display wakes the scale. This is the factory
-setting: dim after 5 min, deep sleep after 20 min (**Settings → Display**).
+setting: dim after 5 min, deep sleep after 20 min (**Settings → Display/Sound**).
 Since 0.9.1 the reader and the panel are switched off as well.
 
 ### Deep sleep, wake by NFC on

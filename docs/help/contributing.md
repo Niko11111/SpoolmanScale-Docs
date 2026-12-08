@@ -8,7 +8,7 @@ SpoolmanScale is open-source and contributions are welcome - whether it's code, 
 
 The fastest way to get help, and where beta findings are reported:
 
-👉 **[discord.gg/K3KmKnrWhP](https://discord.gg/K3KmKnrWhP)**
+:material-arrow-right-circle-outline: **[discord.gg/K3KmKnrWhP](https://discord.gg/K3KmKnrWhP)**
 
 Over 200 people are running a SpoolmanScale. Build questions, wiring photos,
 tag troubles - all welcome.
@@ -89,6 +89,6 @@ The docs are in a [separate repo](https://github.com/Niko11111/SpoolmanScale-Doc
 
 If you find SpoolmanScale useful, consider supporting it:
 
-☕ [ko-fi.com/formfollowsfunction](https://ko-fi.com/formfollowsfunction)
+:material-coffee-outline: [ko-fi.com/formfollowsfunction](https://ko-fi.com/formfollowsfunction)
 
-A like on [MakerWorld](https://makerworld.com/de/models/2713675-spoolmanscale) and a ⭐ on [GitHub](https://github.com/Niko11111/SpoolmanScale) also help a lot!
+A like on [MakerWorld](https://makerworld.com/de/models/2713675-spoolmanscale) and a :material-star-outline: on [GitHub](https://github.com/Niko11111/SpoolmanScale) also help a lot!

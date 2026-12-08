@@ -7,17 +7,16 @@
 ## Calibration
 
 A scale that has never been calibrated works with a rough estimate. On a 2 kg
-cell the weight is about right but can be a quarter off; on a 1 kg or 5 kg cell
-it is off by more than double. That is why the status bar says **Not calibrated:
-weight is wrong** until you calibrate. Firmware up to 0.8.3 shows the
-converter's raw value instead, a six digit number.
+cell the weight is about right but can be a quarter off; a 1 kg cell reads
+about double, a 5 kg cell less than half. That is why the status bar says **Not calibrated:
+weight is wrong** until you calibrate.
 
 **Settings → Spools & scale → Calibration**
 
-1. Clear the platform and press **TARE**. The reading has to go to 0.
+1. Clear the scale and tap **Zero**.
 2. Place a weight you know exactly. Around **1000 g** is ideal - a full spool
-   checked on a kitchen scale is plenty.
-3. Type that weight in grams and press **Calculate**.
+   checked on a kitchen scale is plenty. Type it in grams.
+3. Tap **Calculate** and check the live weight: **Looks right**, or **Again**.
 
 ![Calibration](../assets/images/ui/en/19_calibration.png)
 
@@ -38,37 +37,17 @@ correcting the wires without recalibrating leaves the weight wrong in a new way.
 ## Tare
 
 **TARE** zeroes the scale with the platform empty. Do it whenever the empty
-reading has drifted off zero.
+reading has drifted off zero, or let **Auto-tare (empty pad)** under
+**Settings → Spools & scale** bring a slow drift back by itself.
 
-### Taking off an empty spool
-
-For a spool without a tag and without an entry, or when you use the scale as a
-kitchen scale: **hold TARE**. The same list opens as when you
-[add a spool](first-spools.md#choosing-the-empty-spool-when-you-add-a-spool),
-with **No offset** at the top. Pick an empty spool or type its weight.
-
-![Holding TARE: which empty spool is taken off](../assets/images/ui/en/ws_tare_list.png)
-
-From then on the scale takes that weight off the display: empty it shows
--189 g, for example, and 1000 g with a 1189 g spool on it. The offset stands
-under **TARE**, here -189. A short press on **TARE** zeroes the scale again,
-and the offset is gone.
-
-![The offset under TARE, the scale shows the net weight](../assets/images/ui/en/ws_tare_offset.png)
-
-The offset only changes the display while no spool with an empty weight of its
-own is recognised. Nothing of it reaches your backend, and a restart clears
-it.
+Holding **TARE** takes an empty spool off the display:
+[Taking off the empty spool](first-spools.md#taking-off-an-empty-spool).
 
 ---
 
 ## Empty spool weight
 
-A part-used spool shows the filament left: weight on the scale minus the empty
-spool. If the empty weight is wrong, tap **Update Weight**, then **Options**,
-and weigh the empty spool or enter its weight. You pick whether it applies to
-this spool, to all spools of the filament or to all of the vendor, depending on
-the backend. Details and screenshots in
+Wrong empty weight on a part-used spool: see
 [Your first spools](first-spools.md#a-part-used-spool-and-the-empty-weight).
 
 ---
@@ -90,15 +69,15 @@ inventory stays right either way.
 
 ## Automatic weight update
 
-Once a spool is detected and the weight has been **stable for 3 seconds**, the
-scale saves it by itself. Stable means moving by less than **0.5 g**.
+Once a spool is detected and the weight has been at rest for about
+**4 seconds**, the scale saves it by itself, **without** the bag weight. A
+countdown bar shows the wait. Switch it off with **Send automatically** in the
+**Update Weight** popup if you would rather press the button.
 
-A countdown bar shows the wait, so you can see it is about to write rather than
-wondering whether it did.
-
-- Saved **without** the bag weight, so the figure in your inventory is the spool
-  alone
-- Switch it off with **Disable auto** if you would rather press the button
+Two cases are never saved by themselves: less than half the empty spool's
+weight on the pad (a spool tilted off it), and a spool more than 5 g heavier
+than your inventory says. In the second case a tap asks whether a bag is on it
+or it is another spool.
 
 After a save, automatic or with **Update Weight**, the fill bar and its colour
 show the new amount straight away.
@@ -106,16 +85,6 @@ show the new amount straight away.
 !!! info "FilaMan without a tag"
     With FilaMan, a spool that has no tag is also saved automatically when this
     is on, not only via the button.
-
----
-
-## Whole grams
-
-The scale shows and writes back **whole grams** everywhere.
-
-Spoolman derived `used_weight` from the decimal it was sent and turned it into
-numbers like `251.70000000000005 g`. Sending whole grams stops that from the
-next weighing onwards.
 
 ---
 
@@ -141,6 +110,5 @@ fitted** off and restart:
 - **Calibration** and **Bag weight** leave the menu
 - the scale no longer reports a missing load cell as a fault
 
-The switch is also on the **Settings** page of the [web interface](web.md), in
-the **Panel** card, with a restart button next to it. Switch it back on the
-same way.
+The switch is also in the [web interface](web.md), under **Settings**,
+**Spools & scale**.

@@ -15,12 +15,14 @@ Trocknung ein, ohne die Spule herauszunehmen.
 
 ## Das Raster
 
-![AMS-Ansicht mit drei Einheiten](../assets/images/ui/de/ams_01_grid.png)
+![AMS-Ansicht eines H2D mit zwei Einheiten und dem externen Halter](../assets/images/ui/de/ams_01_grid.png)
 
-Jede Einheit hat eine Zeile: **AMS 1**, **AMS 2**, **AMS HT 1** und **Extern**.
-Jedes belegte Fach ist eine Kachel in der Farbe des Filaments, mit Material,
-Farbe und Restmenge. Das Fach, aus dem der Drucker gerade zieht, hat einen
-grünen Rahmen. Feuchte, Temperatur und ein laufender Trocknungszyklus stehen
+Jede Einheit hat eine Zeile, auch der externe Halter. Jedes belegte Fach ist
+eine Kachel in der Farbe des Filaments, mit Material, Farbe und Restmenge. Das
+Fach, aus dem der Drucker gerade zieht, hat einen grünen Rahmen und darunter
+einen kurzen Strich, den Weg zur Düse. Bei einem Drucker mit zwei Düsen wie dem
+H2D tragen die Fächer, die eine Düse hält, ein **L** oder **R**, gefüllt für
+die Düse, die gerade druckt. Feuchte, Temperatur und ein laufender Trocknungszyklus stehen
 neben dem Namen der Einheit.
 
 Über dem Raster stehen der Drucker und was er gerade tut. Bei mehreren Druckern
@@ -33,7 +35,7 @@ erneut ab. Ist der Drucker offline, zeigt das Raster seinen letzten Stand.
 
 Tipp auf ein belegtes Fach, und die Karte öffnet sich.
 
-![Fachkarte](../assets/images/ui/de/ams_02_card_article_number.png)
+![Fachkarte](../assets/images/ui/de/ams_02_card.png)
 
 Sie zeigt die Spule, die dein Backend dem Fach zugeordnet hat: ID, Material,
 Name, Restmenge, Hersteller, Farbe, Lagerort, letzte Benutzung und letzte

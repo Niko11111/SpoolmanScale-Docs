@@ -1,8 +1,9 @@
 # Your first spools
 
 The scale recognises a spool by its NFC tag. You need a
-[backend](backends.md) (Spoolman, FilaMan or BamBuddy) and a tag on every
-spool. Some spools come with one built in; on all others you stick one on.
+[backend](backends.md) (Spoolman, FilaMan, BamBuddy or Spooly) and ideally a
+tag on every spool. Some spools come with one built in; on all others you stick one on.
+Without a tag it works too: [Spools without a tag](#spools-without-a-tag).
 
 ---
 
@@ -10,41 +11,21 @@ spool. Some spools come with one built in; on all others you stick one on.
 
 Put the spool on. If your backend does not know it yet, the scale asks whether
 to create it. Vendor, material and colour come from the tag, and the scale
-measures the weight. Today this works with **Bambu Lab**.
+measures the weight. This works with Bambu Lab, Creality CFS, Snapmaker,
+Anycubic ACE, TigerTag, OpenSpool and FilaMan, and with the PN7160 reader also
+OpenPrintTag. Which tag works with which reader:
+[Spools, tags & printers](compatibility.md).
 
 ![The card for a spool the backend does not know](../assets/images/ui/en/fs01_bambu_card.png)
 
 ![Create: filament and spool from the tag's data](../assets/images/ui/en/fs02_bambu_create.png)
-
-More and more makers put NFC tags in their spools. We want to read them all, so
-that you create or link a spool with one tap. That includes spools you fitted
-with a written tag yourself. This is where things stand:
-
-| Format | Status |
-|---|---|
-| Bambu Lab | creating from the tag **works** |
-| OpenSpool | is read, creating from its data planned |
-| FilaMan | is read, creating from its data planned |
-| Anycubic ACE | is read, creating from its data planned |
-| Snapmaker | is read (switch in the web settings), creating planned |
-| Creality CFS | in progress (firmware 0.8.4) |
-| TigerTag | planned |
-| OpenTag3D | planned |
-| Elegoo Canvas | planned |
-| Qidi Box | planned |
-| Prusa OpenPrintTag | not possible yet, hardware upgrade planned |
-
-Any tag with an NTAG chip is also recognised by its UID and can be linked to a
-spool. The full list with all details is under
-[Spools, tags & printers](compatibility.md). These are intentions, not promises
-and not dates.
 
 Anybody can write to a tag that is not from a maker. The scale therefore always
 shows what it is about to create before it does.
 
 ---
 
-## A spool without a tag
+## Sticking on a tag
 
 Stick an **NTAG215** sticker (round, 25 mm) on the outside of the flange, 55 mm
 from the centre of the spool. Not on metal. 50 of them cost about 10
@@ -55,7 +36,7 @@ euros/dollars. Other tags that work are listed under [NFC tags](tags.md).
 Put the spool on and choose **New from database**. Then pick vendor, material
 and colour, and you are done.
 
-![An unknown tag: Link, New from database, Copy, Weigh only](../assets/images/ui/en/fs03_ntag_card.png)
+![An unknown tag: Link, New from database, Copy, Just weigh](../assets/images/ui/en/fs03_ntag_card.png)
 
 ![Choosing the colour](../assets/images/ui/en/fs06_db_colour.png)
 
@@ -83,9 +64,56 @@ material and colour, or enter the spool ID from your backend.
 
 ![The list, vendor first](../assets/images/ui/en/fs14_link_vendor.png)
 
-This works with every tag, including those that already carry data. Using the
-data on the tag to suggest the right spool is planned. More on linking and on
+This works with every tag, including those that already carry data. The spool
+whose remaining weight matches the pad comes first. More on linking and on
 spools with several tags is under [NFC tags](tags.md).
+
+---
+
+## Spools without a tag
+
+A spool works without a tag too. The scale then knows it only by its number.
+
+### Finding it by its ID
+
+Put the spool on and tap **Spool by ID**. Type the ID from your backend or the
+label, tap **Search**, then **This spool**. The status bar says **Loaded by ID -
+no tag**. The weight is saved only when you tap **Update Weight**.
+
+![The spool behind ID 9](../assets/images/ui/en/nt02_id_found.png)
+
+![Loaded by ID: the spool's data, the weight still to save](../assets/images/ui/en/nt03_id_loaded.png)
+
+### Creating a new one
+
+In the same pad, before the first digit, tap **New spool**. Pick an active or
+archived spool as the template, or **New from database**. After **Create** the
+scale shows the new number: write it on the spool. A label from a
+[label printer](labels.md) carries it large.
+
+![Spool by ID: New spool before the first digit](../assets/images/ui/en/nt01_id_pad.png)
+
+![The new spool's number](../assets/images/ui/en/nt04_new_created.png)
+
+### Taking off the empty spool { #taking-off-an-empty-spool }
+
+For a spool the scale does not know, or as a kitchen scale: **hold TARE**. The
+same list opens as when you
+[add a spool](#choosing-the-empty-spool-when-you-add-a-spool), with
+**No offset** at the top. Pick an empty spool or type its weight.
+
+![Holding TARE: which empty spool is taken off](../assets/images/ui/en/ws_tare_list.png)
+
+From then on the scale takes that weight off the display: empty it shows
+-240 g, for example, and 1000 g with a 1240 g spool on it. The offset stands
+under **TARE**, here -240. A tap on **TARE** removes the offset and keeps the
+zero; the next tap zeroes as usual.
+
+![The offset under TARE, the scale shows the net weight](../assets/images/ui/en/ws_tare_offset.png)
+
+The offset only changes the display while no spool with an empty weight of its
+own is recognised. Nothing of it reaches your backend, and a restart clears
+it.
 
 ---
 
@@ -106,7 +134,7 @@ you back to the card.
 **Empty spool** opens the list:
 
 - **Automatic**: the empty weight from your backend, as before
-- the two you picked **last**
+- the two you picked last
 - **My spools**: your own, set up on the web page
   [Empty spools](web.md#empty-spools)
 - **From the server**: your backend's makers with an empty weight, for
@@ -130,8 +158,8 @@ Bambu's 250 g the card shows 939 g, with the Sunlu spool 1000 g.
 ## A part-used spool and the empty weight
 
 The scale works out *weight on the scale minus the empty spool*. The empty
-weight starts from your backend's database (spool, then filament, then vendor),
-otherwise 250 g applies.
+weight starts from your backend's database (spool, then filament, then vendor).
+With none stored, the scale offers to enter one.
 
 If the value is wrong, for example on cheap filament or a printed core, tap
 **Update Weight**, then **Options**, and choose **Weigh the empty spool** or

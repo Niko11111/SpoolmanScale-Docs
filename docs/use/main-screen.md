@@ -13,15 +13,15 @@ Everything the scale knows about the spool in front of you, on one screen.
 
 | Area | Shows |
 |---|---|
-| Header | firmware version and status chips: SD card, Bluetooth, WiFi, NFC, SCL (load cell), AMS and the backend badge |
+| Header | firmware version and status chips: SD card, Bluetooth, WiFi, NFC, SCL (load cell), AMS and the backend badge; with the optional parts also room climate and battery |
 | Status bar | what the scale is doing, any [diagnostic finding](../help/index.md), the scan counter |
-| Spool | ID, material, filament name, colour swatch, vendor, temperature, and the **More info** button |
+| Spool | ID, material, filament name, colour swatch (tap it for a large view), vendor, temperature, and the **More info** button |
 | Below it | last used, last dried |
 | Remaining | what your inventory says is left on the spool |
 | Scale - Spool | the filament on the scale right now, without the empty spool. Below it the total and the weight without the bag |
 | Diff | scale minus inventory, so you can see at a glance what a print used |
-| **TARE** | zeroes the scale |
-| Bottom | **Update Weight** and **Dried today**. For a tag that is not linked yet, **Link Spool** and **Copy spool** |
+| **TARE** | zeroes the scale; hold it to [take off an empty spool](first-spools.md#taking-off-an-empty-spool) |
+| Bottom | **Update Weight** and **Dried today**. For a tag that is not linked yet, **Link Spool** and **New / Copy**. With no tag read and no spool loaded, **Spool by ID** |
 | Bottom right | settings |
 
 Two of the header chips are buttons:
@@ -32,7 +32,7 @@ Two of the header chips are buttons:
 - **AMS** opens the AMS view. It only appears with FilaMan or BamBuddy, and
   only when your printer has an AMS.
 
-The backend badge (**SPM**, **FLM**, **BBY** or **BBS**) turns red when the
+The backend badge (**SPM**, **SPY**, **FLM**, **BBY** or **BBS**) turns red when the
 server does not answer. **SCL!** in red means the load cell does not answer.
 
 Weights are shown and written back as **whole grams**.
@@ -110,7 +110,7 @@ Bottom right. Four tiles:
 
     ![Settings](../assets/images/ui/en/10_settings.png)
 
-=== "Display"
+=== "Display/Sound"
 
     ![Display settings](../assets/images/ui/en/13_display.png)
 
@@ -121,6 +121,6 @@ Bottom right. Four tiles:
 | Tile | Holds |
 |---|---|
 | **Connection** | WiFi, Bluetooth and the label printer, filament manager with address and credentials, **More options** for the active backend |
-| **Scale** | **Show the AMS** (FilaMan and BamBuddy, with an AMS), [bag weight](weighing.md), [drying reminder](drying.md), location on removal, [tag writing](tags.md), last used mode, calibration, **Scale fitted** |
-| **Display** | brightness, dim after, screen off after, deep sleep after ([what each one draws](../build/power.md#modes)) |
+| **Spools & scale** | **Show the AMS** (FilaMan and BamBuddy, with an AMS), [bag weight](weighing.md), [drying reminder](drying.md), location on removal, [tag writing](tags.md), last used mode, calibration, **Scale fitted** |
+| **Display/Sound** | brightness, dim after, screen off after, deep sleep after ([what each one draws](../build/power.md#modes)), sound with the optional speaker |
 | **System** | [web interface](web.md), [firmware](updating.md), language with time zone and date format, info, [NFC reset check](../help/pn532-reset.md), restart, factory reset |

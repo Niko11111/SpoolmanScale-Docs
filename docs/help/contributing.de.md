@@ -9,7 +9,7 @@ Dokumentation, Fehlermeldungen oder Ideen.
 
 Der schnellste Weg zu Hilfe, und der Ort, an dem Beta-Funde gemeldet werden:
 
-👉 **[discord.gg/K3KmKnrWhP](https://discord.gg/K3KmKnrWhP)**
+:material-arrow-right-circle-outline: **[discord.gg/K3KmKnrWhP](https://discord.gg/K3KmKnrWhP)**
 
 Über 200 Leute betreiben eine SpoolmanScale. Baufragen, Fotos von Verkabelungen,
 Tag-Ärger - alles gern gesehen.
@@ -94,8 +94,8 @@ kein Build nötig.
 
 Wenn dir SpoolmanScale nützt, freut sich das Projekt über Unterstützung:
 
-☕ [ko-fi.com/formfollowsfunction](https://ko-fi.com/formfollowsfunction)
+:material-coffee-outline: [ko-fi.com/formfollowsfunction](https://ko-fi.com/formfollowsfunction)
 
 Ein Like auf [MakerWorld](https://makerworld.com/de/models/2713675-spoolmanscale)
-und ein ⭐ auf [GitHub](https://github.com/Niko11111/SpoolmanScale) helfen
+und ein :material-star-outline: auf [GitHub](https://github.com/Niko11111/SpoolmanScale) helfen
 ebenfalls sehr!
