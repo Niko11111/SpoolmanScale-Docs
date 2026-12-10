@@ -179,6 +179,11 @@ spool core.
     **away** from the reader, because a tag close to the antenna reads worse.
     If a spool does not read, slide it a little before you change anything else.
 
+!!! tip "Still only at very short range? Check the reader"
+    Tags are recognised, but only at very short range or in one spot, wherever
+    the spool sits? Then the reader is the likely cause: try a better board from
+    another seller, see [Do not buy the cheapest PN532](../build/bom.md#genuine-chip).
+
 ---
 
 ## Lost reads and the location question

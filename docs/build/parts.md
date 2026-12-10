@@ -55,6 +55,8 @@ Reads and writes NFC tags.
   [build guide, step 3](index.md#3-pn532-switches-to-i2c).
 - **5 V from pin 1**, never through the NAU7802's STEMMA QT connector (3.3 V
   only).
+- **Not the very cheapest board**: some carry no genuine NXP chip and read
+  tags only at very short range, see [Do not buy the cheapest PN532](bom.md#genuine-chip).
 
 What it can and cannot read is on the [NFC tags](../use/tags.md) page.
 

@@ -117,6 +117,11 @@ ab Firmware 0.9.0 den **PN7160**, siehe [PN532 oder PN7160?](../build/bom.md#rea
 Jeder weitere Reader sollte per I2C oder einem anderen Bus mit zwei Leitungen
 angeschlossen sein, weil die übrigen Pins anderweitig gebraucht werden.
 
+**Qualität des Boards.** Nicht auf jedem PN532-Board sitzt ein Original-Chip von
+NXP, und ein schlechtes liest Tags nur ganz nah oder an einer Stelle. Ein
+besseres Board von einem anderen Händler behebt das, siehe
+[Nicht den billigsten PN532 kaufen](../build/bom.md#genuine-chip).
+
 **Versorgung und Spannung.** Die Reader-Platine sollte mit 5 V auskommen und die
 Logik selbst auf 3,3 V herunterwandeln, damit kein zusätzlicher Spannungswandler
 nötig ist. Viele können das nicht. Laufen die Datenleitungen eines Boards mit 5 V,

@@ -37,6 +37,58 @@ source, Elechouse. Shipping, duty and fees add a lot: the module and two
 cables to Germany came to <!-- parts:delivered-total --> in <!-- parts:asof -->, more than twice the list
 price.
 
+<a id="genuine-chip"></a>
+!!! tip "Do not buy the cheapest PN532"
+    Several hundred scales run with a PN532, most without any trouble, and a
+    cheap board is not necessarily a bad one. But some boards carry no genuine
+    NXP chip, and it shows: tags are recognised, but only at very short range
+    or in one sweet spot. Several users had exactly that, and a better board
+    fixed it.
+
+    **How to spot a good board**
+
+    - Search AliExpress for **Elechouse**, or check the photos: the name
+      printed on the board is a good sign. My second reader has it and cost
+      5 to 6 dollars.
+    - Or pick a seller who names a genuine NXP chip in the description.
+    - Elechouse no longer sells the V3 itself, but dealers still have plenty
+      in stock.
+
+    **Reader found, wiring right, but it reads badly?** Then buy a better
+    board from another seller before you open an issue or ask on Discord.
+
+    **Want peace of mind for good?** Buy from Elechouse directly, but then
+    take the PN7160. Their PN532 V4 costs about as much and has no DIP
+    switches: the interface is set with a solder jumper and ships as HSU, so
+    for I2C you have to resolder it. The PN7160 also reads OpenPrintTag.
+
+??? more "Ask Elechouse for stock closer to you"
+    The PN7160 comes only from the Elechouse shop, and for a single module
+    shipping and import duty cost more than the module itself. If enough
+    buyers ask, they may keep stock closer to their customers. Copy the text,
+    fill in the brackets and send it to
+    [service@elechouse.com](mailto:service@elechouse.com):
+
+    ```text
+    Subject: PN7160 NFC module: stock outside China?
+
+    Hello Elechouse team,
+
+    I found your PN7160 NFC module through SpoolmanScale
+    (https://spoolmanscale.com), an open-source filament scale that
+    recommends it. I would like to buy one, but for a single module,
+    shipping and import duty to [country] come to about [amount], more
+    than the module itself.
+
+    Would you consider keeping some stock closer to your customers, for
+    example in a fulfillment warehouse in Europe or the US, or selling
+    through a marketplace such as AliExpress or Amazon? I would order
+    there right away.
+
+    Thank you and best regards,
+    [name]
+    ```
+
 **The 8-pin cable is a must for every build:** over pin 8 the PN532 wakes the
 scale when a tag is put on, and the PN7160 does not run without it. Order 2
 to 3: one for the I/O socket, the rest as spares. Ordering the PN7160 from

@@ -72,6 +72,10 @@ der Pi.
     - Zu wenig Abstand ist häufiger als zu viel: 5 bis 20 mm zwischen Tag und
       Leser funktionieren am besten, siehe
       [Position](../use/tags.md#position-naher-ist-nicht-besser)
+    - Nur ganz nah oder an einer Stelle erkannt, auch mit 5 bis 20 mm Abstand?
+      Dann liegt es wahrscheinlich am Reader: ein besseres Board von einem
+      anderen Händler probieren, siehe
+      [Nicht den billigsten PN532 kaufen](../build/bom.md#genuine-chip)
     - Unsicher, ob dein Tag passt? Siehe [NFC-Tags](../use/tags.md)
 
 ---

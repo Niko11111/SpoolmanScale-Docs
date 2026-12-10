@@ -38,6 +38,62 @@ und Gebühren kommen kräftig dazu: Modul und zwei Kabel nach Deutschland
 kosteten im <!-- parts:asof --> zusammen <!-- parts:delivered-total -->, mehr als das Doppelte des
 Listenpreises.
 
+<a id="genuine-chip"></a>
+!!! tip "Nicht den billigsten PN532 kaufen"
+    Einige hundert Waagen laufen mit einem PN532, die meisten ohne Probleme,
+    und ein günstiges Board ist nicht automatisch schlecht. Auf manchen Boards
+    sitzt aber kein Original-Chip von NXP, und das merkt man: Tags werden
+    erkannt, aber nur aus sehr kurzer Entfernung oder an einer einzigen Stelle.
+    Mehrere Nutzer hatten genau das, und ein besseres Board hat es behoben.
+
+    **Woran man ein gutes Board erkennt**
+
+    - Bei AliExpress nach **Elechouse** suchen oder auf die Fotos schauen:
+      Steht der Name auf dem Board, ist das ein gutes Zeichen. Mein zweiter
+      Reader trägt ihn und hat 5 bis 6 Dollar gekostet.
+    - Oder einen Händler nehmen, der in der Beschreibung einen Original-Chip
+      von NXP nennt.
+    - Elechouse selbst verkauft den V3 nicht mehr, bei Händlern gibt es ihn
+      aber noch reichlich.
+
+    **Reader erkannt, richtig verkabelt, liest aber schlecht?** Dann kauf ein
+    besseres Board bei einem anderen Händler, bevor du ein Issue aufmachst
+    oder auf Discord fragst.
+
+    **Ein für alle Mal Ruhe?** Dann direkt bei Elechouse kaufen, aber gleich
+    den PN7160. Deren PN532 V4 kostet ungefähr gleich viel und hat keine
+    DIP-Schalter mehr: Die Schnittstelle wird per Lötbrücke gewählt und steht
+    ab Werk auf HSU, für I2C muss man umlöten. Der PN7160 liest dazu
+    OpenPrintTag.
+
+??? more "Elechouse nach einem Lager in deiner Nähe fragen"
+    Den PN7160 gibt es nur im Shop von Elechouse, und bei einem einzelnen
+    Modul kosten Versand und Einfuhrzoll mehr als das Modul selbst. Fragen
+    genug Käufer nach, lagern sie vielleicht auch näher bei ihren Kunden.
+    Kopier den Text, füll die Klammern aus und schick ihn an
+    [service@elechouse.com](mailto:service@elechouse.com). Die Mail ist auf
+    Englisch, damit Elechouse sie direkt lesen kann:
+
+    ```text
+    Subject: PN7160 NFC module: stock outside China?
+
+    Hello Elechouse team,
+
+    I found your PN7160 NFC module through SpoolmanScale
+    (https://spoolmanscale.com), an open-source filament scale that
+    recommends it. I would like to buy one, but for a single module,
+    shipping and import duty to [country] come to about [amount], more
+    than the module itself.
+
+    Would you consider keeping some stock closer to your customers, for
+    example in a fulfillment warehouse in Europe or the US, or selling
+    through a marketplace such as AliExpress or Amazon? I would order
+    there right away.
+
+    Thank you and best regards,
+    [name]
+    ```
+
 **Das 8-polige Kabel ist bei jedem Aufbau Pflicht:** Über Pin 8 weckt der
 PN532 die Waage, wenn ein Tag aufgelegt wird, und der PN7160 läuft ohne ihn
 gar nicht. Bestell 2 bis 3 Stück: eins für die I/O-Buchse, der Rest als

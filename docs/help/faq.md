@@ -81,7 +81,10 @@ bad one in a batch happens: a PN532 that answers on the bus but never reads a
 tag, a NAU7802 whose readings drift, a load cell that does not settle.
 
 Swapping the suspicious module is usually quicker than hunting further. If you
-have a second one, try it. If you are still stuck, ask on
+have a second one, try it. A PN532 that finds tags only at very short range
+often has no genuine NXP chip: take a board from another seller, see
+[Do not buy the cheapest PN532](../build/bom.md#genuine-chip). If you are still
+stuck, ask on
 [Discord](https://discord.gg/K3KmKnrWhP) and bring the boot line from the log;
 it tells us a lot.
 
@@ -201,6 +204,10 @@ on. See
 Most often because it is **too close** to the reader, which is the opposite of
 what people expect. Add 5 to 20 mm of distance before replacing the tag. The
 physics behind it is on [NFC tags](../use/tags.md#positioning-closer-is-not-better).
+
+Distance does not help, and tags are recognised only at very short range or in
+one spot? Then the reader is the likely cause: try a better board from another
+seller, see [Do not buy the cheapest PN532](../build/bom.md#genuine-chip).
 
 ---
 

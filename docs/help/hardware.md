@@ -113,6 +113,10 @@ the **PN7160** from firmware 0.9.0, see
 [PN532 or PN7160?](../build/bom.md#reader-choice). Any further reader should talk to the scale
 over I2C or another two-wire bus, because the other pins are needed elsewhere.
 
+**Board quality.** Not every PN532 board carries a genuine NXP chip, and a poor
+one reads tags only at very short range or in one spot. A better board from
+another seller fixes that, see [Do not buy the cheapest PN532](../build/bom.md#genuine-chip).
+
 **Supply and voltage.** The reader board should run from 5 V and bring its own
 step-down to 3.3 V for the logic, so that no extra voltage converter is needed.
 Many do not. If a board's data lines run at 5 V, they push 5 V into the pins of

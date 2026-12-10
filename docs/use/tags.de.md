@@ -185,6 +185,12 @@ Bambu-Lab-Spulen zeigen das selten, weil ihr Tag vertieft im Spulenkern sitzt.
     Liest eine Spule nicht, schieb sie ein Stück, bevor du etwas anderes
     änderst.
 
+!!! tip "Immer noch nur ganz nah? Dann den Reader prüfen"
+    Tags werden erkannt, aber nur ganz nah oder an einer Stelle, egal wo die
+    Spule liegt? Dann liegt es wahrscheinlich am Reader: ein besseres Board von
+    einem anderen Händler probieren, siehe
+    [Nicht den billigsten PN532 kaufen](../build/bom.md#genuine-chip).
+
 ---
 
 ## Verlorene Lesungen und die Lagerort-Frage

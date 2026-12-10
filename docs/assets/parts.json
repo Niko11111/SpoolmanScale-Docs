@@ -153,8 +153,8 @@
       "hint": { "en": "pick one", "de": "eins wählen" },
       "options": [
         { "id": "pn532", "name": "PN532", "image": "pn532.png", "parts": ["pn532"],
-          "sub": { "en": "Cheap and proven. Reads Bambu Lab, Creality, Snapmaker, Anycubic, TigerTag, OpenSpool and FilaMan (OpenTag3D, Qidi and Elegoo planned). Not OpenPrintTag.",
-                   "de": "Günstig und bewährt. Liest Bambu Lab, Creality, Snapmaker, Anycubic, TigerTag, OpenSpool und FilaMan (OpenTag3D, Qidi und Elegoo geplant). Kein OpenPrintTag." } },
+          "sub": { "en": "Cheap and proven. Reads Bambu Lab, Creality, Snapmaker, Anycubic, TigerTag, OpenSpool and FilaMan (OpenTag3D, Qidi and Elegoo planned). Not OpenPrintTag. Do not take the very cheapest board.",
+                   "de": "Günstig und bewährt. Liest Bambu Lab, Creality, Snapmaker, Anycubic, TigerTag, OpenSpool und FilaMan (OpenTag3D, Qidi und Elegoo geplant). Kein OpenPrintTag. Nicht das allerbilligste Board nehmen." } },
         { "id": "pn7160", "name": "PN7160", "image": "pn7160.png", "parts": ["pn7160"], "deliveredTag": true,
           "sub": { "en": "Everything the PN532 reads, plus OpenPrintTag. Same shape: a drop-in replacement. Only from Elechouse.",
                    "de": "Alles, was der PN532 liest, dazu OpenPrintTag. Gleiche Bauform: ein Drop-in-Ersatz. Nur bei Elechouse." } }

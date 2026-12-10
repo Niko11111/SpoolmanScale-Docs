@@ -64,6 +64,9 @@ Problems the scale cannot work out by itself: network, backend, tags, the Pi.
     - Try a different [NTAG](../use/tags.md) sticker - some cheap stickers have defects
     - Too close is more common than too far: 5 to 20 mm between tag and reader
       work best, see [Positioning](../use/tags.md#positioning-closer-is-not-better)
+    - Recognised only at very short range or in one spot, even at 5 to 20 mm?
+      Then the reader is the likely cause: try a better board from another
+      seller, see [Do not buy the cheapest PN532](../build/bom.md#genuine-chip)
     - Not sure if your tag is compatible? See the [NFC tags](../use/tags.md)
 
 ---

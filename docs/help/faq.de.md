@@ -85,7 +85,10 @@ dem Bus antwortet, aber nie einen Tag liest, ein NAU7802, dessen Werte wandern,
 eine Wägezelle, die nicht zur Ruhe kommt.
 
 Das verdächtige Modul zu tauschen geht meist schneller als weiterzusuchen. Wenn
-du ein zweites hast, probier es aus. Wenn du weiter feststeckst, frag auf
+du ein zweites hast, probier es aus. Ein PN532, der Tags nur ganz nah erkennt,
+hat oft keinen Original-Chip von NXP: nimm ein Board von einem anderen Händler,
+siehe [Nicht den billigsten PN532 kaufen](../build/bom.md#genuine-chip). Wenn du
+weiter feststeckst, frag auf
 [Discord](https://discord.gg/K3KmKnrWhP) und bring die Startzeile aus dem Log
 mit; die verrät uns viel.
 
@@ -205,6 +208,10 @@ liegt. Direkt nach dem Verknüpfen fragt die Waage nach dem zweiten, wenn
 Meistens, weil er dem Leser **zu nah** ist - genau umgekehrt, als man erwartet.
 Gib ihm 5 bis 20 mm Abstand, bevor du ihn tauschst. Die Physik dahinter steht
 unter [NFC-Tags](../use/tags.md#position-naher-ist-nicht-besser).
+
+Abstand hilft nicht, und Tags werden nur ganz nah oder an einer Stelle erkannt?
+Dann liegt es wahrscheinlich am Reader: ein besseres Board von einem anderen
+Händler probieren, siehe [Nicht den billigsten PN532 kaufen](../build/bom.md#genuine-chip).
 
 ---
 

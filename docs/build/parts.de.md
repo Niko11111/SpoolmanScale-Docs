@@ -54,6 +54,8 @@ Liest und beschreibt NFC-Tags.
   SPI-Stellung meldet er sich auf dem I2C-Bus gar nicht. Fotos in der
   [Bauanleitung, Schritt 3](index.md#3-pn532-schalter-auf-i2c).
 - **5 V von Pin 1**, nie über den STEMMA-QT-Stecker der NAU7802 (nur 3,3 V).
+- **Nicht das allerbilligste Board**: Auf manchen sitzt kein Original-Chip von
+  NXP, sie lesen Tags nur ganz nah, siehe [Nicht den billigsten PN532 kaufen](bom.md#genuine-chip).
 
 Was er lesen kann und was nicht, steht auf der Seite
 [NFC-Tags](../use/tags.md).
