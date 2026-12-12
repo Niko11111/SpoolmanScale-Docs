@@ -53,8 +53,8 @@ Spoolman, FilaMan oder BamBuddy in deinem Netz, oder Spooly online.
 
 !!! tip "Spooly Pro: 20 % auf das erste Jahr"
     Die Waage braucht Spooly Pro, die 14 Tage Testphase zählen mit. Mit dem Code
-    `SPOOLMANSCALE` gibt es 20 % auf das erste Jahr, Monats- oder Jahresabo, bis 31.12.2026. Gilt
-    nur beim Abschluss auf [spooly.eu/pro](https://spooly.eu/pro), nicht in der
+    `SPOOLMANSCALE` gibt es 20 % auf das erste Jahr, Monats- oder Jahresabo, bis 31.01.2027. Gilt
+    nur beim Abschluss auf [spooly.eu/pro](https://spoolmanscale.com/go/spooly-pro-de/docs), nicht in der
     iPhone- oder Android-App.
 
 [Alle Release Notes auf GitHub :material-arrow-right:](https://github.com/Niko11111/SpoolmanScale/releases){ .md-button }

@@ -105,7 +105,7 @@ Backend neu abgefragt.
 
     ![Spooly](../assets/images/backends/spooly_logo.png){ .backend-logo }
 
-    Online auf [spooly.eu](https://spooly.eu/community/spoolmanscale), ohne
+    Online auf [spooly.eu](https://spoolmanscale.com/go/spooly-de/docs), ohne
     Server zu Hause. Die Adresse ist schon eingetragen, nur ein Schlüssel kommt
     dazu. Nötig ist **Spooly Pro**, weil Spooly seine Schnittstelle nur für
     Pro-Konten öffnet; die 14 Tage Testphase zählen mit.

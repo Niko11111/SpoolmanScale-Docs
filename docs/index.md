@@ -53,8 +53,8 @@ or BamBuddy on your network, or Spooly online.
 
 !!! tip "Spooly Pro: 20 % off the first year"
     The scale needs Spooly Pro, the 14-day trial counts. With the code
-    `SPOOLMANSCALE` you get 20 % off the first year, monthly or yearly, until 31 December 2026.
-    Only when you subscribe at [spooly.eu/pro](https://spooly.eu/pro), not in
+    `SPOOLMANSCALE` you get 20 % off the first year, monthly or yearly, until 31 January 2027.
+    Only when you subscribe at [spooly.eu/pro](https://spoolmanscale.com/go/spooly-pro/docs), not in
     the iPhone or Android app.
 
 [All release notes on GitHub :material-arrow-right:](https://github.com/Niko11111/SpoolmanScale/releases){ .md-button }

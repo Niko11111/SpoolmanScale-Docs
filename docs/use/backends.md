@@ -100,7 +100,7 @@ the spool on the pad is looked up again at the new backend.
 
     ![Spooly](../assets/images/backends/spooly_logo.png){ .backend-logo }
 
-    Online at [spooly.eu](https://spooly.eu/en/community/spoolmanscale), with
+    Online at [spooly.eu](https://spoolmanscale.com/go/spooly/docs), with
     no server at home. The address is filled in, only a key goes in. It needs
     **Spooly Pro**, because Spooly opens its interface to Pro accounts only; the
     14-day trial counts.
