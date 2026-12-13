@@ -56,6 +56,10 @@ Einrichtung kommt in Schritt 8, wenn die Waage fertig gebaut ist.
     Viele USB-C-Kabel laden nur und übertragen keine Daten. Nimm ein anderes
     Kabel, am besten eines, mit dem du schon Daten übertragen hast.
 
+    Hilft das nicht, oder meldet der Flasher „Failed to initialize“: Unter
+    [Fehlersuche, Firmware](../help/troubleshooting.md#firmware) steht, wie du
+    die Waage von Hand in den Download-Modus bringst, auch ohne Debug-Board.
+
 ---
 
 ## 3. PN532: Schalter auf I2C

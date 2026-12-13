@@ -55,6 +55,10 @@ once the scale is built.
     Many USB-C cables only charge and carry no data. Use another cable,
     ideally one you have already moved data with.
 
+    Still nothing, or the flasher says "Failed to initialize"? Under
+    [Troubleshooting, Firmware](../help/troubleshooting.md#firmware) you find how
+    to put the scale into download mode by hand, also without the debug board.
+
 ---
 
 ## 3. PN532: switches to I2C
