@@ -38,7 +38,7 @@ cables to Germany came to <!-- parts:delivered-total --> in <!-- parts:asof -->,
 price.
 
 <a id="genuine-chip"></a>
-!!! tip "Do not buy the cheapest PN532"
+??? tip "Do not buy the cheapest PN532"
     Several hundred scales run with a PN532, most without any trouble, and a
     cheap board is not necessarily a bad one. But some boards carry no genuine
     NXP chip, and it shows: tags are recognised, but only at very short range

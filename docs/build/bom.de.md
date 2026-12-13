@@ -39,7 +39,7 @@ kosteten im <!-- parts:asof --> zusammen <!-- parts:delivered-total -->, mehr al
 Listenpreises.
 
 <a id="genuine-chip"></a>
-!!! tip "Nicht den billigsten PN532 kaufen"
+??? tip "Nicht den billigsten PN532 kaufen"
     Einige hundert Waagen laufen mit einem PN532, die meisten ohne Probleme,
     und ein günstiges Board ist nicht automatisch schlecht. Auf manchen Boards
     sitzt aber kein Original-Chip von NXP, und das merkt man: Tags werden
