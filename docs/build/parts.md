@@ -2,6 +2,7 @@
 
 What each module does and the numbers you need when something misbehaves.
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan. Delete later.
 ```
 ┌───────────────────────────────────────────┐
 │           WT32-SC01 Plus                  │
@@ -16,6 +17,7 @@ What each module does and the numbers you need when something misbehaves.
 │                        Load Cell          │
 └───────────────────────────────────────────┘
 ```
+-->
 
 ---
 
@@ -53,8 +55,7 @@ Reads and writes NFC tags.
 - **DIP switches to I2C**: SW1 = ON, SW2 = OFF. In HSU or SPI mode it does
   not answer on the I2C bus at all. Photos in the
   [build guide, step 3](index.md#3-pn532-switches-to-i2c).
-- **5 V from pin 1**, never through the NAU7802's STEMMA QT connector (3.3 V
-  only).
+- **5 V from pin 1**, never through the NAU7802's STEMMA QT connector.
 - **Not the very cheapest board**: some carry no genuine NXP chip and read
   tags only at very short range, see [Do not buy the cheapest PN532](bom.md#genuine-chip).
 
@@ -74,19 +75,22 @@ one and not the cheaper HX711: see [Hardware choices](../help/hardware.md#adc).
 | Resolution | 24 bit |
 | Pins | SDA `GPIO10`, SCL `GPIO11` |
 
-The load cell's four wires go to the screw terminals:
+The load cell's four wires go to the screw terminals; which wire goes where,
+the [interactive plan](wiring.md#plan) shows.
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan. Delete later.
 | Load cell wire | Terminal | Function |
 |---|---|---|
 | Red | `E+` | Excitation + |
 | Black | `E-` | Excitation - |
 | Green | `A+` | Signal + |
 | White | `A-` | Signal - |
+-->
 
 If the numbers go down when you add weight, A+ and A- are swapped, see
 [Load cell reversed](../help/index.md#load-cell-reversed). On ready-made
-STEMMA QT cables from third parties the pin order often does not match: check
-wire by wire, see [Connector pin order](wiring.md#connector-pin-order).
+STEMMA QT cables from third parties the colours often differ: go by the
+signal, as the [interactive plan](wiring.md#plan) shows it.
 
 ---
 
@@ -101,5 +105,6 @@ at low weights. Most spools sit well inside 2 kg.
 
 If something is not answering, the scale tells you which chip and why - see
 [What the scale is telling you](../help/index.md). On the serial monitor at
-115200 baud, the boot line `I2C_EXT scan:` lists every address that answers.
-Expect `0x24` and `0x2A`.
+115200 baud, the boot line `I2C_EXT scan:` lists every address that answers:
+`0x24` for the PN532 (the PN7160 answers at `0x28`), `0x2A` for the NAU7802
+(the HX711 is not on the bus) and `0x44` for the climate sensor.

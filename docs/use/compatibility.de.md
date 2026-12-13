@@ -104,7 +104,9 @@ Wägezellen-Wandler und den anderen Teilen hat die Waage dafür zu wenig freie
 Pins: Das wird sehr aufwendig oder geht gar nicht. Das PN7160-Modul spricht I2C
 wie der PN532 und hat dieselbe Bauform, sitzt also an derselben Stelle im
 Gehäuse; er braucht ein eigenes NFC-Cover, siehe
-[Mit dem PN7160](../build/case.md#pn7160-cover). Die meisten anderen Reader auf dem Markt sind deutlich
+[Mit dem PN7160](../build/case.md#pn7160-cover). Elektrisch ist er kein
+Drop-in: Er braucht 3,3 V von DEBUG und das 8-polige Kabel, der
+[Verkabelungsplan](../build/wiring.md#plan) zeigt wie. Die meisten anderen Reader auf dem Markt sind deutlich
 größer. Deshalb ist er der Reader, den wir empfehlen. Andere, die dieselben
 Kriterien erfüllen, schauen wir uns gern an, siehe
 [Hardware-Entscheidungen](../help/hardware.md#nfc-reader).

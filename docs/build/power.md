@@ -99,8 +99,8 @@ Boards that do all three are still rare.
   potentiometer, so set it to 5 V and measure before you connect the scale.
   And the product page does not say whether it runs the load while charging.
 - [Battery Pal](https://pnlabs.ca/batterypal) from PN Labs (Kickstarter): an
-  interesting project, with load sharing on board. Its fuel gauge, a TI
-  BQ27Z746, is not supported by the firmware yet.
+  interesting project, with load sharing on board. The firmware reads its fuel
+  gauge, a TI BQ27Z746, since v0.9.2.
 
 To be honest: so far only a build from separate modules has been tested, not a
 ready-made combination board. Parts are on order. One board for everything

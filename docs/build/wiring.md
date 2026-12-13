@@ -1,21 +1,21 @@
 # Wiring
 
-For reference: every pin, plug and colour. The short version with a drawing is
-in the [build guide, step 4](index.md#4-wiring). The interactive wiring plan
-for your build is on the [parts list](bom.md#select-your-build), under your choice.
+For reference: every pin, plug and colour. The short version is
+in the [build guide, step 4](index.md#4-wiring).
 
-<!-- Hidden 13.12.2026: duplicates the interactive wiring plan on the parts list. Delete later.
 ## Interactive plan { #plan }
 
 Pick your parts on top and the plan redraws itself: every wire starts at the
 real pin. Tap a wire or pin for its connections and what to watch out for.
-Drag to pan, scroll or pinch to zoom.
+Drag to pan; Ctrl/Cmd and the wheel or two fingers zoom. The same plan sits
+under your choice in the [parts list](bom.md#select-your-build).
 
 <div class="wiringplan-embed">Loading the wiring plan…</div>
 
 *Part pictures are temporary; our own photos follow. The battery builds are
 untested drafts.*
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan above. Delete later.
 !!! warning "Being updated, December 2026"
     The [parts list](bom.md) has changed (PN7160, HX711, climate sensor, speaker),
     and we are running a few tests on the supply voltages. The tables further down
@@ -64,11 +64,10 @@ PicoBlade. Cables for JST GH have the same pitch but do not fit.
   and EN or BOOT touching GND stops the scale.
 - In the 7-pin cable that comes with the display, on DEBUG **black is 3.3 V
   and brown is GND**. With other cables, the pin number counts.
-- **With the HX711 and the PN532 you can do without the 8-pin cable:** cut
-  the supplied one in the middle, plug one half flush to the left into I/O and
-  the other into DEBUG. Pin 8 (IRQ) is then missing, and a tag put on the
-  scale does not wake it from deep sleep. It works, but it is not
-  elegant. The PN7160 always needs pin 8.
+- **Buy the 8-pin cable.** Only in a pinch, with the HX711 and the PN532: cut
+  the supplied 7-pin one in the middle, plug one half flush to the left into
+  I/O and the other into DEBUG. Pin 8 (IRQ) is then missing, and a tag put on
+  the scale does not wake it from deep sleep. The PN7160 always needs pin 8.
 
 ---
 
@@ -137,8 +136,8 @@ onwards).
   [Retrofitting the PN532 reset](../help/pn532-reset.md).
 - **IRQ to pin 8**: in the unlabelled row opposite, the second pin from the
   top with the I2C pins at the bottom. At the front it is labelled "IRQ".
-- **5 V straight from pin 1**, never through the NAU7802's STEMMA QT connector
-  (3.3 V only).
+- **5 V straight from pin 1**, never through the NAU7802's STEMMA QT
+  connector.
 
 ??? more "Photos: switches at the front, reset and IRQ at the back"
     **Colours are only a guide:** depending on the maker and the plug, your
@@ -155,8 +154,10 @@ onwards).
 
 ## NAU7802 and load cell
 
-The NAU7802 is safest soldered to its labelled pads (VIN, GND, SDA, SCL). The
-load cell goes into the screw terminals:
+The NAU7802 plugs in: a Qwiic cable with an open end sits in its left STEMMA QT
+socket, and the open wires go into the harness, so it unplugs if it ever has
+to. The load cell goes into the screw terminals; which wire goes where, the
+[interactive plan](#plan) shows.
 
 <!-- Hidden 13.12.2026: duplicates the interactive wiring plan on the parts list. Delete later.
 | Wire | Terminal | Function |
@@ -170,8 +171,7 @@ load cell goes into the screw terminals:
 Twist the wires and lay them without strain. If the scale shows negative
 values, swap A+ and A-.
 
----
-
+<!-- Hidden 13.12.2026: colours contradict the Qwiic standard the interactive plan uses. Delete later.
 ## Connector pin order { #connector-pin-order }
 
 Only for builds with plugs. Cables from other shops have their own colours and
@@ -198,3 +198,4 @@ often a different order: check wire by wire, by signal.
     | 2 | Red | 5V | 1 (red) |
     | 3 | Yellow | SDA | 3 (yellow) |
     | 4 | White | SCL | 4 (green) |
+-->

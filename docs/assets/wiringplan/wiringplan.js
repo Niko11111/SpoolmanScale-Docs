@@ -18,14 +18,14 @@
     de: {
       title: "Verkabelung", zoomIn: "Vergrößern", zoomOut: "Verkleinern", fit: "Einpassen", layers: "Ebenen",
       connections: "Deine Verbindungen", careful: "Darauf achten", back: "Alle Verbindungen", testing: "wird geprüft",
-      hint: "Leitung oder Pin antippen für Details. Ziehen verschiebt, Strg/Cmd und Mausrad zoomen, am Handy zwei Finger.",
+      hint: "Leitung oder Pin antippen für Details. Rot umrandete Pins bleiben frei. Ziehen verschiebt, Strg/Cmd und Mausrad zoomen, am Handy zwei Finger.",
       planTitle: "SpoolmanScale, Verkabelung: {build}",
       testingNote: "{pin}: wird gerade geprüft.", ends: "Anschlüsse", volt: "Spannung",
     },
     en: {
       title: "Wiring", zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit", layers: "Layers",
       connections: "Your connections", careful: "Watch out", back: "All connections", testing: "being checked",
-      hint: "Tap a wire or pin for details. Drag to pan, Ctrl/Cmd and wheel to zoom, two fingers on a phone.",
+      hint: "Tap a wire or pin for details. Pins ringed in red stay free. Drag to pan, Ctrl/Cmd and wheel to zoom, two fingers on a phone.",
       planTitle: "SpoolmanScale wiring: {build}",
       testingNote: "{pin}: being checked.", ends: "Connections", volt: "Voltage",
     },
@@ -72,7 +72,8 @@
     return choice;
   }
 
-  // Side panel for a pin that must stay free (red ring): its name and why.
+  // Side panel for a pin no wire uses: its name and what it is; a pin that must stay free (red ring)
+  // shows its reason as a warning.
   function pinDetail(data, ref, t, ui, onBack) {
     const [partId, pinId] = ref.split(".");
     const part = data.parts[partId];
@@ -80,7 +81,7 @@
     return [
       h("button", { type: "button", class: "wp-back", "data-key": "back", on: { click: onBack } }, `← ${ui.back}`),
       h("h3", { class: "wp-net-t" }, pin.label ? t(pin.label) : `${t(part.name)} ${t(pin.tag)}`),
-      h("p", { class: "wp-note wp-warn" }, t(pin.info)),
+      h("p", { class: pin.avoid ? "wp-note wp-warn" : "wp-note" }, t(pin.info)),
     ];
   }
 
@@ -275,7 +276,7 @@
       const pinEl = event.target.closest("[data-pin]");
       const [partId, pinId] = pinEl ? pinEl.dataset.pin.split(".") : [];
       const pin = partId && data.parts[partId].pins[pinId];
-      if (pin && pin.avoid && pin.info) {
+      if (pin && pin.info) {
         state.selected = null;
         state.pin = pinEl.dataset.pin;
         applyView();

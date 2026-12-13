@@ -71,7 +71,8 @@
       stroke("wp-hit", HIT_MM) + `</g>`;
   }
 
-  // Small name tags at the used pins, and red rings at pins that must stay free.
+  // Small name tags at the used pins and at pins marked "always" (the display's sockets, so every
+  // pin number shows in every build), and red rings at pins that must stay free.
   function tagsMarkup(routed, lang) {
     const out = [];
     const used = new Set(routed.nets.flatMap((n) => n.branches.map((b) => b.ref)));
@@ -79,8 +80,8 @@
       const size = placed.part.tagMm || TAG_MM;
       for (const [pinId, pin] of Object.entries(placed.part.pins)) {
         const ref = `${placed.id}.${pinId}`;
-        if (!used.has(ref) && !pin.avoid) continue;
-        out.push(tagMarkup(placed, pin, ref, size, lang, !used.has(ref)));
+        if (!used.has(ref) && !pin.avoid && !pin.always) continue;
+        out.push(tagMarkup(placed, pin, ref, size, lang, pin.avoid && !used.has(ref)));
       }
     }
     return `<g class="wp-tags" data-layer="labels">${out.join("")}</g>`;

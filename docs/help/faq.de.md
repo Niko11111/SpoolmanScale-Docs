@@ -60,18 +60,18 @@ NFC-Leser als fehlend.
 
 ### Woran erkenne ich, dass die Verkabelung stimmt?
 
-- **Stecker ganz drin.** Die kleinen JST-Stecker brauchen einen festen Druck, bis
-  sie einrasten. Halb steckende Stecker stehen hinter vielen "gestern ging es
+- **Stecker ganz drin.** Die kleinen Stecker (MX1.25 am Display, JST SH bei
+  Qwiic) brauchen einen festen Druck, bis sie einrasten. Halb steckende Stecker stehen hinter vielen "gestern ging es
   noch"-Meldungen.
 - **Lötstellen bei eingestecktem Stecker prüfen.** Eine kalte Lötstelle misst
   sich auf dem Tisch einwandfrei und öffnet, sobald das Kabel unter Zug steht.
 - **Nichts vertauscht:** SDA auf Pin 3, SCL auf Pin 4, GND auf Pin 2, 5V auf
-  Pin 1. Jeder Pin steht in den Tabellen unter [Verkabelung](../build/wiring.md).
+  Pin 1. Jede Leitung deines Aufbaus steht im [interaktiven Plan](../build/wiring.md#plan).
 - **PN532 direkt an den WT32**, nicht über die zweite STEMMA-QT-Buchse des
-  NAU7802: Die führt nur 3,3V, der PN532 braucht 5V.
+  NAU7802: Er holt seine 5 V von Pin 1.
 - **Die Startzeile ansehen.** Bei jedem Start schreibt die Waage ins Log, welche
   Chips auf dem Bus antworten: `I2C_EXT scan: 0x24 PN532, 0x2A NAU7802` willst du
-  sehen. Du findest sie im seriellen Monitor (115200 Baud) oder auf der Seite
+  sehen (PN7160: `0x28`, Klimasensor: `0x44`, HX711: nicht am Bus). Du findest sie im seriellen Monitor (115200 Baud) oder auf der Seite
   **Logs** der Weboberfläche. Eine fehlende Adresse zeigt direkt auf das Kabel
   dieses Moduls.
 

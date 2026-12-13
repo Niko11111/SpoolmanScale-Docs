@@ -27,6 +27,8 @@
   const ANCHOR = "select-your-build";
   // After every redraw: tells wiringplan/embed.js the choice and where the plan goes.
   const RENDER_EVENT = "ssc:render";
+  // The plan's own menu chose something: take it over (wiringplan/embed.js fires it).
+  const CHOOSE_EVENT = "ssc:choose";
   // Guards the round-up against float noise such as 4 * 1.17 = 4.680000000000001.
   const ROUND_EPSILON = 1e-9;
 
@@ -49,13 +51,10 @@
       copy: "Copy link to this build", copied: "Link copied", print: "Print or save as PDF", printing: "Preparing the PDF…", printLink: "This build online:",
       order: "1. Order", orderNote: "One card per shop. Every AliExpress seller ships its own parcel; from outside the EU each parcel can bring its own customs fee.",
       wire: "2. Wire it", build: "3. Build it", subtotal: "Subtotal", testing: "being tested", to: "to",
-      harness: "A small harness from the display's I/O socket (8-pin)",
-      harnessDebug: " and the DEBUG socket (the 7-pin cable comes with the display: pin 2 is 3.3 V)",
-      harnessNoDebug: "; the DEBUG socket is probably not needed for this build, being tested",
-      harnessEnd: ". GND, SDA and SCL go to every part that has them: join them in the harness.",
+      harness: "The plan below draws every wire of this build: from which socket and pin to which part. Tap a wire to see both ends.",
       stepLink: "Build guide", local: "local",
-      planTitle: "Your wiring plan", planHint: "Follows your choice above. Tap a wire or pin for details.",
-      variant: 'variant "{v}"', pack: "pack of {n}", shipping: "incl. about {price} shipping", billedUsd: "billed in dollars: {price}",
+      planTitle: "Your wiring plan", planHint: "Follows your choice above, and what you pick here changes the list too. Tap a wire or pin for details.",
+      need: "{n} needed plus {spare} spare", variant: 'variant "{v}"', pack: "pack of {n}", shipping: "incl. about {price} shipping", billedUsd: "billed in dollars: {price}",
       parcels: (n) => n === 1 ? "1 parcel" : n + " parcels",
       shops: (n) => n === 1 ? "1 shop" : n + " shops",
       sellers: (n) => (n === 1 ? "1 seller" : n + " sellers") + ", " + (n === 1 ? "1 parcel" : n + " parcels"),
@@ -79,13 +78,10 @@
       copy: "Link zu dieser Auswahl kopieren", copied: "Link kopiert", print: "Drucken oder als PDF sichern", printing: "PDF wird vorbereitet …", printLink: "Diese Auswahl online:",
       order: "1. Bestellen", orderNote: "Eine Karte je Shop. Jeder AliExpress-Händler schickt ein eigenes Paket; von außerhalb der EU kann jedes Paket eigene Zollgebühren bringen.",
       wire: "2. Verkabeln", build: "3. Bauen", subtotal: "Zwischensumme", testing: "wird geprüft", to: "an",
-      harness: "Ein kleiner Kabelbaum aus der I/O-Buchse des Displays (8-polig)",
-      harnessDebug: " und der DEBUG-Buchse (das 7-polige Kabel liegt dem Display bei: Pin 2 ist 3,3 V)",
-      harnessNoDebug: "; die DEBUG-Buchse braucht dieser Aufbau vermutlich nicht, wird geprüft",
-      harnessEnd: ". GND, SDA und SCL gehen an jedes Teil, das sie hat: im Kabelbaum zusammenführen.",
+      harness: "Der Plan darunter zeichnet jede Leitung dieses Aufbaus: von welcher Buchse und welchem Pin zu welchem Teil. Tippst du eine Leitung an, siehst du beide Enden.",
       stepLink: "Bauanleitung", local: "vor Ort",
-      planTitle: "Dein Verkabelungsplan", planHint: "Folgt deiner Auswahl oben. Tippe eine Leitung oder einen Pin an, dann siehst du die Details.",
-      variant: 'Variante "{v}"', pack: "{n} Stück", shipping: "inkl. ca. {price} Versand", billedUsd: "rechnet in Dollar ab: {price}",
+      planTitle: "Dein Verkabelungsplan", planHint: "Folgt deiner Auswahl oben, und was du hier wählst, ändert auch die Liste. Tippe eine Leitung oder einen Pin an, dann siehst du die Details.",
+      need: "{n} nötig, dazu {spare} Reserve", variant: 'Variante "{v}"', pack: "{n} Stück", shipping: "inkl. ca. {price} Versand", billedUsd: "rechnet in Dollar ab: {price}",
       parcels: (n) => n === 1 ? "1 Paket" : n + " Pakete",
       shops: (n) => n === 1 ? "1 Shop" : n + " Shops",
       sellers: (n) => (n === 1 ? "1 Händler" : n + " Händler") + ", " + (n === 1 ? "1 Paket" : n + " Pakete"),
@@ -94,6 +90,8 @@
   };
 
   let data = null;
+  // wiring.json of the wiring plan, for counting Qwiic cables; null when it did not load.
+  let plan = null;
   let lang = "en";
   let ui = UI.en;
   let sel = {};
@@ -171,6 +169,7 @@
   function partNote(part) {
     const offer = suggested(part);
     const notes = [];
+    if (part.need) notes.push(fill(ui.need, { n: part.need, spare: data.spareCables }));
     if (offer.variant) notes.push(fill(ui.variant, { v: offer.variant }));
     if (offer.pack) notes.push(fill(ui.pack, { n: offer.pack }));
     const ship = amount(offer, currency(), "shippingEur");
@@ -271,10 +270,24 @@
       if (on) ids.push(...o.parts);
     }));
     data.base.forEach((id) => { if (matches(data.parts[id].when, sel)) ids.push(id); });
+    const cables = countedCables();
+    ids.push(...cables.map((part) => part.id));
     const order = data.table.flatMap((row) => row.parts).concat(Object.keys(data.parts));
     ids.sort((a, b) => order.indexOf(a) - order.indexOf(b));
-    const parts = ids.map((id) => Object.assign({ id: id }, data.parts[id]));
+    const parts = ids.map((id) => cables.find((part) => part.id === id) || Object.assign({ id: id }, data.parts[id]));
     return { scale: parts.filter((p) => !p.supply), supplies: parts.filter((p) => p.supply) };
+  }
+
+  // Qwiic cables are counted in the wiring plan, which knows every socket of this build: what the
+  // build needs plus data.spareCables, in whole packs. Without the plan (it failed to load) none.
+  function countedCables() {
+    if (!plan) return [];
+    const need = window.WiringCables.count(plan, window.WiringEmbed.planChoice(sel));
+    return Object.keys(data.cables).filter((kind) => need[kind] > 0).map((kind) => {
+      const part = Object.assign({ id: data.cables[kind] }, data.parts[data.cables[kind]]);
+      const pack = suggested(part).pack || 1;
+      return Object.assign(part, { need: need[kind], qty: Math.ceil((need[kind] + data.spareCables) / pack) });
+    });
   }
 
   function shopsFor(parts) {
@@ -287,10 +300,6 @@
       const label = shop.local ? ui.local : shop.perSeller ? ui.sellers(sellers) : ui.parcels(1);
       return { name: t(shop.name), note: t(shop.note), items: items, parcels: parcels, label: label };
     }).filter(Boolean);
-  }
-
-  function needsDebug() {
-    return data.debugWhen.some((when) => matches(when, sel));
   }
 
   function deliveredTotal() {
@@ -503,14 +512,13 @@
     const parts = chosenParts();
     const shops = shopsFor(parts.scale.concat(parts.supplies));
     const groups = data.wiring.filter((g) => matches(g.when, sel));
-    const harness = ui.harness + (needsDebug() ? ui.harnessDebug : ui.harnessNoDebug) + ui.harnessEnd;
     return [
       h("button", { type: "button", class: "ssc-back", "data-key": "back", onclick: () => switchView("pick") }, "‹ " + ui.back),
       h("div", { class: "ssc-draft", role: "note" }, h("strong", {}, ui.draftTitle), " ", ui.draft),
       resultHead(parts, shops),
       h("h3", {}, ui.order), h("p", { class: "ssc-small" }, ui.orderNote), euNote(),
       h("div", { class: "ssc-cards" }, shops.map(shopCard)),
-      h("h3", {}, ui.wire), h("p", { class: "ssc-small" }, harness),
+      h("h3", {}, ui.wire), h("p", { class: "ssc-small" }, ui.harness),
       // The wiring plan replaces the rows; "wiringRows": true in parts.json shows them again.
       data.wiringRows ? h("div", { class: "ssc-cards" }, groups.map(wiringCard)) : planSection(false),
       h("h3", {}, ui.build), stepList(),
@@ -549,8 +557,19 @@
     root.dispatchEvent(new CustomEvent(RENDER_EVENT, { bubbles: true, detail: { choice: Object.assign({}, sel), view: view, slot: planSlot } }));
   }
 
-  function start(json) {
+  // A choice from the wiring plan's menu: only the groups this list knows, then redraw. In the build
+  // list the address follows, so a copied link names what is shown.
+  function takePlanChoice(event) {
+    if (!root || !root.isConnected || !data) return;
+    const picked = (event.detail && event.detail.choice) || {};
+    Object.keys(picked).forEach((key) => { if (picked[key] !== undefined) sel[key] = picked[key]; });
+    if (view === "result") history.replaceState(null, "", urlWithBuild(choiceToParam(sel)));
+    render();
+  }
+
+  function start(json, wiring) {
     data = json;
+    plan = wiring;
     sel = defaultChoice();
     applyUrl();
     root.classList.add("ssc");
@@ -558,7 +577,27 @@
     if (!window.sscPopstateBound) {
       window.sscPopstateBound = true;
       window.addEventListener("popstate", () => { if (root && root.isConnected) { applyUrl(); render(); } });
+      document.addEventListener(CHOOSE_EVENT, takePlanChoice);
     }
+  }
+
+  // The wiring plan's data, shared with the plan on this page; the list works without it, only the
+  // Qwiic cables are then not counted.
+  // Material can call init while this file runs, before the plan's scripts further down the page
+  // have loaded; they have once the DOM is parsed.
+  function scriptsLoaded() {
+    if (document.readyState !== "loading") return Promise.resolve();
+    return new Promise((resolve) => document.addEventListener("DOMContentLoaded", resolve, { once: true }));
+  }
+
+  function loadPlan() {
+    return scriptsLoaded().then(() => {
+      if (!window.WiringEmbed || !window.WiringCables) return null;
+      return window.WiringEmbed.loadData();
+    }).catch((error) => {
+      console.error("Configurator: loading the wiring plan failed, Qwiic cables are not counted", error);
+      return null;
+    });
   }
 
   function init() {
@@ -566,9 +605,10 @@
     if (!root || !ASSETS) return;
     lang = (document.documentElement.lang || "en").toLowerCase().startsWith("de") ? "de" : "en";
     ui = UI[lang];
-    fetch(ASSETS + "parts.json")
-      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .then(start)
+    const parts = fetch(ASSETS + "parts.json")
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); });
+    Promise.all([parts, loadPlan()])
+      .then(([json, wiring]) => start(json, wiring))
       .catch((error) => {
         console.error("Configurator: loading parts.json failed", error);
         root.textContent = ui.failed;

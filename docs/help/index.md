@@ -79,9 +79,9 @@ which is exactly this picture.
 
 Otherwise the PN532 needs **5V from pin 1** of the I/O cable.
 
-!!! danger "Do not daisy-chain through the NAU7802"
-    The NAU7802's STEMMA QT passthrough carries only 3.3V. The PN532 needs 5V.
-    Wire both modules directly to the WT32 I/O connector.
+!!! danger "The PN532 not through the NAU7802"
+    Do not power the PN532 through the NAU7802's STEMMA QT passthrough. It
+    takes its 5 V straight from pin 1 of the WT32 I/O connector.
 
 ---
 

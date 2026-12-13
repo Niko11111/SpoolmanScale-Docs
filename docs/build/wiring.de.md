@@ -1,22 +1,22 @@
 # Verkabelung
 
-Zum Nachschlagen: alle Pins, Stecker und Farben. Die Kurzfassung mit
-Zeichnung steht in der [Bauanleitung, Schritt 4](index.md#4-verkabeln). Den interaktiven
-Verkabelungsplan für deinen Aufbau findest du in der [Stückliste](bom.md#select-your-build), unter deiner Auswahl.
+Zum Nachschlagen: alle Pins, Stecker und Farben. Die Kurzfassung
+steht in der [Bauanleitung, Schritt 4](index.md#4-verkabeln).
 
-<!-- Hidden 13.12.2026: duplicates the interactive wiring plan on the parts list. Delete later.
 ## Interaktiver Plan { #plan }
 
 Wähle oben deine Teile, der Plan zeichnet sich neu: Jede Leitung geht vom
 echten Pin aus. Tippe eine Leitung oder einen Pin an, dann siehst du die
-Anschlüsse und worauf du achten musst. Ziehen verschiebt, Mausrad oder zwei
-Finger zoomen.
+Anschlüsse und worauf du achten musst. Ziehen verschiebt, Strg/Cmd mit
+Mausrad oder zwei Finger zoomen. Derselbe Plan steht in der
+[Stückliste](bom.md#select-your-build) unter deiner Auswahl.
 
 <div class="wiringplan-embed">Lade den Verkabelungsplan…</div>
 
 *Die Teilebilder sind vorläufig, eigene Fotos folgen. Die Aufbauten mit Akku
 sind ungetestete Entwürfe.*
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan above. Delete later.
 !!! warning "Wird überarbeitet, Dezember 2026"
     Die [Stückliste](bom.md) hat sich geändert (PN7160, HX711, Klimasensor,
     Lautsprecher), und wir machen noch ein paar Tests zu den Versorgungsspannungen.
@@ -65,11 +65,10 @@ PicoBlade. Kabel für JST GH haben dasselbe Raster, passen aber nicht.
   führt 5 V, und EN oder BOOT an GND legen die Waage lahm.
 - Im mitgelieferten 7-poligen Kabel ist in DEBUG **Schwarz 3,3 V und Braun
   GND**. Bei anderen Kabeln zählt die Pinnummer.
-- **Mit HX711 und PN532 geht es auch ohne 8-poliges Kabel:** Schneid das
-  mitgelieferte in der Mitte durch, steck eine Hälfte bündig links in I/O und
-  die andere in DEBUG. Dann fehlt Pin 8 (IRQ), und ein aufgelegter Tag weckt
-  die Waage nicht aus dem Tiefschlaf. Das läuft, elegant ist es
-  nicht. Der PN7160 braucht Pin 8 immer.
+- **Kauf das 8-polige Kabel.** Nur im Notfall, mit HX711 und PN532: Schneid
+  das mitgelieferte 7-polige in der Mitte durch, steck eine Hälfte bündig links
+  in I/O und die andere in DEBUG. Dann fehlt Pin 8 (IRQ), und ein aufgelegter
+  Tag weckt die Waage nicht aus dem Tiefschlaf. Der PN7160 braucht Pin 8 immer.
 
 ---
 
@@ -137,8 +136,7 @@ Pin 5 und 6 nutzt nur der HX711 (SCK und DT, ab Firmware 0.9.0).
   [PN532-Reset nachrüsten](../help/pn532-reset.md).
 - **IRQ an Pin 8**: in der unbeschrifteten Reihe gegenüber der zweite Pin von
   oben, wenn die I2C-Pins unten liegen. Vorne steht „IRQ“ daneben.
-- **5 V direkt von Pin 1**, nie über den STEMMA-QT-Stecker der NAU7802 (nur
-  3,3 V).
+- **5 V direkt von Pin 1**, nie über den STEMMA-QT-Stecker der NAU7802.
 
 ??? more "Fotos: Schalter vorne, Reset und IRQ hinten"
     **Farben nur als Anhaltspunkt:** Je nach Hersteller und Stecker sind die
@@ -155,8 +153,10 @@ Pin 5 und 6 nutzt nur der HX711 (SCK und DT, ab Firmware 0.9.0).
 
 ## NAU7802 und Wägezelle
 
-Die NAU7802 lötest du am sichersten an die beschrifteten Pads (VIN, GND, SDA,
-SCL). Die Wägezelle kommt in die Schraubklemmen:
+Die NAU7802 wird gesteckt: Ein Qwiic-Kabel mit offenem Ende sitzt in ihrer
+linken STEMMA-QT-Buchse, die offenen Adern kommen in den Kabelbaum, so lässt sie
+sich abziehen. Die Wägezelle kommt in die Schraubklemmen; welche Ader wohin gehört,
+zeigt der [interaktive Plan](#plan).
 
 <!-- Hidden 13.12.2026: duplicates the interactive wiring plan on the parts list. Delete later.
 | Ader | Klemme | Funktion |
@@ -170,8 +170,7 @@ SCL). Die Wägezelle kommt in die Schraubklemmen:
 Adern verdrillen und ohne Zug legen. Zeigt die Waage negative Werte, A+ und A-
 tauschen.
 
----
-
+<!-- Hidden 13.12.2026: colours contradict the Qwiic standard the interactive plan uses. Delete later.
 ## Pinreihenfolge der Stecker { #connector-pin-order }
 
 Nur für Aufbauten mit Steckern. Kabel aus anderen Shops haben eigene Farben und oft
@@ -198,3 +197,4 @@ eine andere Reihenfolge: Prüf Ader für Ader nach Signal.
     | 2 | Rot | 5V | 1 (rot) |
     | 3 | Gelb | SDA | 3 (gelb) |
     | 4 | Weiß | SCL | 4 (grün) |
+-->

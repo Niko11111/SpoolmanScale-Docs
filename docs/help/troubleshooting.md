@@ -24,7 +24,8 @@ Problems the scale cannot work out by itself: network, backend, tags, the Pi.
 
     - Open the serial monitor at 115200 baud and look at the boot line
       `I2C_EXT scan:` - it lists every address that answers. Expected:
-      `0x24 PN532, 0x2A NAU7802`
+      `0x24 PN532, 0x2A NAU7802`; with the PN7160 `0x28` instead of `0x24`,
+      with the climate sensor also `0x44`, with the HX711 no `0x2A`
     - Repeated `[E][Wire.cpp:499] ... returned Error -1` means "no device
       acknowledged". That is a wiring fault, not an address conflict: 0x24 and
       0x2A cannot collide, and the touch controller sits on a separate bus
@@ -57,7 +58,8 @@ Problems the scale cannot work out by itself: network, backend, tags, the Pi.
     - Check the PN532 DIP switches - must be set to I²C (SW1 = ON, SW2 = OFF)
     - Verify wiring: SDA → Pin 3, SCL → Pin 4, RST (PN532 RSTPDN) → Pin 7, see
       [Wiring](../build/wiring.md)
-    - Do not connect PN532 via NAU7802 STEMMA QT passthrough (only 3.3V)
+    - Do not connect PN532 via NAU7802 STEMMA QT passthrough: 5 V straight
+      from pin 1
 
 ??? question "NFC tag not recognized"
     - Hold the spool steady directly over the NFC window

@@ -66,6 +66,7 @@ extra_javascript:
   - assets/parthover.js
   # Interactive wiring plan; embed.js only acts on a page with a .wiringplan-embed placeholder.
   - assets/wiringplan/route.js
+  - assets/wiringplan/cables.js
   - assets/wiringplan/render.js
   - assets/wiringplan/view.js
   - assets/wiringplan/wiringplan.js

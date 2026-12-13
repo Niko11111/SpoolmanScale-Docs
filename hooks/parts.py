@@ -229,6 +229,7 @@ def check(data, docs_dir):
             if not offer.get("url"):
                 problems.append("%s: offer without url" % pid)
     used = [p for row in data["table"] for p in row["parts"]] + data["base"] + [data["delivered"]["part"]]
+    used += list(data.get("cables", {}).values())
     used += [p for g in data["groups"] for o in g["options"] for p in o["parts"]]
     problems += ["unknown part %s" % p for p in used if p not in parts]
     images = [i for row in data["table"] for i in row["images"]] + [o["image"] for g in data["groups"] for o in g["options"]]

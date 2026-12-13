@@ -27,7 +27,8 @@ der Pi.
 
     - Seriellen Monitor mit 115200 Baud öffnen und auf die Boot-Zeile
       `I2C_EXT scan:` schauen - sie listet jede Adresse, die antwortet.
-      Erwartet: `0x24 PN532, 0x2A NAU7802`
+      Erwartet: `0x24 PN532, 0x2A NAU7802`; mit PN7160 `0x28` statt `0x24`,
+      mit Klimasensor zusätzlich `0x44`, mit HX711 kein `0x2A`
     - Wiederholtes `[E][Wire.cpp:499] ... returned Error -1` heißt "kein Gerät
       hat bestätigt". Das ist ein Verkabelungsfehler, kein Adresskonflikt: 0x24
       und 0x2A können nicht kollidieren, und der Touch-Controller hängt an einem
@@ -62,8 +63,8 @@ der Pi.
     - DIP-Schalter des PN532 prüfen - muss auf I²C stehen (SW1 = ON, SW2 = OFF)
     - Verkabelung prüfen: SDA → Pin 3, SCL → Pin 4, RST (PN532 RSTPDN) → Pin 7,
       siehe [Verkabelung](../build/wiring.md)
-    - Den PN532 nicht über den STEMMA-QT-Durchgang der NAU7802 anschließen
-      (nur 3,3V)
+    - Den PN532 nicht über den STEMMA-QT-Durchgang der NAU7802 anschließen:
+      5 V direkt von Pin 1
 
 ??? question "NFC-Tag wird nicht erkannt"
     - Die Spule ruhig direkt über dem NFC-Fenster halten

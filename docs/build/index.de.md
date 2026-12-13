@@ -78,6 +78,7 @@ Steck das **8-polige Kabel** (MX1.25, extra gekauft) in die I/O-Buchse. Vier Ade
 sich PN532 und NAU7802: Jede wird zu einem **Y** aufgeteilt, ein Ende zu jeder
 Platine. Zwei weitere gehen nur an den PN532.
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan. Delete later.
 | Kabel (Pin) | PN532 | NAU7802 |
 |---|---|---|
 | Rot (1), 5 V | VCC | VIN |
@@ -86,21 +87,23 @@ Platine. Zwei weitere gehen nur an den PN532.
 | Grün (4), SCL | SCL | SCL |
 | Orange (7), Reset | RSTPDN | |
 | Violett (8), IRQ | IRQ | |
+-->
 
 - Am PN532 **von hinten** löten. Liegen die vier I2C-Pins unten, ist
   **RSTPDN** der oberste Pin der beschrifteten Reihe und **IRQ** der zweite
   von oben in der Reihe gegenüber. Hinten ist SDA mit „TXD“ und SCL mit „RXD“
   beschriftet. Siehe „Fotos: Lötstellen am PN532“ weiter unten.
-- PN532 **nicht** über den STEMMA-QT-Stecker der NAU7802 versorgen: Dort
-  liegen nur 3,3 V an, der PN532 braucht 5 V.
+- PN532 **nicht** über den STEMMA-QT-Stecker der NAU7802 versorgen: Er holt
+  seine 5 V direkt von Pin 1.
 - Es zählt die Pinnummer, nicht die Farbe: Andere Kabel haben andere Farben.
-- Nur das 7-polige Kabel zur Hand, das dem Display beiliegt? Geht auch: Steck
-  es **bündig links** ein, Pin 8 bleibt leer. Die Waage läuft genauso, nur
-  weckt dann nur ein aufgelegter Tag die Waage nicht aus dem Tiefschlaf.
+- **Kauf das 8-polige Kabel.** Nur im Notfall reicht das 7-polige, das dem
+  Display beiliegt: Steck es **bündig links** ein, Pin 8 bleibt leer. Die Waage
+  läuft, aber ein aufgelegter Tag weckt sie nicht mehr aus dem Tiefschlaf, und
+  der PN7160 geht ohne Pin 8 nicht.
 - Welche Buchse welches Kabel braucht:
   [Die Stecker am Display](wiring.md#display-connectors).
 
-**Jeder Aufbau als interaktiver Plan:** [Stückliste, deine Auswahl](bom.md#select-your-build).
+**Jeder Aufbau als interaktiver Plan:** [Verkabelung, interaktiver Plan](wiring.md#plan).
 Dort wählst du deine Teile und verfolgst jede Leitung von Pin zu Pin.
 
 Ein Video vom Aufbau kommt bald.
@@ -192,11 +195,13 @@ Ein Video vom Aufbau kommt bald.
 
     ![Derselbe Aufbau im Gehäuse](../assets/images/community/wiring_terminals_overview.jpg){ width="400" }
 
-    **Kleine Verteilerplatine.** Ein QWIIC-Verteiler (nicht in der Stückliste)
-    ersetzt das Y: Display, PN532 und NAU7802 hängen mit JST-Kabeln daran.
+    **Kleine Verteilerplatine.** Ein Qwiic-Verteiler ersetzt das Y: Display,
+    PN532 und NAU7802 hängen mit JST-Kabeln daran. Die Stückliste bietet ihn
+    als Wahl Qwiic-Hub an, mit gezählten Kabeln.
 
     ![Verteilerplatine mit Steckern neben der NAU7802](../assets/images/community/wiring_splitter.jpg){ width="400" }
 
+    <!-- Hidden 13.12.2026: a third-party plan with a known error (IRQ on pin 6). Delete later.
     ![Plan dieses Aufbaus: Display, Verteiler, PN532, NAU7802 und Wägezelle](../assets/images/wiring_mithkr.png)
 
     *Zeichnung: mithkr. Antippen zum Vergrößern.* Anders als in der
@@ -204,6 +209,7 @@ Ein Video vom Aufbau kommt bald.
 
     - **IRQ an Pin 6 (weiß):** Richtig ist Pin 8, wie in der Tabelle oben.
     - **USB-C rechts:** eine andere Lösung als die Buchse aus der Stückliste.
+    -->
 
 ??? more "Mit Steckern: Teile später tauschen"
     Ganz ohne Löten geht es nicht: Der PN532 hat keinen Stecker, ein 5-poliges
@@ -212,21 +218,25 @@ Ein Video vom Aufbau kommt bald.
     bekommt eine eigene Ader daneben. Danach lassen sich PN532 und NAU7802
     (über ihren STEMMA-QT-Stecker) abziehen und tauschen. Der Stecker passt durch die
     Öffnung der PN532-Halterung. Kabel aus anderen Shops haben eigene Farben
-    und eine eigene Pinreihenfolge: Richte dich nach dem Signal, siehe
-    [Pinreihenfolge der Stecker](wiring.md#connector-pin-order).
+    und eine eigene Pinreihenfolge: Richte dich nach dem Signal. Die Stückliste
+    bietet Stecker als Qwiic-Wahl an, und der [interaktive Plan](wiring.md#plan)
+    zeichnet sie.
 
 ---
 
 ## 5. Wägezelle an die NAU7802
 
-Die vier Adern der Wägezelle kommen in die Schraubklemmen der NAU7802:
+Die vier Adern der Wägezelle kommen in die Schraubklemmen der NAU7802; welche
+Ader wohin gehört, zeigt der [interaktive Plan](wiring.md#plan).
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan. Delete later.
 | Ader | Klemme |
 |---|---|
 | Rot | E+ |
 | Schwarz | E- |
 | Grün | A+ |
 | Weiß | A- |
+-->
 
 **Verdrill die vier Adern** und leg sie ohne Zug. Ein Kabel, das an der Zelle
 zieht oder lose herumliegt, lässt die Anzeige springen.

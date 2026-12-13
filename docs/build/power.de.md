@@ -100,7 +100,7 @@ Alle drei auf einem Board gibt es noch selten.
   beim Laden weiter versorgt.
 - [Battery Pal](https://pnlabs.ca/batterypal) von PN Labs (Kickstarter): ein
   interessantes Projekt mit Durchreiche auf dem Board. Seinen Akkuwächter, einen
-  TI BQ27Z746, unterstützt die Firmware noch nicht.
+  TI BQ27Z746, liest die Firmware seit v0.9.2.
 
 Ehrlich gesagt: Getestet ist bisher nur ein Aufbau aus getrennten Modulen, kein
 fertiges Kombi-Board. Teile sind bestellt. Ein Board für alles wäre eleganter.

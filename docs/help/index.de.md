@@ -80,9 +80,9 @@ der Chip auf dem I2C-Bus überhaupt nicht - genau dieses Bild.
 
 Sonst braucht der PN532 **5V von Pin 1** des I/O-Kabels.
 
-!!! danger "Nicht über die NAU7802 durchschleifen"
-    Der STEMMA-QT-Durchgang der NAU7802 führt nur 3,3V. Der PN532 braucht 5V.
-    Schließe beide Module direkt an die WT32-I/O-Buchse an.
+!!! danger "Den PN532 nicht über die NAU7802"
+    Versorg den PN532 nicht über den STEMMA-QT-Durchgang der NAU7802. Er holt
+    seine 5 V direkt von Pin 1 der WT32-I/O-Buchse.
 
 ---
 

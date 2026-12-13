@@ -59,16 +59,17 @@ reader as missing.
 
 ### How do I know my wiring is right?
 
-- **Plugs fully seated.** The small JST connectors need a firm push until they
-  click. Half-seated plugs are behind many "it worked yesterday" reports.
+- **Plugs fully seated.** The small plugs (MX1.25 on the display, JST SH on
+  Qwiic) need a firm push until they click. Half-seated plugs are behind many "it worked yesterday" reports.
 - **Solder joints checked while the plug is in.** A cold joint can measure fine
   on the bench and open as soon as the cable is under strain.
 - **Nothing swapped:** SDA on pin 3, SCL on pin 4, GND on pin 2, 5V on pin 1.
-  Every pin is in the [Wiring](../build/wiring.md) tables.
+  Every wire of your build is in the [interactive plan](../build/wiring.md#plan).
 - **PN532 straight to the WT32**, not through the NAU7802's second STEMMA QT
-  socket: that one only carries 3.3V, and the PN532 needs 5V.
+  socket: it takes its 5 V from pin 1.
 - **Look at the boot line.** On every start the scale logs which chips answer on
-  the bus: `I2C_EXT scan: 0x24 PN532, 0x2A NAU7802` is what you want to see. You
+  the bus: `I2C_EXT scan: 0x24 PN532, 0x2A NAU7802` is what you want to see
+  (PN7160: `0x28`, climate sensor: `0x44`, HX711: not on the bus). You
   find it in the serial monitor (115200 baud) or on the **Logs** page of the web
   interface. A missing address points straight at that module's cable.
 

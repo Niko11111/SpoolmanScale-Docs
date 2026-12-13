@@ -141,13 +141,13 @@ the scale supports it too. The NAU7802 stays our recommendation.
 | Price | higher | very cheap, comes with most cells |
 | Availability | harder to find | everywhere |
 | Connection | I2C, shares the bus with the reader | two pins of its own (I/O pins 5 and 6), no I2C |
-| Supply | 3.3 V | 3.3 V from the DEBUG socket, never 5 V: otherwise the data line is 5 V too, more than the ESP32 can take |
+| Supply | 5 V at VIN, from I/O pin 1 | 3.3 V from the DEBUG socket, never 5 V: otherwise the data line is 5 V too, more than the ESP32 can take |
 | Noise | generally considered lower | generally considered higher |
 
 We have not measured the two against each other. The statement on noise comes
 from the data sheets and from experience reports, not from our own test. The
 HX711 is a good, cheap way in, but it hangs on two sockets: clock and data on
-I/O, power on DEBUG. The [plan with HX711](../build/index.md#4-wiring) shows
+I/O, power on DEBUG. The [interactive plan](../build/wiring.md#plan) shows
 how. If you want the setup we test and support first,
 take the NAU7802.
 

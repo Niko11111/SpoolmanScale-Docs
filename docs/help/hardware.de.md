@@ -148,14 +148,14 @@ der NAU7802.
 | Preis | höher | sehr günstig, liegt den meisten Zellen bei |
 | Verfügbarkeit | schwerer zu finden | überall |
 | Anschluss | I2C, teilt sich den Bus mit dem Reader | zwei eigene Pins (I/O Pin 5 und 6), kein I2C |
-| Versorgung | 3,3 V | 3,3 V vom DEBUG-Anschluss, nie 5 V: sonst liegt auch die Datenleitung auf 5 V, mehr als der ESP32 verträgt |
+| Versorgung | 5 V an VIN, von I/O-Pin 1 | 3,3 V vom DEBUG-Anschluss, nie 5 V: sonst liegt auch die Datenleitung auf 5 V, mehr als der ESP32 verträgt |
 | Rauschen | gilt allgemein als geringer | gilt allgemein als höher |
 
 Wir haben beide nicht gegeneinander gemessen. Die Aussage zum Rauschen stammt aus
 den Datenblättern und aus Erfahrungsberichten, nicht aus einem eigenen Test. Der
 HX711 ist ein guter, günstiger Einstieg, aber er hängt an zwei Steckern: Takt und
 Daten an I/O, Strom an DEBUG. Wie, zeigt der
-[Plan mit HX711](../build/index.md#4-verkabeln). Wenn du das Setup willst, das wir
+[interaktive Plan](../build/wiring.md#plan). Wenn du das Setup willst, das wir
 zuerst testen und unterstützen, nimm den NAU7802.
 
 ## Eine digitale Wägezelle über RS485 { #load-cell }

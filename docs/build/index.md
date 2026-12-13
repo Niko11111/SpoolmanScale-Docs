@@ -76,6 +76,7 @@ Plug the **8-pin cable** (MX1.25, bought separately) into the I/O socket. Four w
 the PN532 and the NAU7802: split each one into a **Y**, one end to each board.
 Two more go to the PN532 only.
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan. Delete later.
 | Cable (pin) | PN532 | NAU7802 |
 |---|---|---|
 | Red (1), 5 V | VCC | VIN |
@@ -84,21 +85,23 @@ Two more go to the PN532 only.
 | Green (4), SCL | SCL | SCL |
 | Orange (7), reset | RSTPDN | |
 | Violet (8), IRQ | IRQ | |
+-->
 
 - Solder the PN532 **from the back**. With the four I2C pins at the bottom,
   **RSTPDN** is the top pin of the labelled row and **IRQ** the second from
   the top in the row opposite. On the back, SDA is printed TXD and SCL RXD.
   See "Photos: solder joints on the PN532" further down.
 - Do **not** power the PN532 through the NAU7802's STEMMA QT connector: it
-  only carries 3.3 V, the PN532 needs 5 V.
+  takes its 5 V straight from pin 1.
 - The pin number counts, not the colour: other cables have other colours.
-- Only have the 7-pin cable that comes with the display? That works too: plug
-  it in **flush to the left**, pin 8 stays empty. The scale works the same,
-  only a tag put on the scale does not wake it from deep sleep.
+- **Buy the 8-pin cable.** Only in a pinch does the 7-pin cable that comes
+  with the display do: plug it in **flush to the left**, pin 8 stays empty. The
+  scale works, but a tag put on it no longer wakes it from deep sleep, and
+  the PN7160 does not work without pin 8.
 - Which socket takes which cable:
   [the connectors on the display](wiring.md#display-connectors).
 
-**Every build as an interactive plan:** [parts list, your build](bom.md#select-your-build).
+**Every build as an interactive plan:** [Wiring, interactive plan](wiring.md#plan).
 Pick your parts there and follow each wire from pin to pin.
 
 A build video is coming soon.
@@ -188,12 +191,13 @@ A build video is coming soon.
 
     ![The same build inside the case](../assets/images/community/wiring_terminals_overview.jpg){ width="400" }
 
-    **A small splitter board.** A QWIIC splitter (not in the bill of
-    materials) replaces the Y: display, PN532 and NAU7802 hang off it on JST
-    cables.
+    **A small splitter board.** A Qwiic splitter replaces the Y: display,
+    PN532 and NAU7802 hang off it on JST cables. The parts list offers it as
+    the Qwiic hub option, with the cables counted.
 
     ![Splitter board with plugs next to the NAU7802](../assets/images/community/wiring_splitter.jpg){ width="400" }
 
+    <!-- Hidden 13.12.2026: a third-party plan with a known error (IRQ on pin 6). Delete later.
     ![Plan of this build: display, splitter, PN532, NAU7802 and load cell](../assets/images/wiring_mithkr.png)
 
     *Drawing: mithkr. Tap to enlarge.* Different from the build guide:
@@ -201,6 +205,7 @@ A build video is coming soon.
     - **IRQ on pin 6 (white):** the right pin is 8, as in the table above.
     - **USB-C on the right:** a different solution from the panel mount in
       the bill of materials.
+    -->
 
 ??? more "With plugs: swap parts later"
     It does not work entirely without soldering: the PN532 has no connector,
@@ -209,21 +214,24 @@ A build video is coming soon.
     gets a wire of its own next to it. After that, the PN532 and the NAU7802
     (through its STEMMA QT connector) can be unplugged and swapped. The plug fits through
     the opening of the PN532 mount. Cables from other shops have their own colours and pin
-    order: go by the signal, see
-    [Connector pin order](wiring.md#connector-pin-order).
+    order: go by the signal. The parts list offers plugs as the Qwiic option,
+    and the [interactive plan](wiring.md#plan) draws it.
 
 ---
 
 ## 5. Load cell to the NAU7802
 
-The four wires of the load cell go into the NAU7802's screw terminals:
+The four wires of the load cell go into the NAU7802's screw terminals; which
+wire goes where, the [interactive plan](wiring.md#plan) shows.
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan. Delete later.
 | Wire | Terminal |
 |---|---|
 | Red | E+ |
 | Black | E- |
 | Green | A+ |
 | White | A- |
+-->
 
 **Twist the four wires** and lay them without strain. A cable that pulls on
 the cell or lies loose makes the reading jump.

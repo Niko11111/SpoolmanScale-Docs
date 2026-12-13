@@ -1,9 +1,10 @@
 /* Wiring plan on a docs page, in two ways:
  *
  * 1. Under the parts list's configurator: configurator.js fires "ssc:render" after every redraw,
- *    with its choice and a fresh slot element. One plan, without a menu of its own, moves into
- *    that slot and follows the choice, so the page has one menu and one plan.
- * 2. Standalone: a <div class="wiringplan-embed"> gets a plan with its own menu.
+ *    with its choice and a fresh slot element. One plan moves into that slot and follows the
+ *    choice; its own menu works too and sends its choice back ("ssc:choose"), so both menus agree.
+ * 2. Standalone (wiring page): a <div class="wiringplan-embed"> gets a plan with its own menu,
+ *    opened on the build a ?build= link names.
  *
  * The data and part pictures sit next to this script, so the base URL comes from the script's own
  * address and works on English and German pages alike. Loaded on every page; does nothing without
@@ -15,6 +16,11 @@
   const SCRIPT_URL = document.currentScript ? document.currentScript.src : "";
   const BASE = SCRIPT_URL.slice(0, SCRIPT_URL.lastIndexOf("/") + 1);
   const RENDER_EVENT = "ssc:render";
+  // The plan's menu tells the configurator; configurator.js listens.
+  const CHOOSE_EVENT = "ssc:choose";
+  const BUILD_PARAM = "build";
+  // The configurator's USB options, which are also two of the plan's power options.
+  const USB_OPTIONS = ["solder", "pigtail"];
 
   const FAILED = {
     load: {
@@ -28,8 +34,9 @@
   };
 
   let dataPromise = null;
-  // The plan under the configurator: its element, its handle and the choice it shows.
-  const linked = { host: null, plan: null, shown: "" };
+  // The plan under the configurator: its element, its handle, the configurator choice it last saw,
+  // and whether a change from the configurator is being applied (then the plan must not echo it).
+  const linked = { host: null, plan: null, lastSeen: null, applying: false };
 
   function pageLang() {
     return (document.documentElement.lang || "en").toLowerCase().startsWith("de") ? "de" : "en";
@@ -60,25 +67,55 @@
     }
   }
 
-  // The configurator's choice in the plan's words. Its "usb" group is the plan's "power"; groups the
-  // configurator does not have yet (such as "bus") keep the plan's default.
+  // The configurator's groups in the plan's words: its "usb" is the plan's "power". The plan knows more
+  // (battery boards, charging); those stay plan-only and never reach the configurator.
   function planChoice(choice) {
     const mapped = { reader: choice.reader, adc: choice.adc, power: choice.usb, climate: !!choice.climate, speaker: !!choice.speaker };
     if (choice.bus) mapped.bus = choice.bus;
     return mapped;
   }
 
+  function configuratorChoice(choice) {
+    const mapped = { reader: choice.reader, adc: choice.adc, bus: choice.bus, climate: !!choice.climate, speaker: !!choice.speaker };
+    if (USB_OPTIONS.includes(choice.power)) mapped.usb = choice.power;
+    return mapped;
+  }
+
+  // Only what the configurator changed since its last redraw goes to the plan, so a battery picked
+  // in the plan survives a change of reader above.
+  function changedSince(previous, next) {
+    const change = {};
+    for (const [key, value] of Object.entries(next)) if (!previous || previous[key] !== value) change[key] = value;
+    return change;
+  }
+
+  // The plan's own menu chose: tell the configurator, which redraws and fires RENDER_EVENT again.
+  function onPlanChoice(choice) {
+    if (linked.applying) return;
+    const back = configuratorChoice(choice);
+    // The plan already shows this; mark it seen so the configurator's echo does not redraw it again.
+    linked.lastSeen = Object.assign({}, linked.lastSeen, planChoice(Object.assign({ usb: linked.lastSeen && linked.lastSeen.power }, back)));
+    document.dispatchEvent(new CustomEvent(CHOOSE_EVENT, { detail: { choice: back } }));
+  }
+
   function showLinked(slot, choice, data) {
     if (!linked.host) linked.host = document.createElement("div");
     slot.append(linked.host);
     const wanted = planChoice(choice);
-    const key = JSON.stringify(wanted);
     if (!linked.plan) {
-      linked.plan = window.WiringPlan.mount(linked.host, { data, base: BASE, lang: pageLang(), choice: wanted, menu: false });
-    } else if (key !== linked.shown) {
-      linked.plan.setChoice(wanted);
+      linked.plan = window.WiringPlan.mount(linked.host, { data, base: BASE, lang: pageLang(), choice: wanted, onChoice: onPlanChoice });
+    } else {
+      const change = changedSince(linked.lastSeen, wanted);
+      if (Object.keys(change).length) {
+        linked.applying = true;
+        try {
+          linked.plan.setChoice(change);
+        } finally {
+          linked.applying = false;
+        }
+      }
     }
-    linked.shown = key;
+    linked.lastSeen = wanted;
   }
 
   function onConfiguratorRender(event) {
@@ -92,13 +129,33 @@
       (err) => showError(slot, "load", err));
   }
 
+  // A build link from the parts list (?build=v1.eu.pn532.nau...) names option ids; the plan on the
+  // wiring page opens with that build. Its "usb" options are the plan's "power" options by id.
+  function choiceFromLink(data) {
+    const param = new URLSearchParams(location.search).get(BUILD_PARAM);
+    if (!param) return null;
+    const tokens = param.split(".");
+    const choice = {};
+    for (const group of data.groups) {
+      for (const option of group.options) {
+        if (group.kind === "many") choice[option.id] = tokens.includes(option.id);
+        else if (tokens.includes(option.id)) choice[group.id] = option.id;
+      }
+    }
+    return choice;
+  }
+
   function mountStandalone() {
     const placeholders = document.querySelectorAll(".wiringplan-embed");
     if (!placeholders.length) return;
     loadData().then(
-      (data) => placeholders.forEach((el) => drawInto(el, () => window.WiringPlan.mount(el, { data, base: BASE, lang: pageLang() }))),
+      (data) => placeholders.forEach((el) => drawInto(el, () =>
+        window.WiringPlan.mount(el, { data, base: BASE, lang: pageLang(), choice: choiceFromLink(data) || {} }))),
       (err) => placeholders.forEach((el) => showError(el, "load", err)));
   }
+
+  // The configurator counts Qwiic cables in the same data and under the same choice mapping.
+  window.WiringEmbed = { loadData, planChoice };
 
   document.addEventListener(RENDER_EVENT, onConfiguratorRender);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountStandalone);
