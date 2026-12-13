@@ -394,7 +394,7 @@
       stale ? h("div", { class: "ssc-draft", role: "note" }, ui.stale) : null,
       h("div", { class: "ssc-head" }, h("p", {}, ui.intro), regionSwitch()),
       h("div", { class: "ssc-layout" },
-        h("div", { class: "ssc-groups" }, data.groups.map(groupSection)),
+        h("div", { class: "ssc-groups" }, data.groups.filter((g) => !g.planOnly).map(groupSection)),
         aside()),
       planSection(true),
     ];
@@ -545,7 +545,21 @@
   }
 
   // Rebuilds the whole view; the focused control gets its focus back afterwards.
+  // A "planOnly" group (the experimental distribution) is chosen in the wiring plan, which knows
+  // which of its options fit this build; one that no longer fits falls back to the default.
+  function fitPlanOnly() {
+    if (!plan) return;
+    const R = window.WiringRoute;
+    const choice = window.WiringEmbed.effectiveChoice(sel);
+    data.groups.filter((g) => g.planOnly).forEach((group) => {
+      const own = plan.groups.find((g) => g.id === group.id);
+      const fits = own && R.matches(own.when, choice) && R.activeOption(own, choice) === sel[group.id];
+      if (!fits) sel[group.id] = group.default;
+    });
+  }
+
   function render() {
+    fitPlanOnly();
     const focused = document.activeElement && root.contains(document.activeElement) ? document.activeElement.dataset.key : null;
     root.textContent = "";
     root.classList.toggle("ssc-show-result", view === "result");
@@ -563,6 +577,7 @@
     if (!root || !root.isConnected || !data) return;
     const picked = (event.detail && event.detail.choice) || {};
     Object.keys(picked).forEach((key) => { if (picked[key] !== undefined) sel[key] = picked[key]; });
+    fitPlanOnly();
     if (view === "result") history.replaceState(null, "", urlWithBuild(choiceToParam(sel)));
     render();
   }

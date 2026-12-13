@@ -232,7 +232,7 @@ def check(data, docs_dir):
     used += list(data.get("cables", {}).values())
     used += [p for g in data["groups"] for o in g["options"] for p in o["parts"]]
     problems += ["unknown part %s" % p for p in used if p not in parts]
-    images = [i for row in data["table"] for i in row["images"]] + [o["image"] for g in data["groups"] for o in g["options"]]
+    images = [i for row in data["table"] for i in row["images"]] + [o["image"] for g in data["groups"] for o in g["options"] if "image" in o]
     problems += ["missing image %s" % i for i in images if not os.path.exists(os.path.join(docs_dir, IMAGE_DIR, i))]
     problems += ["unknown role %s" % row["role"] for row in data["table"] if row["role"] not in data["roles"]]
     ids = [g["id"] for g in data["groups"]] + [o["id"] for g in data["groups"] for o in g["options"]]

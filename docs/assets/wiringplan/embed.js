@@ -42,12 +42,22 @@
     return (document.documentElement.lang || "en").toLowerCase().startsWith("de") ? "de" : "en";
   }
 
+  function fetchJson(name) {
+    return fetch(BASE + name).then((response) => {
+      if (!response.ok) throw new Error(name + ": HTTP " + response.status);
+      return response.json();
+    });
+  }
+
+  // wiring.json with the experimental distribution variants (distribution.json) merged in.
   function loadData() {
     if (!dataPromise) {
-      dataPromise = fetch(BASE + "wiring.json").then((response) => {
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        return response.json();
+      const variants = fetchJson("distribution.json").catch((err) => {
+        console.error("wiring plan: loading distribution.json failed, the plan shows without the experimental distribution", err);
+        return null;
       });
+      dataPromise = Promise.all([fetchJson("wiring.json"), variants])
+        .then(([plan, variants]) => window.WiringDistribute.merge(plan, variants));
     }
     return dataPromise;
   }
@@ -72,11 +82,12 @@
   function planChoice(choice) {
     const mapped = { reader: choice.reader, adc: choice.adc, power: choice.usb, climate: !!choice.climate, speaker: !!choice.speaker };
     if (choice.bus) mapped.bus = choice.bus;
+    if (choice.dist) mapped.dist = choice.dist;
     return mapped;
   }
 
   function configuratorChoice(choice) {
-    const mapped = { reader: choice.reader, adc: choice.adc, bus: choice.bus, climate: !!choice.climate, speaker: !!choice.speaker };
+    const mapped = { reader: choice.reader, adc: choice.adc, bus: choice.bus, dist: choice.dist, climate: !!choice.climate, speaker: !!choice.speaker };
     if (USB_OPTIONS.includes(choice.power)) mapped.usb = choice.power;
     return mapped;
   }
@@ -154,8 +165,17 @@
       (err) => placeholders.forEach((el) => showError(el, "load", err)));
   }
 
+  // The plan's whole choice for this list choice: a battery picked in the plan's own menu is not in
+  // the list's choice and stays as the plan shows it.
+  function effectiveChoice(choice) {
+    const own = linked.plan ? linked.plan.getChoice() : {};
+    const mapped = Object.assign({}, own, planChoice(choice));
+    if (own.power && !USB_OPTIONS.includes(own.power)) mapped.power = own.power;
+    return mapped;
+  }
+
   // The configurator counts Qwiic cables in the same data and under the same choice mapping.
-  window.WiringEmbed = { loadData, planChoice };
+  window.WiringEmbed = { loadData, planChoice, effectiveChoice };
 
   document.addEventListener(RENDER_EVENT, onConfiguratorRender);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountStandalone);

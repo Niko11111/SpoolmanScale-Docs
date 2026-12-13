@@ -1,0 +1,1946 @@
+{
+  "group": {
+    "id": "dist",
+    "kind": "one",
+    "default": "nodist",
+    "experimental": true,
+    "when": {
+      "bus": "wires",
+      "adc": [
+        "nau",
+        "hx711",
+        "rs485"
+      ]
+    },
+    "title": {
+      "en": "Distribution (experimental)",
+      "de": "Verteilung (experimentell)"
+    },
+    "options": [
+      {
+        "id": "nodist",
+        "quiet": true,
+        "name": {
+          "en": "Off",
+          "de": "Aus"
+        }
+      },
+      {
+        "id": "splice",
+        "when": [
+          {
+            "adc": "nau"
+          },
+          {
+            "adc": [
+              "hx711",
+              "rs485"
+            ],
+            "climate": true
+          },
+          {
+            "adc": "hx711",
+            "reader": "pn7160"
+          },
+          {
+            "adc": "hx711",
+            "power": [
+              "unit",
+              "batterypal"
+            ]
+          }
+        ],
+        "name": {
+          "en": "Multi Y cable",
+          "de": "Mehrfach-Y-Kabel"
+        }
+      },
+      {
+        "id": "tap2",
+        "when": [
+          {
+            "adc": "nau"
+          },
+          {
+            "adc": "hx711",
+            "climate": true
+          }
+        ],
+        "name": {
+          "en": "Second power tap",
+          "de": "Zweiter Versorgungsabgriff"
+        }
+      },
+      {
+        "id": "naupads",
+        "when": {
+          "adc": "nau"
+        },
+        "name": {
+          "en": "Through the NAU7802",
+          "de": "Über den NAU7802"
+        }
+      },
+      {
+        "id": "nauscrew",
+        "when": {
+          "adc": "nau"
+        },
+        "name": {
+          "en": "Screw terminals on the NAU7802",
+          "de": "Schraubklemmen am NAU7802"
+        }
+      },
+      {
+        "id": "viasht",
+        "when": {
+          "adc": "hx711",
+          "reader": "pn532",
+          "climate": true
+        },
+        "name": {
+          "en": "Through the climate sensor",
+          "de": "Über den Klimasensor"
+        }
+      },
+      {
+        "id": "wago",
+        "when": [
+          {
+            "adc": "nau"
+          },
+          {
+            "adc": "hx711",
+            "climate": true
+          },
+          {
+            "adc": "hx711",
+            "power": [
+              "unit",
+              "batterypal"
+            ]
+          }
+        ],
+        "name": {
+          "en": "Lever connectors (WAGO 221)",
+          "de": "WAGO-Hebelklemmen"
+        }
+      },
+      {
+        "id": "board",
+        "when": [
+          {
+            "adc": "nau"
+          },
+          {
+            "adc": "hx711",
+            "climate": true
+          },
+          {
+            "adc": "hx711",
+            "power": [
+              "unit",
+              "batterypal"
+            ]
+          }
+        ],
+        "name": {
+          "en": "Distribution board",
+          "de": "Verteilerplatine"
+        }
+      }
+    ]
+  },
+  "parts": {
+    "naujoint": {
+      "when": {
+        "dist": "naupads"
+      },
+      "name": {
+        "en": "Shared solder pads",
+        "de": "Gemeinsame Lötpunkte"
+      },
+      "sub": {
+        "en": "2 wires per pad; mockup",
+        "de": "2 Adern je Pad; Mockup"
+      },
+      "image": "parts/nau_solder_pads.svg",
+      "px": [
+        136,
+        24
+      ],
+      "widthMm": 13.6,
+      "at": [
+        -7,
+        27.7633
+      ],
+      "belowLanes": true,
+      "caption": {
+        "at": [
+          -9,
+          13.2
+        ],
+        "anchor": "end"
+      },
+      "pins": {
+        "SDA": {
+          "at": [
+            16.08,
+            12
+          ],
+          "exit": "up",
+          "via": [
+            [
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1.2
+            ],
+            [
+              -6.6078,
+              -1.2
+            ]
+          ],
+          "label": {
+            "en": "NAU7802 SDA pad, second wire",
+            "de": "NAU7802 SDA-Pad, zweite Ader"
+          }
+        },
+        "SCL": {
+          "at": [
+            42.18,
+            12
+          ],
+          "exit": "up",
+          "via": [
+            [
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -2.2
+            ],
+            [
+              -8.2183,
+              -2.2
+            ]
+          ],
+          "label": {
+            "en": "NAU7802 SCL pad, second wire",
+            "de": "NAU7802 SCL-Pad, zweite Ader"
+          }
+        },
+        "GND": {
+          "at": [
+            70.41,
+            12
+          ],
+          "exit": "up",
+          "via": [
+            [
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -3.2
+            ],
+            [
+              -10.0406,
+              -3.2
+            ]
+          ],
+          "label": {
+            "en": "NAU7802 GND pad, second wire",
+            "de": "NAU7802 GND-Pad, zweite Ader"
+          }
+        },
+        "VIN": {
+          "at": [
+            119.79,
+            12
+          ],
+          "exit": "up",
+          "via": [
+            [
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -4.2
+            ],
+            [
+              -13.9794,
+              -4.2
+            ]
+          ],
+          "label": {
+            "en": "NAU7802 VIN pad, second wire",
+            "de": "NAU7802 VIN-Pad, zweite Ader"
+          }
+        }
+      }
+    },
+    "nauterm": {
+      "when": {
+        "dist": "nauscrew"
+      },
+      "name": {
+        "en": "Screw terminal 2.54 mm",
+        "de": "Schraubklemme 2,54 mm"
+      },
+      "sub": {
+        "en": "6-pin, in the pin row; mockup",
+        "de": "6-polig, in der Stiftreihe; Mockup"
+      },
+      "image": "parts/screw_terminal_6.svg",
+      "px": [
+        155.575,
+        70
+      ],
+      "widthMm": 15.5575,
+      "at": [
+        -9.2816,
+        24.3633
+      ],
+      "belowLanes": true,
+      "caption": {
+        "at": [
+          -6.7,
+          17.6
+        ],
+        "anchor": "end"
+      },
+      "tagMm": 0.95,
+      "pins": {
+        "SDA_A": {
+          "at": [
+            44.39,
+            0
+          ],
+          "exit": "up",
+          "tag": "SDA",
+          "label": {
+            "en": "Screw terminal SDA, wire from the display",
+            "de": "Schraubklemme SDA, Ader vom Display"
+          }
+        },
+        "SCL_A": {
+          "at": [
+            70.32,
+            0
+          ],
+          "exit": "up",
+          "tag": "SCL",
+          "label": {
+            "en": "Screw terminal SCL, wire from the display",
+            "de": "Schraubklemme SCL, Ader vom Display"
+          }
+        },
+        "GND_A": {
+          "at": [
+            96.25,
+            0
+          ],
+          "exit": "up",
+          "tag": "GND",
+          "label": {
+            "en": "Screw terminal GND, wire from the display",
+            "de": "Schraubklemme GND, Ader vom Display"
+          }
+        },
+        "VIN_A": {
+          "at": [
+            148.11,
+            0
+          ],
+          "exit": "up",
+          "tag": "VIN",
+          "label": {
+            "en": "Screw terminal VIN, wire from the display",
+            "de": "Schraubklemme VIN, Ader vom Display"
+          }
+        },
+        "SDA_B": {
+          "at": [
+            33.39,
+            0
+          ],
+          "exit": "up",
+          "via": [
+            [
+              0,
+              -1
+            ],
+            [
+              -6.0578,
+              -1
+            ]
+          ],
+          "label": {
+            "en": "Screw terminal SDA, wire to the reader",
+            "de": "Schraubklemme SDA, Ader zum Reader"
+          }
+        },
+        "SCL_B": {
+          "at": [
+            59.32,
+            0
+          ],
+          "exit": "up",
+          "via": [
+            [
+              0,
+              -2
+            ],
+            [
+              -7.6507,
+              -2
+            ]
+          ],
+          "label": {
+            "en": "Screw terminal SCL, wire to the reader",
+            "de": "Schraubklemme SCL, Ader zum Reader"
+          }
+        },
+        "GND_B": {
+          "at": [
+            85.25,
+            0
+          ],
+          "exit": "up",
+          "via": [
+            [
+              0,
+              -3
+            ],
+            [
+              -9.2436,
+              -3
+            ]
+          ],
+          "label": {
+            "en": "Screw terminal GND, wire to the reader",
+            "de": "Schraubklemme GND, Ader zum Reader"
+          }
+        },
+        "VIN_B": {
+          "at": [
+            137.11,
+            0
+          ],
+          "exit": "up",
+          "via": [
+            [
+              0,
+              -4
+            ],
+            [
+              -13.4294,
+              -4
+            ]
+          ],
+          "label": {
+            "en": "Screw terminal VIN, wire to the reader",
+            "de": "Schraubklemme VIN, Ader zum Reader"
+          }
+        },
+        "3VO": {
+          "at": [
+            116.68,
+            0
+          ],
+          "exit": "up",
+          "tag": "3Vo",
+          "avoid": true,
+          "info": {
+            "en": "Output of the NAU7802's regulator: leave free",
+            "de": "Ausgang des Reglers auf dem NAU7802: frei lassen"
+          }
+        }
+      }
+    },
+    "wv5": {
+      "when": [
+        {
+          "dist": "wago",
+          "adc": "nau"
+        }
+      ],
+      "name": {
+        "en": "5 V",
+        "de": "5 V"
+      },
+      "sub": {
+        "en": "lever connector",
+        "de": "Hebelklemme"
+      },
+      "image": "parts/lever_connector_5.svg",
+      "px": [
+        185,
+        90
+      ],
+      "widthMm": 18.5,
+      "at": [
+        6,
+        3
+      ],
+      "belowLanes": true,
+      "pins": {
+        "IN": {
+          "at": [
+            20,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector 5 V, wire from the display",
+            "de": "Hebelklemme 5 V, Ader vom Display"
+          }
+        },
+        "O1": {
+          "at": [
+            56,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector 5 V, output 1",
+            "de": "Hebelklemme 5 V, Ausgang 1"
+          }
+        },
+        "O2": {
+          "at": [
+            92,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector 5 V, output 2",
+            "de": "Hebelklemme 5 V, Ausgang 2"
+          }
+        },
+        "O3": {
+          "at": [
+            128,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector 5 V, output 3",
+            "de": "Hebelklemme 5 V, Ausgang 3"
+          }
+        },
+        "O4": {
+          "at": [
+            164,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector 5 V, output 4",
+            "de": "Hebelklemme 5 V, Ausgang 4"
+          }
+        }
+      }
+    },
+    "wgnd": {
+      "when": [
+        {
+          "dist": "wago",
+          "adc": "nau"
+        },
+        {
+          "dist": "wago",
+          "adc": "hx711",
+          "climate": true
+        }
+      ],
+      "name": {
+        "en": "GND",
+        "de": "GND"
+      },
+      "sub": {
+        "en": "lever connector",
+        "de": "Hebelklemme"
+      },
+      "image": "parts/lever_connector_5.svg",
+      "px": [
+        185,
+        90
+      ],
+      "widthMm": 18.5,
+      "at": [
+        30,
+        3
+      ],
+      "belowLanes": true,
+      "pins": {
+        "IN": {
+          "at": [
+            20,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector GND, wire from the display",
+            "de": "Hebelklemme GND, Ader vom Display"
+          }
+        },
+        "O1": {
+          "at": [
+            56,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector GND, output 1",
+            "de": "Hebelklemme GND, Ausgang 1"
+          }
+        },
+        "O2": {
+          "at": [
+            92,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector GND, output 2",
+            "de": "Hebelklemme GND, Ausgang 2"
+          }
+        },
+        "O3": {
+          "at": [
+            128,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector GND, output 3",
+            "de": "Hebelklemme GND, Ausgang 3"
+          }
+        },
+        "O4": {
+          "at": [
+            164,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector GND, output 4",
+            "de": "Hebelklemme GND, Ausgang 4"
+          }
+        }
+      }
+    },
+    "wsda": {
+      "when": [
+        {
+          "dist": "wago",
+          "adc": "nau"
+        },
+        {
+          "dist": "wago",
+          "adc": "hx711",
+          "climate": true
+        },
+        {
+          "dist": "wago",
+          "adc": "hx711",
+          "power": [
+            "unit",
+            "batterypal"
+          ]
+        }
+      ],
+      "name": {
+        "en": "SDA",
+        "de": "SDA"
+      },
+      "sub": {
+        "en": "lever connector",
+        "de": "Hebelklemme"
+      },
+      "image": "parts/lever_connector_5.svg",
+      "px": [
+        185,
+        90
+      ],
+      "widthMm": 18.5,
+      "at": [
+        50.5,
+        3
+      ],
+      "belowLanes": true,
+      "pins": {
+        "IN": {
+          "at": [
+            20,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector SDA, wire from the display",
+            "de": "Hebelklemme SDA, Ader vom Display"
+          }
+        },
+        "O1": {
+          "at": [
+            56,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector SDA, output 1",
+            "de": "Hebelklemme SDA, Ausgang 1"
+          }
+        },
+        "O2": {
+          "at": [
+            92,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector SDA, output 2",
+            "de": "Hebelklemme SDA, Ausgang 2"
+          }
+        },
+        "O3": {
+          "at": [
+            128,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector SDA, output 3",
+            "de": "Hebelklemme SDA, Ausgang 3"
+          }
+        },
+        "O4": {
+          "at": [
+            164,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector SDA, output 4",
+            "de": "Hebelklemme SDA, Ausgang 4"
+          }
+        }
+      }
+    },
+    "wscl": {
+      "when": [
+        {
+          "dist": "wago",
+          "adc": "nau"
+        },
+        {
+          "dist": "wago",
+          "adc": "hx711",
+          "climate": true
+        },
+        {
+          "dist": "wago",
+          "adc": "hx711",
+          "power": [
+            "unit",
+            "batterypal"
+          ]
+        }
+      ],
+      "name": {
+        "en": "SCL",
+        "de": "SCL"
+      },
+      "sub": {
+        "en": "lever connector",
+        "de": "Hebelklemme"
+      },
+      "image": "parts/lever_connector_5.svg",
+      "px": [
+        185,
+        90
+      ],
+      "widthMm": 18.5,
+      "at": [
+        71,
+        3
+      ],
+      "belowLanes": true,
+      "pins": {
+        "IN": {
+          "at": [
+            20,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector SCL, wire from the display",
+            "de": "Hebelklemme SCL, Ader vom Display"
+          }
+        },
+        "O1": {
+          "at": [
+            56,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector SCL, output 1",
+            "de": "Hebelklemme SCL, Ausgang 1"
+          }
+        },
+        "O2": {
+          "at": [
+            92,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector SCL, output 2",
+            "de": "Hebelklemme SCL, Ausgang 2"
+          }
+        },
+        "O3": {
+          "at": [
+            128,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector SCL, output 3",
+            "de": "Hebelklemme SCL, Ausgang 3"
+          }
+        },
+        "O4": {
+          "at": [
+            164,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector SCL, output 4",
+            "de": "Hebelklemme SCL, Ausgang 4"
+          }
+        }
+      }
+    },
+    "wv33": {
+      "when": [
+        {
+          "dist": "wago",
+          "adc": "hx711",
+          "climate": true
+        },
+        {
+          "dist": "wago",
+          "adc": "hx711",
+          "power": "batterypal"
+        }
+      ],
+      "name": {
+        "en": "3.3 V",
+        "de": "3,3 V"
+      },
+      "sub": {
+        "en": "lever connector",
+        "de": "Hebelklemme"
+      },
+      "image": "parts/lever_connector_5.svg",
+      "px": [
+        185,
+        90
+      ],
+      "widthMm": 18.5,
+      "at": [
+        -62,
+        3
+      ],
+      "belowLanes": true,
+      "pins": {
+        "IN": {
+          "at": [
+            20,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector 3.3 V, wire from the display",
+            "de": "Hebelklemme 3,3 V, Ader vom Display"
+          }
+        },
+        "O1": {
+          "at": [
+            56,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector 3.3 V, output 1",
+            "de": "Hebelklemme 3,3 V, Ausgang 1"
+          }
+        },
+        "O2": {
+          "at": [
+            92,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector 3.3 V, output 2",
+            "de": "Hebelklemme 3,3 V, Ausgang 2"
+          }
+        },
+        "O3": {
+          "at": [
+            128,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector 3.3 V, output 3",
+            "de": "Hebelklemme 3,3 V, Ausgang 3"
+          }
+        },
+        "O4": {
+          "at": [
+            164,
+            0
+          ],
+          "exit": "up",
+          "label": {
+            "en": "Lever connector 3.3 V, output 4",
+            "de": "Hebelklemme 3,3 V, Ausgang 4"
+          }
+        }
+      }
+    },
+    "distpcb": {
+      "when": {
+        "dist": "board"
+      },
+      "name": {
+        "en": "Distribution board",
+        "de": "Verteilerplatine"
+      },
+      "sub": {
+        "en": "stripboard, 4 strips, wires soldered in; mockup",
+        "de": "Streifenraster, 4 Bahnen, Adern eingelötet; Mockup"
+      },
+      "image": "parts/stripboard_dist.svg",
+      "px": [
+        230,
+        120
+      ],
+      "widthMm": 23,
+      "at": [
+        -8.4,
+        3
+      ],
+      "belowLanes": true,
+      "atWhen": [
+        {
+          "when": {
+            "adc": "hx711"
+          },
+          "at": [
+            30,
+            3
+          ]
+        }
+      ],
+      "caption": {
+        "at": [
+          28.4,
+          4.4
+        ],
+        "anchor": "start"
+      },
+      "pins": {
+        "IN_V": {
+          "at": [
+            216.6,
+            21.9
+          ],
+          "exit": "right",
+          "via": [
+            [
+              1.8,
+              0
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, input 5 V",
+            "de": "Verteilerplatine, Eingang 5 V"
+          }
+        },
+        "IN_G": {
+          "at": [
+            216.6,
+            47.3
+          ],
+          "exit": "right",
+          "via": [
+            [
+              2.8,
+              0
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, input GND",
+            "de": "Verteilerplatine, Eingang GND"
+          }
+        },
+        "IN_D": {
+          "at": [
+            216.6,
+            72.7
+          ],
+          "exit": "right",
+          "via": [
+            [
+              3.8,
+              0
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, input SDA",
+            "de": "Verteilerplatine, Eingang SDA"
+          }
+        },
+        "IN_C": {
+          "at": [
+            216.6,
+            98.1
+          ],
+          "exit": "right",
+          "via": [
+            [
+              4.8,
+              0
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, input SCL",
+            "de": "Verteilerplatine, Eingang SCL"
+          }
+        },
+        "R_V": {
+          "at": [
+            13.4,
+            21.9
+          ],
+          "exit": "left",
+          "via": [
+            [
+              -2.8,
+              0
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, reader output 5 V",
+            "de": "Verteilerplatine, Ausgang Reader 5 V"
+          }
+        },
+        "R_G": {
+          "at": [
+            13.4,
+            47.3
+          ],
+          "exit": "left",
+          "via": [
+            [
+              -3.8,
+              0
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, reader output GND",
+            "de": "Verteilerplatine, Ausgang Reader GND"
+          }
+        },
+        "R_D": {
+          "at": [
+            13.4,
+            72.7
+          ],
+          "exit": "left",
+          "via": [
+            [
+              -4.8,
+              0
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, reader output SDA",
+            "de": "Verteilerplatine, Ausgang Reader SDA"
+          }
+        },
+        "R_C": {
+          "at": [
+            13.4,
+            98.1
+          ],
+          "exit": "left",
+          "via": [
+            [
+              -5.8,
+              0
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, reader output SCL",
+            "de": "Verteilerplatine, Ausgang Reader SCL"
+          }
+        },
+        "N_V": {
+          "at": [
+            140.4,
+            21.9
+          ],
+          "exit": "down",
+          "via": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              16.61
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, NAU7802 output 5 V",
+            "de": "Verteilerplatine, Ausgang NAU7802 5 V"
+          }
+        },
+        "N_G": {
+          "at": [
+            140.4,
+            47.3
+          ],
+          "exit": "down",
+          "via": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              12.47
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, NAU7802 output GND",
+            "de": "Verteilerplatine, Ausgang NAU7802 GND"
+          }
+        },
+        "N_D": {
+          "at": [
+            140.4,
+            72.7
+          ],
+          "exit": "down",
+          "via": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              8.33
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, NAU7802 output SDA",
+            "de": "Verteilerplatine, Ausgang NAU7802 SDA"
+          }
+        },
+        "N_C": {
+          "at": [
+            140.4,
+            98.1
+          ],
+          "exit": "down",
+          "via": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4.19
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, NAU7802 output SCL",
+            "de": "Verteilerplatine, Ausgang NAU7802 SCL"
+          }
+        },
+        "S_G": {
+          "at": [
+            140.4,
+            47.3
+          ],
+          "exit": "up",
+          "via": [
+            [
+              0.5,
+              0
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, climate sensor output GND",
+            "de": "Verteilerplatine, Ausgang Klimasensor GND"
+          }
+        },
+        "S_D": {
+          "at": [
+            140.4,
+            72.7
+          ],
+          "exit": "up",
+          "via": [
+            [
+              1.5,
+              0
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, climate sensor output SDA",
+            "de": "Verteilerplatine, Ausgang Klimasensor SDA"
+          }
+        },
+        "S_C": {
+          "at": [
+            140.4,
+            98.1
+          ],
+          "exit": "up",
+          "via": [
+            [
+              2.5,
+              0
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, climate sensor output SCL",
+            "de": "Verteilerplatine, Ausgang Klimasensor SCL"
+          }
+        },
+        "B_D": {
+          "at": [
+            191.2,
+            72.7
+          ],
+          "exit": "up",
+          "via": [
+            [
+              0.5,
+              0
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, battery board output SDA",
+            "de": "Verteilerplatine, Ausgang Akku-Board SDA"
+          }
+        },
+        "B_C": {
+          "at": [
+            191.2,
+            98.1
+          ],
+          "exit": "up",
+          "via": [
+            [
+              1.5,
+              0
+            ]
+          ],
+          "label": {
+            "en": "Distribution board, battery board output SCL",
+            "de": "Verteilerplatine, Ausgang Akku-Board SCL"
+          }
+        }
+      }
+    }
+  },
+  "distribution": {
+    "group": "dist",
+    "source": "wt32",
+    "nets": [
+      "v5",
+      "gnd",
+      "sda",
+      "scl"
+    ],
+    "badge": {
+      "en": "Experimental: inspiration, not the tested main plan",
+      "de": "Experimentell: Anregung, nicht der geprüfte Hauptplan"
+    },
+    "notes": [
+      {
+        "level": "warn",
+        "en": "Experimental, for inspiration only: how other builders share 5 V, GND, SDA and SCL. The tested way is the main plan (Distribution: Off).",
+        "de": "Experimentell, nur als Anregung: So verteilen andere Bauer 5 V, GND, SDA und SCL. Geprüft ist der Hauptplan (Verteilung: Aus)."
+      },
+      {
+        "level": "info",
+        "en": "Only 5 V, GND, SDA and SCL are shared. IRQ, reset/VEN, the 3.3 V from DEBUG pin 2, the load cell and the speaker stay direct wires.",
+        "de": "Geteilt werden nur 5 V, GND, SDA und SCL. IRQ, Reset/VEN, die 3,3 V von DEBUG-Pin 2, Wägezelle und Lautsprecher bleiben direkte Adern."
+      },
+      {
+        "level": "info",
+        "en": "Every dot with a sleeve is a solder splice: twist the wires, solder them and insulate the joint with heat shrink.",
+        "de": "Jeder Punkt mit Schlauch ist eine Lötstelle: Adern verdrillen, verlöten und mit Schrumpfschlauch isolieren."
+      },
+      {
+        "level": "warn",
+        "when": [
+          {
+            "reader": "pn7160"
+          },
+          {
+            "adc": [
+              "hx711",
+              "rs485"
+            ]
+          },
+          {
+            "power": "batterypal"
+          }
+        ],
+        "en": "5 V and 3.3 V never meet: no splice, strip or clamp joins the red 5 V wire (I/O pin 1) with the grey 3.3 V wire (DEBUG pin 2). Before the first power-up, check with a meter that there is no connection between the two.",
+        "de": "5 V und 3,3 V treffen sich nie: Keine Lötstelle, Bahn oder Klemme verbindet die rote 5-V-Ader (I/O-Pin 1) mit der grauen 3,3-V-Ader (DEBUG-Pin 2). Vor dem ersten Einschalten mit dem Messgerät prüfen, dass zwischen beiden kein Durchgang ist."
+      },
+      {
+        "level": "info",
+        "when": {
+          "adc": "hx711"
+        },
+        "en": "The HX711 stays on 3.3 V (DEBUG pin 2) and keeps its GND on DEBUG pin 7, SCK and DT as direct wires. On 5 V its data pin would put 5 V on the ESP32.",
+        "de": "Der HX711 bleibt an 3,3 V (DEBUG-Pin 2) und behält GND an DEBUG-Pin 7, SCK und DT als direkte Adern. An 5 V legte sein Datenpin 5 V an den ESP32."
+      },
+      {
+        "level": "info",
+        "when": {
+          "reader": "pn7160"
+        },
+        "en": "The PN7160 takes only VANT (5 V), GND, SDA and SCL from the distribution. VDD (3.3 V from DEBUG pin 2), VEN and IRQ stay direct wires: 5 V on VDD damages it.",
+        "de": "Der PN7160 nimmt nur VANT (5 V), GND, SDA und SCL aus der Verteilung. VDD (3,3 V von DEBUG-Pin 2), VEN und IRQ bleiben direkte Adern: 5 V an VDD beschädigt ihn."
+      }
+    ],
+    "variants": {
+      "splice": {
+        "notes": [
+          {
+            "level": "info",
+            "en": "One wire per line from the display; where another part joins, a branch is soldered on. Each branch carries what its pin gives: 5 V from I/O pin 1 for the 5 V parts, 3.3 V from DEBUG pin 2 for the 3.3 V parts, each on its own Y.",
+            "de": "Je Leitung eine Ader vom Display; wo ein weiteres Teil dazukommt, wird ein Abzweig angelötet. Jeder Abzweig führt, was sein Pin liefert: 5 V von I/O-Pin 1 für die 5-V-Teile, 3,3 V von DEBUG-Pin 2 für die 3,3-V-Teile, jede Spannung auf ihrem eigenen Y."
+          }
+        ]
+      },
+      "naupads": {
+        "hub": {
+          "v5": "nau.VIN",
+          "gnd": "nau.GND",
+          "sda": "nau.SDA",
+          "scl": "nau.SCL"
+        },
+        "outs": [
+          {
+            "id": "chain",
+            "parts": [
+              "pn532",
+              "pn7160"
+            ],
+            "name": {
+              "en": "{net}: NAU7802 to the reader",
+              "de": "{net}: NAU7802 zum Reader"
+            },
+            "pins": {
+              "v5": "naujoint.VIN",
+              "gnd": "naujoint.GND",
+              "sda": "naujoint.SDA",
+              "scl": "naujoint.SCL"
+            }
+          }
+        ],
+        "notes": [
+          {
+            "level": "info",
+            "en": "In this variant the NAU7802 is soldered, not plugged: the wire from the display goes to its pads instead of a Qwiic cable in its left socket.",
+            "de": "In dieser Variante wird der NAU7802 angelötet statt gesteckt: Die Ader vom Display kommt an seine Pads statt über ein Qwiic-Kabel in seine linke Buchse."
+          },
+          {
+            "level": "info",
+            "en": "The wire from the display and the wire on to the reader share one pad of the NAU7802 each: VIN, GND, SDA and SCL.",
+            "de": "Die Ader vom Display und die Ader weiter zum Reader teilen sich je einen Lötpunkt des NAU7802: VIN, GND, SDA und SCL."
+          },
+          {
+            "level": "info",
+            "en": "The reader's 5 V passes the NAU7802's VIN pad unchanged: VIN is the board's input, the pad only hands it on. Never take power from 3Vo, the output of the NAU7802's regulator.",
+            "de": "Die 5 V für den Reader laufen unverändert über den VIN-Pad des NAU7802: VIN ist der Eingang des Boards, der Pad reicht sie nur weiter. Nie Strom an 3Vo abnehmen, dem Ausgang des Reglers auf dem NAU7802."
+          },
+          {
+            "level": "warn",
+            "en": "The pad order is read from the picture: check it against the labels on your board. Leave 3Vo free.",
+            "de": "Die Reihenfolge der Pads ist aus dem Bild abgelesen: mit der Beschriftung auf deinem Board vergleichen. 3Vo bleibt frei."
+          },
+          {
+            "level": "info",
+            "when": {
+              "climate": true
+            },
+            "en": "The climate sensor stays on the NAU7802's STEMMA QT socket, as in the main plan.",
+            "de": "Der Klimasensor bleibt wie im Hauptplan an der STEMMA-QT-Buchse des NAU7802."
+          },
+          {
+            "level": "info",
+            "when": {
+              "power": [
+                "unit",
+                "batterypal"
+              ]
+            },
+            "en": "The battery board's SDA and SCL branch off the display's wires, as in the main plan.",
+            "de": "SDA und SCL des Akku-Boards zweigen wie im Hauptplan von den Adern des Displays ab."
+          }
+        ],
+        "remap": {
+          "nau.QLV": "nau.VIN",
+          "nau.QLGND": "nau.GND",
+          "nau.QLSDA": "nau.SDA",
+          "nau.QLSCL": "nau.SCL"
+        }
+      },
+      "nauscrew": {
+        "hub": {
+          "v5": "nauterm.VIN_A",
+          "gnd": "nauterm.GND_A",
+          "sda": "nauterm.SDA_A",
+          "scl": "nauterm.SCL_A"
+        },
+        "absorb": [
+          "nau"
+        ],
+        "outs": [
+          {
+            "id": "chain",
+            "parts": [
+              "pn532",
+              "pn7160"
+            ],
+            "name": {
+              "en": "{net}: screw terminal to the reader",
+              "de": "{net}: Schraubklemme zum Reader"
+            },
+            "pins": {
+              "v5": "nauterm.VIN_B",
+              "gnd": "nauterm.GND_B",
+              "sda": "nauterm.SDA_B",
+              "scl": "nauterm.SCL_B"
+            }
+          }
+        ],
+        "notes": [
+          {
+            "level": "info",
+            "en": "A 6-pin screw terminal with 2.54 mm pitch is soldered into the NAU7802's pin row. The wire from the display and the wire to the reader go into the same clamp.",
+            "de": "In die Stiftreihe des NAU7802 wird eine 6-polige Schraubklemme im Raster 2,54 mm gelötet. Die Ader vom Display und die Ader zum Reader kommen in dieselbe Klemme."
+          },
+          {
+            "level": "info",
+            "en": "The reader's 5 V passes the VIN clamp unchanged: VIN is the NAU7802's input, the clamp only hands it on. The 3Vo clamp stays empty: it is the output of the NAU7802's regulator.",
+            "de": "Die 5 V für den Reader laufen unverändert über die VIN-Klemme: VIN ist der Eingang des NAU7802, die Klemme reicht sie nur weiter. Die Klemme 3Vo bleibt leer: Sie ist der Ausgang des Reglers auf dem NAU7802."
+          },
+          {
+            "level": "warn",
+            "en": "The pin order is read from the picture: check it against the labels on your board. Leave 3Vo free.",
+            "de": "Die Reihenfolge der Pins ist aus dem Bild abgelesen: mit der Beschriftung auf deinem Board vergleichen. 3Vo bleibt frei."
+          },
+          {
+            "level": "info",
+            "when": {
+              "climate": true
+            },
+            "en": "The climate sensor stays on the NAU7802's STEMMA QT socket, as in the main plan.",
+            "de": "Der Klimasensor bleibt wie im Hauptplan an der STEMMA-QT-Buchse des NAU7802."
+          },
+          {
+            "level": "info",
+            "when": {
+              "power": [
+                "unit",
+                "batterypal"
+              ]
+            },
+            "en": "The battery board's SDA and SCL branch off the display's wires, as in the main plan.",
+            "de": "SDA und SCL des Akku-Boards zweigen wie im Hauptplan von den Adern des Displays ab."
+          }
+        ]
+      },
+      "viasht": {
+        "hub": {
+          "v5": "sht41.SLV",
+          "gnd": "sht41.SLGND",
+          "sda": "sht41.SLSDA",
+          "scl": "sht41.SLSCL"
+        },
+        "absorb": [
+          "sht41"
+        ],
+        "drop": [
+          "sht41.SLV"
+        ],
+        "testing": [
+          "sht41.SLV"
+        ],
+        "outs": [
+          {
+            "id": "chain",
+            "parts": [
+              "pn532"
+            ],
+            "name": {
+              "en": "{net}: climate sensor to the PN532",
+              "de": "{net}: Klimasensor zum PN532"
+            },
+            "look": {
+              "layer": "qwiic",
+              "colors": {
+                "v5": "#e53935",
+                "gnd": "#212121",
+                "sda": "#1e88e5",
+                "scl": "#fdd835"
+              }
+            },
+            "pins": {
+              "v5": "sht41.SRV",
+              "gnd": "sht41.SRGND",
+              "sda": "sht41.SRSDA",
+              "scl": "sht41.SRSCL"
+            }
+          }
+        ],
+        "notes": [
+          {
+            "level": "info",
+            "en": "The display's four wires reach the climate sensor's first STEMMA QT socket (left in the plan) through a QT cable with open ends: solder the ends to the display's wires and insulate each joint. A QT to male pins cable runs from the second socket (right) to the PN532.",
+            "de": "Die vier Adern vom Display kommen über ein QT-Kabel mit offenen Enden in die erste STEMMA-QT-Buchse des Klimasensors (im Plan links): Enden an die Adern des Displays löten und jede Stelle einzeln isolieren. Von der zweiten Buchse (rechts) führt ein Kabel QT auf Stecker zum PN532."
+          },
+          {
+            "level": "warn",
+            "en": "Here the climate sensor runs on 5 V, not on 3.3 V: the PN532 needs 5 V and takes it through the sensor's sockets, whose V is the board's input VIN. Never hang the PN532 on 3.3 V: DEBUG pin 2 cannot deliver its current. The sensor's pin row stays free, above all 3Vo, the output of its regulator.",
+            "de": "Hier läuft der Klimasensor an 5 V, nicht an 3,3 V: Der PN532 braucht 5 V und bekommt sie durch die Buchsen des Sensors, deren V der Eingang VIN des Boards ist. Den PN532 nie an 3,3 V hängen: DEBUG-Pin 2 liefert seinen Strom nicht. Die Stiftreihe des Sensors bleibt frei, vor allem 3Vo, der Ausgang seines Reglers."
+          },
+          {
+            "level": "warn",
+            "en": "The pin order of the second socket is read from the picture: before the reader goes on it, check with a meter that its V leads to VIN and its GND to GND. The level on the bus with the sensor on 5 V is still to be measured, as with the NAU7802.",
+            "de": "Die Belegung der zweiten Buchse ist aus dem Bild abgelesen: Bevor der Reader daran kommt, mit dem Messgerät prüfen, dass ihr V an VIN und ihr GND an GND führt. Der Pegel auf dem Bus mit dem Sensor an 5 V ist noch zu messen, wie beim NAU7802."
+          },
+          {
+            "level": "info",
+            "en": "Not the shortest way: the reader's wires run to the sensor first and back. RSTPDN and IRQ stay direct wires from the display.",
+            "de": "Nicht der kürzeste Weg: Die Adern zum Reader laufen erst zum Sensor und wieder zurück. RSTPDN und IRQ bleiben direkte Adern vom Display."
+          },
+          {
+            "level": "info",
+            "when": {
+              "power": [
+                "unit",
+                "batterypal"
+              ]
+            },
+            "en": "The battery board's SDA and SCL branch off the display's wires, as in the main plan.",
+            "de": "SDA und SCL des Akku-Boards zweigen wie im Hauptplan von den Adern des Displays ab."
+          }
+        ]
+      },
+      "tap2": {
+        "drop": [
+          "nau.QLV",
+          "nau.QLGND",
+          "sht41.SLGND"
+        ],
+        "add": {
+          "gnd2": [
+            {
+              "pin": "sht41.SLGND"
+            }
+          ]
+        },
+        "extra": [
+          {
+            "id": "v5tap",
+            "layer": "power",
+            "color": "#e53935",
+            "volt": 5,
+            "name": {
+              "en": "5 V (DEBUG 1)",
+              "de": "5 V (DEBUG 1)"
+            },
+            "ends": [
+              {
+                "pin": "wt32.D1"
+              },
+              {
+                "pin": "nau.QLV",
+                "testing": true
+              }
+            ]
+          },
+          {
+            "id": "gndtap",
+            "layer": "power",
+            "color": "#212121",
+            "volt": 0,
+            "name": {
+              "en": "GND (DEBUG 7)",
+              "de": "GND (DEBUG 7)"
+            },
+            "ends": [
+              {
+                "pin": "wt32.D7"
+              },
+              {
+                "pin": "nau.QLGND"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          {
+            "level": "info",
+            "when": {
+              "adc": "nau"
+            },
+            "en": "Second power tap: the NAU7802 takes its power from the DEBUG socket, VIN on DEBUG pin 1 (5 V), GND on DEBUG pin 7. The reader keeps I/O pins 1 and 2 to itself. Only SDA and SCL are still shared, with a splice each.",
+            "de": "Zweiter Versorgungsabgriff: Der NAU7802 holt seinen Strom aus der DEBUG-Buchse, VIN an DEBUG-Pin 1 (5 V), GND an DEBUG-Pin 7. Der Reader hat I/O-Pin 1 und 2 für sich. Geteilt werden nur noch SDA und SCL, mit je einer Lötstelle."
+          },
+          {
+            "level": "info",
+            "when": {
+              "adc": "nau"
+            },
+            "en": "Why the NAU7802 moves and not the reader: the reader draws the most current for its field and keeps the short way to I/O pin 1; the NAU7802, and the climate sensor on its socket, draw little. The 7-pin cable for the DEBUG socket comes with the display.",
+            "de": "Warum der NAU7802 umzieht und nicht der Reader: Der Reader braucht für sein Feld den meisten Strom und behält den kurzen Weg zu I/O-Pin 1; NAU7802 und der Klimasensor an seiner Buchse brauchen wenig. Das 7-polige Kabel für die DEBUG-Buchse liegt dem Display bei."
+          },
+          {
+            "level": "warn",
+            "when": {
+              "adc": "nau"
+            },
+            "en": "DEBUG pin 1 carries the same 5 V as I/O pin 1, so the NAU7802 sees the same voltage as in the main plan. Right beside it, DEBUG pin 2 carries 3.3 V: do not mix the two up. Insulate the unused DEBUG wires one by one.",
+            "de": "DEBUG-Pin 1 führt dieselben 5 V wie I/O-Pin 1, der NAU7802 bekommt also dieselbe Spannung wie im Hauptplan. Direkt daneben führt DEBUG-Pin 2 3,3 V: die beiden nicht verwechseln. Die ungenutzten DEBUG-Adern einzeln isolieren."
+          },
+          {
+            "level": "info",
+            "when": {
+              "adc": "nau"
+            },
+            "en": "Without the RS485 load cell, the J7 socket (5V and GND) would do the same; the plan takes DEBUG because its cable is in the box.",
+            "de": "Ohne RS485-Wägezelle ginge die Buchse J7 (5V und GND) genauso; der Plan nimmt DEBUG, weil dessen Kabel im Karton liegt."
+          },
+          {
+            "level": "info",
+            "when": {
+              "adc": "hx711"
+            },
+            "en": "Second power tap: the climate sensor takes its power from the DEBUG socket together with the HX711, VIN on DEBUG pin 2 (3.3 V) as in the main plan, GND on DEBUG pin 7, shared with the HX711's GND. The reader keeps I/O pins 1 and 2 to itself; only SDA and SCL are still shared.",
+            "de": "Zweiter Versorgungsabgriff: Der Klimasensor holt seinen Strom zusammen mit dem HX711 aus der DEBUG-Buchse, VIN wie im Hauptplan an DEBUG-Pin 2 (3,3 V), GND an DEBUG-Pin 7, zusammen mit dem GND des HX711. Der Reader hat I/O-Pin 1 und 2 für sich; geteilt werden nur noch SDA und SCL."
+          },
+          {
+            "level": "info",
+            "when": {
+              "adc": "hx711"
+            },
+            "en": "No 5 V for the sensor here: soldered next to the HX711 it stays on 3.3 V, so DEBUG pin 1 stays unused and the J7 socket is not needed.",
+            "de": "Keine 5 V für den Sensor: Gelötet neben dem HX711 bleibt er an 3,3 V, DEBUG-Pin 1 bleibt also frei und die Buchse J7 wird nicht gebraucht."
+          }
+        ],
+        "pins": {
+          "wt32.D1": {
+            "avoid": false,
+            "info": {
+              "en": "DEBUG pin 1, 5 V: in this variant the power wire of the NAU7802 (red).",
+              "de": "DEBUG-Pin 1, 5 V: in dieser Variante die Versorgungsader des NAU7802 (rot)."
+            }
+          }
+        }
+      },
+      "wago": {
+        "nets": [
+          "v5",
+          "gnd",
+          "sda",
+          "scl",
+          "v33"
+        ],
+        "hub": {
+          "v5": "wv5.IN",
+          "gnd": "wgnd.IN",
+          "sda": "wsda.IN",
+          "scl": "wscl.IN",
+          "v33": "wv33.IN"
+        },
+        "outs": [
+          {
+            "id": "reader",
+            "parts": [
+              "pn532",
+              "pn7160"
+            ],
+            "name": {
+              "en": "{net}: lever connector to the reader",
+              "de": "{net}: Hebelklemme zum Reader"
+            },
+            "pins": {
+              "v5": "wv5.O1",
+              "gnd": "wgnd.O1",
+              "sda": "wsda.O1",
+              "scl": "wscl.O1"
+            }
+          },
+          {
+            "id": "nau",
+            "parts": [
+              "nau"
+            ],
+            "name": {
+              "en": "{net}: lever connector to the NAU7802",
+              "de": "{net}: Hebelklemme zum NAU7802"
+            },
+            "pins": {
+              "v5": "wv5.O2",
+              "gnd": "wgnd.O2",
+              "sda": "wsda.O2",
+              "scl": "wscl.O2"
+            }
+          },
+          {
+            "id": "climate",
+            "parts": [
+              "sht41"
+            ],
+            "name": {
+              "en": "{net}: lever connector to the climate sensor",
+              "de": "{net}: Hebelklemme zum Klimasensor"
+            },
+            "pins": {
+              "gnd": "wgnd.O2",
+              "sda": "wsda.O2",
+              "scl": "wscl.O2",
+              "v33": "wv33.O2"
+            }
+          },
+          {
+            "id": "hx711",
+            "parts": [
+              "hx711"
+            ],
+            "name": {
+              "en": "{net}: lever connector to the HX711",
+              "de": "{net}: Hebelklemme zum HX711"
+            },
+            "pins": {
+              "v33": "wv33.O1"
+            }
+          },
+          {
+            "id": "battery",
+            "parts": [
+              "unit",
+              "batterypal"
+            ],
+            "name": {
+              "en": "{net}: lever connector to the battery board",
+              "de": "{net}: Hebelklemme zum Akku-Board"
+            },
+            "pins": {
+              "sda": "wsda.O3",
+              "scl": "wscl.O3",
+              "v33": "wv33.O3"
+            }
+          }
+        ],
+        "notes": [
+          {
+            "level": "info",
+            "en": "One lever connector (WAGO 221 or alike) per shared line: the display's wire goes in, one wire per part comes out. Where only two parts share a line, a 3-way connector is enough.",
+            "de": "Je geteilter Leitung eine Hebelklemme (WAGO 221 oder ähnlich): Die Ader vom Display kommt hinein, je Teil geht eine Ader hinaus. Wo nur zwei Teile eine Leitung teilen, reicht eine 3-fach-Klemme."
+          },
+          {
+            "level": "warn",
+            "en": "Two to four connectors take noticeable room in the housing: plan their place before closing it. Label each connector (5 V or 3.3 V, GND, SDA, SCL) so a wire never lands in the wrong one.",
+            "de": "Zwei bis vier Klemmen brauchen merklich Platz im Gehäuse: ihren Platz vor dem Schließen einplanen. Jede Klemme beschriften (5 V oder 3,3 V, GND, SDA, SCL), damit keine Ader in der falschen landet."
+          },
+          {
+            "level": "warn",
+            "when": [
+              {
+                "adc": "hx711",
+                "climate": true
+              },
+              {
+                "adc": "hx711",
+                "power": "batterypal"
+              }
+            ],
+            "en": "The 3.3 V from DEBUG pin 2 gets a connector of its own for the HX711 VCC and the 3.3 V pins next to it. Never put a red 5 V wire into it: 5 V on HX711 VCC puts 5 V on the ESP32.",
+            "de": "Die 3,3 V von DEBUG-Pin 2 bekommen eine eigene Klemme für HX711-VCC und die übrigen 3,3-V-Pins. Nie eine rote 5-V-Ader hineinstecken: 5 V an HX711-VCC legen 5 V an den ESP32."
+          },
+          {
+            "level": "info",
+            "when": {
+              "reader": "pn7160"
+            },
+            "en": "The PN7160's VDD keeps its own wire from DEBUG pin 2 and does not go through a connector.",
+            "de": "VDD des PN7160 behält seine eigene Ader von DEBUG-Pin 2 und läuft nicht durch eine Klemme."
+          },
+          {
+            "level": "info",
+            "en": "Strip each wire to the length printed on the connector, close the lever and check it with a light pull.",
+            "de": "Jede Ader auf die Länge abisolieren, die auf der Klemme steht, Hebel schließen und mit leichtem Zug prüfen."
+          }
+        ]
+      },
+      "board": {
+        "hub": {
+          "v5": "distpcb.IN_V",
+          "gnd": "distpcb.IN_G",
+          "sda": "distpcb.IN_D",
+          "scl": "distpcb.IN_C"
+        },
+        "outs": [
+          {
+            "id": "reader",
+            "parts": [
+              "pn532",
+              "pn7160"
+            ],
+            "name": {
+              "en": "{net}: board to the reader",
+              "de": "{net}: Platine zum Reader"
+            },
+            "pins": {
+              "v5": "distpcb.R_V",
+              "gnd": "distpcb.R_G",
+              "sda": "distpcb.R_D",
+              "scl": "distpcb.R_C"
+            }
+          },
+          {
+            "id": "nau",
+            "parts": [
+              "nau"
+            ],
+            "straight": true,
+            "name": {
+              "en": "{net}: board to the NAU7802",
+              "de": "{net}: Platine zum NAU7802"
+            },
+            "pins": {
+              "v5": "distpcb.N_V",
+              "gnd": "distpcb.N_G",
+              "sda": "distpcb.N_D",
+              "scl": "distpcb.N_C"
+            }
+          },
+          {
+            "id": "climate",
+            "parts": [
+              "sht41"
+            ],
+            "name": {
+              "en": "{net}: board to the climate sensor",
+              "de": "{net}: Platine zum Klimasensor"
+            },
+            "pins": {
+              "gnd": "distpcb.S_G",
+              "sda": "distpcb.S_D",
+              "scl": "distpcb.S_C"
+            }
+          },
+          {
+            "id": "battery",
+            "parts": [
+              "unit",
+              "batterypal"
+            ],
+            "name": {
+              "en": "{net}: board to the battery board",
+              "de": "{net}: Platine zum Akku-Board"
+            },
+            "pins": {
+              "sda": "distpcb.B_D",
+              "scl": "distpcb.B_C"
+            }
+          }
+        ],
+        "notes": [
+          {
+            "level": "info",
+            "en": "A small stripboard: four continuous strips for 5 V, GND, SDA and SCL. The display's wires come in on the right; every part gets its own wires from holes of the same strips, soldered straight in.",
+            "de": "Eine kleine Streifenrasterplatine: vier durchgehende Bahnen für 5 V, GND, SDA und SCL. Rechts kommen die Adern vom Display an; jedes Teil bekommt seine eigenen Adern aus Löchern derselben Bahnen, direkt eingelötet."
+          },
+          {
+            "level": "warn",
+            "en": "Do not cut the strips, and check with a meter that neighbouring strips are not bridged.",
+            "de": "Die Bahnen nicht auftrennen und mit dem Messgerät prüfen, dass benachbarte Bahnen keine Brücke haben."
+          },
+          {
+            "level": "info",
+            "when": [
+              {
+                "reader": "pn7160"
+              },
+              {
+                "adc": "hx711"
+              },
+              {
+                "power": "batterypal"
+              }
+            ],
+            "en": "The board carries no 3.3 V: the grey wire from DEBUG pin 2 stays a direct wire to the 3.3 V pins. A 3.3 V strip beside the 5 V strip would be one solder bridge away from 5 V on a 3.3 V pin, and the PN7160's VDD stays direct anyway.",
+            "de": "Die Platine führt keine 3,3 V: Die graue Ader von DEBUG-Pin 2 bleibt eine direkte Ader zu den 3,3-V-Pins. Eine 3,3-V-Bahn neben der 5-V-Bahn wäre nur eine Lötbrücke von 5 V an einem 3,3-V-Pin entfernt, und VDD des PN7160 bleibt ohnehin direkt."
+          },
+          {
+            "level": "info",
+            "when": {
+              "adc": "hx711",
+              "climate": true
+            },
+            "en": "The climate sensor takes GND, SDA and SCL from the board and its VIN from the 3.3 V wire, as in the main plan.",
+            "de": "Der Klimasensor nimmt GND, SDA und SCL von der Platine und VIN wie im Hauptplan von der 3,3-V-Ader."
+          },
+          {
+            "level": "info",
+            "when": {
+              "adc": "nau"
+            },
+            "en": "The 5 V strip feeds the reader and the NAU7802's VIN with the 5 V of I/O pin 1, as in the main plan. The climate sensor stays on the NAU7802's STEMMA QT socket.",
+            "de": "Die 5-V-Bahn versorgt Reader und VIN des NAU7802 wie im Hauptplan mit den 5 V von I/O-Pin 1. Der Klimasensor bleibt an der STEMMA-QT-Buchse des NAU7802."
+          },
+          {
+            "level": "info",
+            "when": {
+              "power": [
+                "unit",
+                "batterypal"
+              ]
+            },
+            "en": "The battery board only takes SDA and SCL from the board; its power runs through the USB-C plug as in the main plan.",
+            "de": "Das Akku-Board nimmt von der Platine nur SDA und SCL; sein Strom läuft wie im Hauptplan über den USB-C-Stecker."
+          }
+        ]
+      }
+    }
+  }
+}

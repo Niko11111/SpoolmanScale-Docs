@@ -151,7 +151,7 @@
       "notes": [
         { "level": "warn", "en": "Never power the PN532 from the NAU7802's STEMMA QT socket.",
           "de": "Den PN532 nie über die STEMMA-QT-Buchse des NAU7802 versorgen." },
-        { "level": "info", "en": "Soldered build: a Qwiic cable with an open end sits in the left socket, and its open wires go into the harness, so the NAU7802 unplugs. Qwiic colours: black GND, red power, blue SDA, yellow SCL; check them at the plug.",
+        { "level": "info", "when": { "bus": "wires", "dist": ["nodist", "splice", "tap2", "wago", "board"] }, "en": "Soldered build: a Qwiic cable with an open end sits in the left socket, and its open wires go into the harness, so the NAU7802 unplugs. Qwiic colours: black GND, red power, blue SDA, yellow SCL; check them at the plug.",
           "de": "Gelöteter Aufbau: Ein Qwiic-Kabel mit offenem Ende steckt in der linken Buchse, seine offenen Adern kommen in den Kabelbaum, so lässt sich der NAU7802 abziehen. Qwiic-Farben: schwarz GND, rot Strom, blau SDA, gelb SCL; am Stecker nachprüfen." }
       ],
       "pins": {
@@ -240,7 +240,7 @@
       "notes": [
         { "level": "warn", "en": "Being tested: how it is connected is not final yet.",
           "de": "Wird getestet: Der Anschluss ist noch nicht endgültig." },
-        { "level": "info", "en": "With the NAU7802 it hangs on the NAU7802's free STEMMA QT socket (QT to QT cable); with the Qwiic adapter and no NAU7802 on the adapter's right socket; soldered with the HX711 a Qwiic cable with an open end goes into its socket, the open end soldered into the harness at 3.3 V. On a socket it runs on the 5 V of the chain, which works in practice; the level on the bus is still to be measured.",
+        { "level": "info", "when": { "dist": ["nodist", "splice", "tap2", "wago", "board"] }, "en": "With the NAU7802 it hangs on the NAU7802's free STEMMA QT socket (QT to QT cable); with the Qwiic adapter and no NAU7802 on the adapter's right socket; soldered with the HX711 a Qwiic cable with an open end goes into its socket, the open end soldered into the harness at 3.3 V. On a socket it runs on the 5 V of the chain, which works in practice; the level on the bus is still to be measured.",
           "de": "Mit NAU7802 hängt er an dessen freier STEMMA-QT-Buchse (Kabel QT auf QT); mit Qwiic-Adapter ohne NAU7802 an der rechten Buchse des Adapters; gelötet mit HX711 steckt ein Qwiic-Kabel mit offenem Ende in seiner Buchse, das offene Ende wird mit 3,3 V in den Kabelbaum gelötet. An einer Buchse läuft er mit den 5 V der Kette, das läuft in der Praxis; der Pegel auf dem Bus ist noch zu messen." }
       ],
       "pins": {
@@ -248,6 +248,10 @@
         "SLV": { "socket": "SL", "at": [5, 370], "exit": "left", "via": [[-3, 0]], "label": { "en": "SHT41, STEMMA QT socket", "de": "SHT41, STEMMA-QT-Buchse" } },
         "SLSDA": { "socket": "SL", "at": [5, 330], "exit": "left", "via": [[-2, 0]], "label": { "en": "SHT41, STEMMA QT socket", "de": "SHT41, STEMMA-QT-Buchse" } },
         "SLSCL": { "socket": "SL", "at": [5, 290], "exit": "left", "via": [[-1, 0]], "label": { "en": "SHT41, STEMMA QT socket", "de": "SHT41, STEMMA-QT-Buchse" } },
+        "SRSCL": { "socket": "SR", "at": [1024, 290], "exit": "right", "via": [[1, 0]], "label": { "en": "SHT41, second STEMMA QT socket", "de": "SHT41, zweite STEMMA-QT-Buchse" } },
+        "SRSDA": { "socket": "SR", "at": [1024, 330], "exit": "right", "via": [[2, 0]], "label": { "en": "SHT41, second STEMMA QT socket", "de": "SHT41, zweite STEMMA-QT-Buchse" } },
+        "SRV": { "socket": "SR", "at": [1024, 370], "exit": "right", "via": [[3, 0]], "label": { "en": "SHT41, second STEMMA QT socket", "de": "SHT41, zweite STEMMA-QT-Buchse" } },
+        "SRGND": { "socket": "SR", "at": [1024, 410], "exit": "right", "via": [[4, 0]], "label": { "en": "SHT41, second STEMMA QT socket", "de": "SHT41, zweite STEMMA-QT-Buchse" } },
         "SDA": { "at": [311, 106], "exit": "up", "tag": "SDA" },
         "SCL": { "at": [414, 106], "exit": "up", "tag": "SCL" },
         "GND": { "at": [516, 106], "exit": "up", "tag": "GND" },
@@ -266,7 +270,7 @@
       "notes": [
         { "level": "warn", "en": "Being tested: how it is connected is not final yet.",
           "de": "Wird getestet: Der Anschluss ist noch nicht endgültig." },
-        { "level": "info", "en": "With the NAU7802 it hangs on the NAU7802's free STEMMA QT socket (QT to QT cable); with the Qwiic adapter and no NAU7802 on the adapter's right socket; soldered with the HX711 a Qwiic cable with an open end goes into its socket, the open end soldered into the harness at 3.3 V. On a socket it runs on the 5 V of the chain, which works in practice; the level on the bus is still to be measured.",
+        { "level": "info", "when": { "dist": ["nodist", "splice", "tap2", "wago", "board"] }, "en": "With the NAU7802 it hangs on the NAU7802's free STEMMA QT socket (QT to QT cable); with the Qwiic adapter and no NAU7802 on the adapter's right socket; soldered with the HX711 a Qwiic cable with an open end goes into its socket, the open end soldered into the harness at 3.3 V. On a socket it runs on the 5 V of the chain, which works in practice; the level on the bus is still to be measured.",
           "de": "Mit NAU7802 hängt er an dessen freier STEMMA-QT-Buchse (Kabel QT auf QT); mit Qwiic-Adapter ohne NAU7802 an der rechten Buchse des Adapters; gelötet mit HX711 steckt ein Qwiic-Kabel mit offenem Ende in seiner Buchse, das offene Ende wird mit 3,3 V in den Kabelbaum gelötet. An einer Buchse läuft er mit den 5 V der Kette, das läuft in der Praxis; der Pegel auf dem Bus ist noch zu messen." }
       ],
       "pins": {

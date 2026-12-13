@@ -123,6 +123,10 @@ scale → Scale fitted**.
   USB-C cable. Why: [Power & battery](power.md)
 - Thin wire in 6 colours (black, red, yellow, green, orange, violet, about 30 to 40 cm each)
 - Thin heat shrink tubing (1.5 to 3 mm) for every solder joint and for the unused DEBUG wires
+- Only for an experimental distribution from the wiring plan, depending on the
+  variant: WAGO 221 lever connectors (5-way 221-415; where only two parts share
+  a line, 3-way 221-413 is enough), a small piece of stripboard or a 6-pin screw
+  terminal at 2.54 mm pitch
 - Screws, what each one is for is under [Assembly](assembly.md#screws):
 
 | Screw | Count |

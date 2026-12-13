@@ -130,6 +130,10 @@ vorhanden** ausschalten.
   von USB-A auf USB-C. Warum: [Strom & Akku](power.md)
 - Dünne Litze in 6 Farben (schwarz, rot, gelb, grün, orange, violett, je etwa 30 bis 40 cm)
 - Dünner Schrumpfschlauch (1,5 bis 3 mm) für jede Lötstelle und die unbenutzten DEBUG-Adern
+- Nur für eine experimentelle Verteilung aus dem Verkabelungsplan, je nach Variante:
+  WAGO-Hebelklemmen 221 (5-fach 221-415, wo nur zwei Teile eine Leitung teilen
+  reicht 3-fach 221-413), ein kleines Stück Streifenrasterplatine oder eine
+  6-polige Schraubklemme im Raster 2,54 mm
 - Schrauben, wofür welche ist steht unter [Zusammenbau](assembly.md#schrauben):
 
 | Schraube | Anzahl |

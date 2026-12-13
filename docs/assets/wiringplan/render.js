@@ -62,7 +62,7 @@
     const paths = [pathD(lane), ...n.branches.map((b) => pathD(b.path))];
     const stroke = (cls, width, colour) => paths.map((d) =>
       `<path class="${cls}" d="${d}" stroke-width="${width}"${colour ? ` stroke="${esc(colour)}"` : ""}/>`).join("");
-    const dots = n.junctions.map((j) =>
+    const dots = n.junctions.map((j) => (n.net.splice ? spliceMark(j) : "") +
       `<circle class="wp-jn" cx="${j.x}" cy="${j.y}" r="${JUNCTION_MM}" fill="${esc(n.net.color)}"/>`).join("");
     const pins = n.branches.map((b) =>
       `<circle class="wp-pin" cx="${b.at.x}" cy="${b.at.y}" r="${PIN_MM}" fill="${esc(n.net.color)}" data-pin="${esc(b.ref)}"/>`).join("");
@@ -137,7 +137,35 @@
   function worldMarkup(routed, opts) {
     const nets = routed.nets.map(netMarkup).join("");
     return partsMarkup(routed, opts.base, opts.lang) + `<g class="wp-nets">${nets}</g>` +
-      tagsMarkup(routed, opts.lang) + titleBlock(routed, opts.meta);
+      tagsMarkup(routed, opts.lang) + titleBlock(routed, opts.meta) + experimentBadge(routed, opts.lang);
+  }
+
+  /* ---------- experimental distribution variants (distribute.js) ---------- */
+
+  const SPLICE_W_MM = 2.2;
+  const SPLICE_H_MM = 1.6;
+  const BADGE_GAP_MM = 3.2;
+  const BADGE_FONT_MM = 2.2;
+  const BADGE_PAD_MM = 1.4;
+  // Rough width of one character of the badge text, as a share of the font size.
+  const BADGE_CHAR_EM = 0.58;
+
+  // A short heat-shrink sleeve over a junction: there one wire is soldered to the next.
+  function spliceMark(j) {
+    return `<rect class="wp-splice" x="${(j.x - SPLICE_W_MM / 2).toFixed(2)}" y="${(j.y - SPLICE_H_MM / 2).toFixed(2)}"` +
+      ` width="${SPLICE_W_MM}" height="${SPLICE_H_MM}" rx="${SPLICE_H_MM / 2}"/>`;
+  }
+
+  // Under the title block: this build shows an experimental variant, not the main plan.
+  function experimentBadge(routed, lang) {
+    if (!routed.experimental) return "";
+    const label = text(routed.experimental.badge, lang);
+    const x = routed.bounds.x0;
+    const y = routed.bounds.y1 + TITLE_GAP_MM + BADGE_GAP_MM;
+    const w = label.length * BADGE_FONT_MM * BADGE_CHAR_EM + 2 * BADGE_PAD_MM;
+    const h = BADGE_FONT_MM + 2 * BADGE_PAD_MM;
+    return `<g class="wp-badge"><rect x="${x}" y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h}" rx="${h / 2}"/>` +
+      `<text x="${x + BADGE_PAD_MM}" y="${(y + BADGE_PAD_MM + BADGE_FONT_MM * 0.8).toFixed(2)}" font-size="${BADGE_FONT_MM}">${esc(label)}</text></g>`;
   }
 
   root.WiringRender = { worldMarkup, text, esc, titleWidthMm };

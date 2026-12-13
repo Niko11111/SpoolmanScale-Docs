@@ -100,3 +100,11 @@
 .wp-has-sel .wp-net.wp-sel { opacity: 1; }
 .wp-net.wp-sel .wp-wire { stroke-width: 1.1; }
 @media (prefers-reduced-motion: reduce) { .wp-net { transition: none; } }
+
+/* Experimental distribution variants (distribute.js): a group set apart in the menu, heat-shrink
+ * sleeves over splices, and a badge under the title. */
+.wp-group-exp { padding: 6px 10px 8px; border: 1px dashed var(--wp-warn); border-radius: 10px; }
+.wp-group-exp .wp-group-t { color: var(--wp-warn); font-weight: 600; }
+.wp-splice { fill: light-dark(rgba(20, 24, 28, 0.5), rgba(232, 236, 239, 0.45)); stroke: var(--wp-edge); stroke-width: 0.2; }
+.wp-badge rect { fill: light-dark(#fff7e6, #2e2410); stroke: var(--wp-warn); stroke-width: 0.3; stroke-dasharray: 1 0.6; }
+.wp-badge text { fill: var(--wp-warn); font-weight: 700; }

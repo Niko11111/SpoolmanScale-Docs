@@ -94,6 +94,15 @@
       { "shop": "aliexpress", "seller": "debug", "eur": 9, "url": "https://a.aliexpress.com/_Eu5Y0Ug" } ] },
     "screws": { "name": { "en": "Screws, wire, heat shrink", "de": "Schrauben, Litze, Schrumpfschlauch" }, "offers": [
       { "shop": "local", "eur": 5, "label": { "en": "see Other material", "de": "siehe Weiteres Material" },
+        "url": { "en": "#other-material", "de": "#weiteres-material" } } ] },
+    "wago221": { "name": { "en": "Lever connectors WAGO 221, 5-way (221-415)", "de": "Hebelklemmen WAGO 221, 5-fach (221-415)" }, "offers": [
+      { "shop": "local", "eur": 6, "pack": 5, "label": { "en": "see Other material", "de": "siehe Weiteres Material" },
+        "url": { "en": "#other-material", "de": "#weiteres-material" } } ] },
+    "stripboard": { "name": { "en": "Stripboard, a small piece", "de": "Streifenrasterplatine, ein kleines Stück" }, "offers": [
+      { "shop": "local", "eur": 3, "label": { "en": "see Other material", "de": "siehe Weiteres Material" },
+        "url": { "en": "#other-material", "de": "#weiteres-material" } } ] },
+    "screwterm6": { "name": { "en": "Screw terminal, 6-pin, 2.54 mm pitch", "de": "Schraubklemme, 6-polig, Raster 2,54 mm" }, "offers": [
+      { "shop": "local", "eur": 2, "label": { "en": "see Other material", "de": "siehe Weiteres Material" },
         "url": { "en": "#other-material", "de": "#weiteres-material" } } ] }
   },
 
@@ -159,7 +168,7 @@
 
   "cost": [
     { "kind": "range", "parts": ["wt32"], "label": "WT32-SC01 Plus" },
-    { "kind": "build", "fixed": { "reader": "pn532", "bus": "wires" },
+    { "kind": "build", "fixed": { "reader": "pn532", "bus": "wires", "dist": "nodist" },
       "label": { "en": "Reader, ADC, load cell, cables, USB-C", "de": "Reader, AD-Wandler, Wägezelle, Kabel, USB-C" },
       "suffix": { "en": "with the PN532", "de": "mit PN532" } },
     { "kind": "delivered", "label": { "en": "PN7160 from Elechouse instead", "de": "PN7160 von Elechouse stattdessen" } },
@@ -207,6 +216,18 @@
         { "id": "hub", "name": { "en": "Qwiic hub", "de": "Qwiic-Hub" }, "image": "qwiic_hub.png", "parts": ["qwiic_hub"],
           "sub": { "en": "Four or five sockets, nothing soldered to the hub: the display's wires come in on a Qwiic cable with an open end, everything else plugs in.",
                    "de": "Vier oder fünf Buchsen, am Hub wird nichts gelötet: Die Adern vom Display kommen über ein Qwiic-Kabel mit offenem Ende, alles andere wird gesteckt." } }
+      ] },
+    { "id": "dist", "kind": "one", "default": "nodist", "linkDefault": true, "planOnly": true,
+      "title": { "en": "Distribution (experimental)", "de": "Verteilung (experimentell)" },
+      "options": [
+        { "id": "nodist", "name": { "en": "Off", "de": "Aus" }, "parts": [] },
+        { "id": "splice", "name": { "en": "Multi Y cable", "de": "Mehrfach-Y-Kabel" }, "parts": [] },
+        { "id": "tap2", "name": { "en": "Second power tap", "de": "Zweiter Versorgungsabgriff" }, "parts": [] },
+        { "id": "naupads", "name": { "en": "Through the NAU7802", "de": "Über den NAU7802" }, "parts": [] },
+        { "id": "nauscrew", "name": { "en": "Screw terminals on the NAU7802", "de": "Schraubklemmen am NAU7802" }, "parts": ["screwterm6"] },
+        { "id": "viasht", "name": { "en": "Through the climate sensor", "de": "Über den Klimasensor" }, "parts": [] },
+        { "id": "wago", "name": { "en": "Lever connectors (WAGO 221)", "de": "WAGO-Hebelklemmen" }, "parts": ["wago221"] },
+        { "id": "board", "name": { "en": "Distribution board", "de": "Verteilerplatine" }, "parts": ["stripboard"] }
       ] },
     { "id": "usb", "kind": "one", "default": "solder",
       "title": { "en": "USB-C in the case", "de": "USB-C im Gehäuse" },

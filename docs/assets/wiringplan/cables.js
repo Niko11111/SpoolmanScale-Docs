@@ -27,7 +27,9 @@
   }
 
   // { qtToQt, openEnd }: how many cables of each kind this build needs, without spares.
-  function count(data, choice) {
+  // An experimental distribution variant rewires the bus nets first, as it does in the plan.
+  function count(input, picked) {
+    const { data, choice } = root.WiringDistribute ? root.WiringDistribute.apply(input, picked) : { data: input, choice: picked };
     const qtToQt = new Set();
     const openEnd = new Set();
     for (const net of data.nets) {

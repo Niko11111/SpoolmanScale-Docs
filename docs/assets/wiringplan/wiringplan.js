@@ -122,17 +122,22 @@
       return { x0: b.x0 - CAPTION_PAD_MM, y0: b.y0 - CAPTION_PAD_MM, x1: Math.max(b.x1, titleEnd), y1: b.y1 + TITLE_PAD_MM };
     }
 
-    // A group with "when" only applies to some builds, such as charging to the battery builds.
+    // A group with "when" only applies to some builds, such as charging to the battery builds. A
+    // "one" group left with a single option in this build has nothing to choose and stays hidden.
     function shownGroups() {
-      return data.groups.filter((group) => R.matches(group.when, state.choice));
+      return data.groups.filter((group) => R.matches(group.when, state.choice) &&
+        (group.kind !== "one" || shownOptions(group).length > 1));
+    }
+
+    function shownOptions(group) {
+      return group.options.filter((option) => (!option.hidden || isOn(group, option)) && R.matches(option.when, state.choice));
     }
 
     function buildName() {
       const names = [];
       for (const group of shownGroups()) {
         for (const option of group.options) {
-          const on = group.kind === "one" ? state.choice[group.id] === option.id : state.choice[option.id];
-          if (on) names.push(t(option.name));
+          if (!option.quiet && isOn(group, option)) names.push(t(option.name));
         }
       }
       return names.join(" + ");
@@ -168,16 +173,14 @@
     }
 
     function renderBar() {
-      bar.replaceChildren(...shownGroups().map((group) => h("div", { class: "wp-group", role: "group", "aria-label": t(group.title) },
+      bar.replaceChildren(...shownGroups().map((group) => h("div", { class: group.experimental ? "wp-group wp-group-exp" : "wp-group", role: "group", "aria-label": t(group.title) },
         h("span", { class: "wp-group-t" }, t(group.title)),
-        h("div", { class: "wp-seg" }, group.options
-          .filter((option) => !option.hidden || isOn(group, option))
-          .map((option) => optionButton(group, option))))));
+        h("div", { class: "wp-seg" }, shownOptions(group).map((option) => optionButton(group, option))))));
     }
 
     // A "hidden" option (a build still in the works) shows only while a link has chosen it.
     function isOn(group, option) {
-      return group.kind === "one" ? state.choice[group.id] === option.id : !!state.choice[option.id];
+      return group.kind === "one" ? R.activeOption(group, state.choice) === option.id : !!state.choice[option.id];
     }
 
     function optionButton(group, option) {
@@ -231,8 +234,12 @@
     }
 
     function notesList() {
-      const notes = [];
-      for (const placed of state.routed.parts) for (const note of placed.part.notes || []) notes.push(note);
+      const notes = [...((state.routed.experimental || {}).notes || [])];
+      // A part note with "when" shows only where it holds, the distribution variant in effect included.
+      const shown = { ...state.choice, dist: (state.routed.experimental || {}).variant || "nodist" };
+      for (const placed of state.routed.parts) {
+        for (const note of placed.part.notes || []) if (R.matches(note.when, shown)) notes.push(note);
+      }
       for (const n of state.routed.nets) {
         for (const b of n.branches) if (b.end.testing) notes.push({ level: "warn", en: fill(UI.en.testingNote, { pin: endLabel(b) }), de: fill(UI.de.testingNote, { pin: endLabel(b) }) });
       }

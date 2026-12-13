@@ -24,9 +24,11 @@
     return choice;
   }
 
-  // A condition names one value per key, or a list of values of which one must hold.
+  // A condition names one value per key, or a list of values of which one must hold. A list of
+  // conditions holds when one of them does.
   function matches(when, choice) {
     if (!when) return true;
+    if (Array.isArray(when)) return when.some((one) => matches(one, choice));
     return Object.keys(when).every((key) => {
       const have = choice[key] ?? false;
       return Array.isArray(when[key]) ? when[key].includes(have) : have === when[key];
@@ -145,7 +147,8 @@
     return entry ? entry.mm : data.laneStartMm;
   }
 
-  function layout(base, choice) {
+  function layout(input, picked) {
+    const { data: base, choice } = distribute(input, picked);
     const data = { ...base, laneStartMm: laneStartFor(base, choice) };
     const live = liveNets(data, choice);
     const mainEnd = lanesEnd(data, live);
@@ -153,7 +156,21 @@
     const items = live.map((net) => ({ net, ends: activeEnds(net, placed, choice) }));
     const lanes = assignLanes(items, data, mainEnd);
     const nets = items.map(({ net, ends }) => routeNet(net, ends, lanes.get(net.id)));
-    return { parts: Object.values(placed), nets, bounds: boundsOf(placed, nets) };
+    const routed = { parts: Object.values(placed), nets, bounds: boundsOf(placed, nets) };
+    if (base.experimental) routed.experimental = base.experimental;
+    return routed;
+  }
+
+  // The experimental distribution variants live in distribute.js; without it the plan is unchanged.
+  function distribute(data, choice) {
+    return root.WiringDistribute ? root.WiringDistribute.apply(data, choice) : { data, choice };
+  }
+
+  // The option of a "one" group in effect: the chosen one, unless its own "when" rules it out.
+  function activeOption(group, choice) {
+    const id = choice[group.id] ?? group.default;
+    const option = group.options.find((o) => o.id === id);
+    return option && matches(option.when, choice) ? id : group.default;
   }
 
   // The height of every net's lane, in the order inLaneOrder gives.
@@ -253,6 +270,6 @@
   }
 
   root.WiringRoute = {
-    defaultChoice, matches, layout, splitPinRef, pinPoint, overlaps, allChoices,
+    defaultChoice, matches, layout, splitPinRef, pinPoint, overlaps, allChoices, activeOption,
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);
