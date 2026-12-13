@@ -602,7 +602,7 @@
       "ends": [ { "pin": "wt32.IO4" }, { "pin": "qwiic.SCL" }, { "pin": "pn532.SCL", "when": { "bus": "wires" } }, { "pin": "pn7160.SCL" },
                 { "pin": "nau.SCL", "when": { "bus": "wires" } }, { "pin": "sht41.SCL", "when": { "bus": "wires", "adc": ["hx711", "rs485"] } }, { "pin": "unit.SCL", "testing": true },
                 { "pin": "batterypal.SCL", "testing": true } ] },
-    { "id": "v33", "layer": "power", "color": "#9e9e9e", "volt": 3.3, "name": "3,3 V",
+    { "id": "v33", "layer": "power", "color": "#9e9e9e", "volt": 3.3, "name": { "en": "3.3 V", "de": "3,3 V" },
       "note": { "en": "In the 7-pin cable that comes with the display this wire is black.", "de": "Im 7-poligen Kabel des Displays ist diese Ader schwarz." },
       "ends": [ { "pin": "wt32.D2" }, { "pin": "pn7160.VDD" }, { "pin": "hx711.VCC" }, { "pin": "sht41.VIN", "when": { "bus": "wires", "adc": ["hx711", "rs485"] }, "testing": true },
                 { "pin": "batterypal.VIO", "testing": true } ] },

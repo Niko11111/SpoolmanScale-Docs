@@ -1,8 +1,10 @@
 # Wiring
 
 For reference: every pin, plug and colour. The short version with a drawing is
-in the [build guide, step 4](index.md#4-wiring).
+in the [build guide, step 4](index.md#4-wiring). The interactive wiring plan
+for your build is on the [parts list](bom.md#select-your-build), under your choice.
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan on the parts list. Delete later.
 ## Interactive plan { #plan }
 
 Pick your parts on top and the plan redraws itself: every wire starts at the
@@ -41,6 +43,7 @@ untested drafts.*
 
     Never put 5 V on an I2C or data pin: the ESP32-S3 takes 3.6 V at most.
     The [interactive plan](#plan) above draws every build.
+-->
 
 ---
 
@@ -75,6 +78,7 @@ The 8-pin cable fills the socket completely. The 7-pin cable that comes with
 the display goes in **flush to the left**, leaving pin 8 empty. The PN532 and
 the NAU7802 hang **in parallel** on the same four wires.
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan on the parts list. Delete later.
 !!! danger "Careful: these are only example colours"
     They belong to the 8-pin cable in the photos; yours may differ by maker
     and plug. In the display's 7-pin cable pin 7 is brown and pin 8 is
@@ -118,6 +122,7 @@ onwards).
                                     │ A- ── Load cell WHITE │
                                     └──────────────────────┘
     ```
+-->
 
 ---
 
@@ -153,12 +158,14 @@ onwards).
 The NAU7802 is safest soldered to its labelled pads (VIN, GND, SDA, SCL). The
 load cell goes into the screw terminals:
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan on the parts list. Delete later.
 | Wire | Terminal | Function |
 |---|---|---|
 | <span class="wire red">Red</span> | E+ | Excitation + |
 | <span class="wire black">Black</span> | E- | Excitation - |
 | <span class="wire green">Green</span> | A+ | Signal + |
 | <span class="wire white">White</span> | A- | Signal - |
+-->
 
 Twist the wires and lay them without strain. If the scale shows negative
 values, swap A+ and A-.

@@ -41,13 +41,16 @@
 @media (max-width: 860px) { .wp-main { grid-template-columns: minmax(0, 1fr); } }
 
 .wp-stage { position: relative; background: var(--wp-stage); height: clamp(380px, 68vh, 760px); }
-.wp-svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; }
+/* pan-y: one finger scrolls the page past the plan; two fingers reach view.js for pan and zoom. */
+.wp-svg { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; user-select: none; }
 .wp-svg:active { cursor: grabbing; }
 /* Inside the docs, Material styles every svg and list in .md-typeset (height auto, bullets, margins);
  * the plan needs its own box and plain lists. */
 .md-typeset .wp .wp-svg { height: 100%; max-width: none; }
 .md-typeset .wp ul, .md-typeset .wp ol { list-style: none; margin: 0; padding: 0; }
-.md-typeset .wp li { margin: 0; }
+/* [dir] lifts these above Material's "[dir=ltr] .md-typeset ul li" indent. */
+[dir] .md-typeset .wp li { margin: 0; }
+[dir] .md-typeset .wp li.wp-note { margin-bottom: 6px; }
 .wp-zoom { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; }
 .wp-zoom button {
   min-width: 44px; height: 44px; padding: 0 12px; border-radius: 10px; font-size: 18px;

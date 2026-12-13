@@ -1,8 +1,10 @@
 # Verkabelung
 
 Zum Nachschlagen: alle Pins, Stecker und Farben. Die Kurzfassung mit
-Zeichnung steht in der [Bauanleitung, Schritt 4](index.md#4-verkabeln).
+Zeichnung steht in der [Bauanleitung, Schritt 4](index.md#4-verkabeln). Den interaktiven
+Verkabelungsplan für deinen Aufbau findest du in der [Stückliste](bom.md#select-your-build), unter deiner Auswahl.
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan on the parts list. Delete later.
 ## Interaktiver Plan { #plan }
 
 Wähle oben deine Teile, der Plan zeichnet sich neu: Jede Leitung geht vom
@@ -43,6 +45,7 @@ sind ungetestete Entwürfe.*
 
     Nie 5 V an einen I2C- oder Datenpin: Der ESP32-S3 verträgt höchstens 3,6 V.
     Der [interaktive Plan](#plan) oben zeichnet jeden Aufbau.
+-->
 
 ---
 
@@ -76,6 +79,7 @@ Das 8-polige Kabel füllt die Buchse ganz. Das 7-polige, das dem Display
 beiliegt, gehört **bündig links** hinein, dann bleibt Pin 8 leer. PN532 und
 NAU7802 hängen **parallel** an denselben vier Adern.
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan on the parts list. Delete later.
 !!! danger "Achtung, das sind nur Beispielfarben"
     Sie gehören zum 8-poligen Kabel auf den Fotos, deines kann je nach
     Hersteller und Stecker anders aussehen. Im 7-poligen Kabel des Displays
@@ -118,6 +122,7 @@ Pin 5 und 6 nutzt nur der HX711 (SCK und DT, ab Firmware 0.9.0).
                                     │ A- ── Wägezelle WEISS │
                                     └──────────────────────┘
     ```
+-->
 
 ---
 
@@ -153,12 +158,14 @@ Pin 5 und 6 nutzt nur der HX711 (SCK und DT, ab Firmware 0.9.0).
 Die NAU7802 lötest du am sichersten an die beschrifteten Pads (VIN, GND, SDA,
 SCL). Die Wägezelle kommt in die Schraubklemmen:
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan on the parts list. Delete later.
 | Ader | Klemme | Funktion |
 |---|---|---|
 | <span class="wire red">Rot</span> | E+ | Speisung + |
 | <span class="wire black">Schwarz</span> | E- | Speisung - |
 | <span class="wire green">Grün</span> | A+ | Signal + |
 | <span class="wire white">Weiß</span> | A- | Signal - |
+-->
 
 Adern verdrillen und ohne Zug legen. Zeigt die Waage negative Werte, A+ und A-
 tauschen.

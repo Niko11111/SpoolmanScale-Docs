@@ -3,7 +3,8 @@
  * of this build or, after a tap on a wire or pin, everything about that one net.
  *
  * options: data (wiring.json, parsed), base (URL of the folder with parts/), lang ("de" or "en"),
- * choice (optional start choice, same shape as the configurator's), onChoice(choice) (optional).
+ * choice (optional start choice, same shape as the configurator's), onChoice(choice) (optional),
+ * menu (optional; false hides the choice bar when the page chooses for the plan).
  * Needs route.js, render.js and view.js loaded first.
  */
 (function (root) {
@@ -17,14 +18,14 @@
     de: {
       title: "Verkabelung", zoomIn: "Vergrößern", zoomOut: "Verkleinern", fit: "Einpassen", layers: "Ebenen",
       connections: "Deine Verbindungen", careful: "Darauf achten", back: "Alle Verbindungen", testing: "wird geprüft",
-      hint: "Leitung oder Pin antippen für Details. Ziehen verschiebt, Mausrad oder zwei Finger zoomen.",
+      hint: "Leitung oder Pin antippen für Details. Ziehen verschiebt, Strg/Cmd und Mausrad zoomen, am Handy zwei Finger.",
       planTitle: "SpoolmanScale, Verkabelung: {build}",
       testingNote: "{pin}: wird gerade geprüft.", ends: "Anschlüsse", volt: "Spannung",
     },
     en: {
       title: "Wiring", zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit", layers: "Layers",
       connections: "Your connections", careful: "Watch out", back: "All connections", testing: "being checked",
-      hint: "Tap a wire or pin for details. Drag to pan, wheel or two fingers to zoom.",
+      hint: "Tap a wire or pin for details. Drag to pan, Ctrl/Cmd and wheel to zoom, two fingers on a phone.",
       planTitle: "SpoolmanScale wiring: {build}",
       testingNote: "{pin}: being checked.", ends: "Connections", volt: "Voltage",
     },
@@ -44,13 +45,52 @@
     return el;
   }
 
+  // Redraws inside container and gives the focus back to the control that had it (same data-key),
+  // so a keyboard user stays in place when a button rebuilds its panel.
+  function keepFocus(container, redraw) {
+    const active = document.activeElement;
+    const key = active && container.contains(active) ? active.dataset.key : null;
+    redraw();
+    if (!key) return;
+    const again = container.querySelector(`[data-key="${CSS.escape(key)}"]`) || container.querySelector('[data-key="back"]');
+    if (again) again.focus();
+  }
+
+  // Every group takes a value it knows; anything else (a typo, a link from an older plan) falls back
+  // to the default with a warning, instead of quietly drawing a build without that part.
+  function validChoice(data, wanted) {
+    const choice = root.WiringRoute.defaultChoice(data);
+    for (const group of data.groups) {
+      if (group.kind === "many") {
+        for (const option of group.options) if (typeof wanted[option.id] === "boolean") choice[option.id] = wanted[option.id];
+      } else if (group.options.some((option) => option.id === wanted[group.id])) {
+        choice[group.id] = wanted[group.id];
+      } else if (wanted[group.id] !== undefined) {
+        console.warn(`wiring plan: unknown ${group.id} "${wanted[group.id]}", drawing the default`);
+      }
+    }
+    return choice;
+  }
+
+  // Side panel for a pin that must stay free (red ring): its name and why.
+  function pinDetail(data, ref, t, ui, onBack) {
+    const [partId, pinId] = ref.split(".");
+    const part = data.parts[partId];
+    const pin = part.pins[pinId];
+    return [
+      h("button", { type: "button", class: "wp-back", "data-key": "back", on: { click: onBack } }, `← ${ui.back}`),
+      h("h3", { class: "wp-net-t" }, pin.label ? t(pin.label) : `${t(part.name)} ${t(pin.tag)}`),
+      h("p", { class: "wp-note wp-warn" }, t(pin.info)),
+    ];
+  }
+
   function mount(element, options) {
     const R = root.WiringRoute;
     const data = options.data;
     const lang = options.lang === "de" ? "de" : "en";
     const ui = UI[lang];
     const t = (value) => root.WiringRender.text(value, lang);
-    const state = { choice: { ...R.defaultChoice(data), ...(options.choice || {}) }, hidden: new Set(), selected: null, routed: null };
+    const state = { choice: validChoice(data, options.choice || {}), hidden: new Set(), selected: null, pin: null, routed: null, title: "" };
 
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
@@ -61,7 +101,8 @@
     const bar = h("div", { class: "wp-bar" });
     const side = h("aside", { class: "wp-side" });
     const stage = h("div", { class: "wp-stage" }, svg, zoomButtons());
-    const box = h("div", { class: "wp" }, bar, h("div", { class: "wp-main" }, stage, side));
+    // menu: false leaves the choice to the page (the parts list's configurator drives the plan).
+    const box = h("div", { class: "wp" }, options.menu === false ? null : bar, h("div", { class: "wp-main" }, stage, side));
     element.replaceChildren(box);
     const camera = root.WiringView.createCamera(svg, world);
 
@@ -76,7 +117,8 @@
     // The routed bounds cover parts and wires; captions sit outside them, the title block below.
     function fitBounds() {
       const b = state.routed.bounds;
-      return { x0: b.x0 - CAPTION_PAD_MM, y0: b.y0 - CAPTION_PAD_MM, x1: b.x1, y1: b.y1 + TITLE_PAD_MM };
+      const titleEnd = b.x0 + root.WiringRender.titleWidthMm(state.title);
+      return { x0: b.x0 - CAPTION_PAD_MM, y0: b.y0 - CAPTION_PAD_MM, x1: Math.max(b.x1, titleEnd), y1: b.y1 + TITLE_PAD_MM };
     }
 
     // A group with "when" only applies to some builds, such as charging to the battery builds.
@@ -100,6 +142,7 @@
       const meta = {
         title: fill(ui.planTitle, { build: buildName() }),
       };
+      state.title = meta.title;
       world.innerHTML = root.WiringRender.worldMarkup(state.routed, { base: options.base, lang, meta });
       svg.setAttribute("aria-label", meta.title);
       if (!state.routed.nets.some((n) => n.net.id === state.selected)) state.selected = null;
@@ -111,12 +154,14 @@
       for (const el of world.querySelectorAll("[data-layer]")) el.style.display = state.hidden.has(el.dataset.layer) ? "none" : "";
       box.classList.toggle("wp-has-sel", !!state.selected);
       for (const el of world.querySelectorAll(".wp-net")) el.classList.toggle("wp-sel", el.dataset.net === state.selected);
-      renderBar();
-      renderSide();
+      keepFocus(box, () => {
+        renderBar();
+        renderSide();
+      });
     }
 
     function setChoice(change) {
-      state.choice = { ...state.choice, ...change };
+      state.choice = validChoice(data, { ...state.choice, ...change });
       if (options.onChoice) options.onChoice({ ...state.choice });
       draw(true);
     }
@@ -138,16 +183,18 @@
       const one = group.kind === "one";
       const on = isOn(group, option);
       const change = one ? { [group.id]: option.id } : { [option.id]: !on };
-      return h("button", { type: "button", "aria-pressed": String(on), on: { click: () => setChoice(change) } }, t(option.name));
+      return h("button", { type: "button", "aria-pressed": String(on), "data-key": `opt-${option.id}`, on: { click: () => setChoice(change) } }, t(option.name));
     }
 
     function renderSide() {
       const layers = h("div", { class: "wp-layers", role: "group", "aria-label": ui.layers },
         data.layers.map((layer) => h("button", {
-          type: "button", class: "wp-chip", "aria-pressed": String(!state.hidden.has(layer.id)),
+          type: "button", class: "wp-chip", "aria-pressed": String(!state.hidden.has(layer.id)), "data-key": `layer-${layer.id}`,
           on: { click: () => { toggleLayer(layer.id); } },
         }, t(layer.name))));
-      const body = state.selected ? netDetail(state.routed.nets.find((n) => n.net.id === state.selected)) : overview();
+      const pinBack = () => { state.pin = null; applyView(); };
+      const body = state.selected ? netDetail(state.routed.nets.find((n) => n.net.id === state.selected))
+        : state.pin ? pinDetail(data, state.pin, t, ui, pinBack) : overview();
       side.replaceChildren(h("h3", {}, ui.layers), layers, ...body);
     }
 
@@ -174,7 +221,7 @@
 
     function overview() {
       const rows = state.routed.nets.map((n) => h("li", {},
-        h("button", { type: "button", class: "wp-row", on: { click: () => select(n.net.id) } },
+        h("button", { type: "button", class: "wp-row", "data-key": `net-${n.net.id}`, on: { click: () => select(n.net.id) } },
           swatch(n.net),
           h("span", { class: "wp-row-n" }, t(n.net.name)),
           h("span", { class: "wp-row-e" }, endsLine(n)))));
@@ -199,7 +246,7 @@
         b.pin.info ? h("span", { class: "wp-info" }, t(b.pin.info)) : null));
       const volt = n.net.volt !== undefined ? h("p", {}, `${ui.volt}: ${String(n.net.volt).replace(".", lang === "de" ? "," : ".")} V`) : null;
       return [
-        h("button", { type: "button", class: "wp-back", on: { click: () => select(null) } }, `← ${ui.back}`),
+        h("button", { type: "button", class: "wp-back", "data-key": "back", on: { click: () => select(null) } }, `← ${ui.back}`),
         h("h3", { class: "wp-net-t" }, swatch(n.net), t(n.net.name)),
         volt, h("p", { class: "wp-sub-t" }, ui.ends), h("ul", { class: "wp-ends" }, ends),
         n.net.note ? h("p", { class: "wp-note wp-info-n" }, t(n.net.note)) : null,
@@ -208,6 +255,7 @@
 
     function select(id) {
       state.selected = state.selected === id ? null : id;
+      state.pin = null;
       applyView();
     }
 
@@ -223,8 +271,17 @@
     svg.addEventListener("click", (event) => {
       if (camera.wasDrag()) return;
       const id = netAt(event.target);
-      if (id) select(id);
-      else if (state.selected) select(null);
+      if (id) return select(id);
+      const pinEl = event.target.closest("[data-pin]");
+      const [partId, pinId] = pinEl ? pinEl.dataset.pin.split(".") : [];
+      const pin = partId && data.parts[partId].pins[pinId];
+      if (pin && pin.avoid && pin.info) {
+        state.selected = null;
+        state.pin = pinEl.dataset.pin;
+        applyView();
+      } else if (state.selected || state.pin) {
+        select(null);
+      }
     });
 
     draw(true);

@@ -3,8 +3,10 @@
  * Reads parts.json next to this file and draws, into <div id="configurator">,
  * a choice per group (reader, weighing, USB-C, extras, supplies) with a live
  * list and price on the side. "Show my build list" turns it into what you take
- * to the workbench: the order by shop with parcel count, the wiring pin by pin
- * and the build steps that apply.
+ * to the workbench: the order by shop with parcel count, the wiring and the
+ * build steps that apply. The wiring is the interactive plan of
+ * wiringplan/embed.js, which follows this choice (event "ssc:render"); the old
+ * pin rows come back with "wiringRows": true in parts.json.
  *
  * The list view's address carries the choice as ?build=v1.eu.pn532.nau...
  * A query, not a hash: Material rewrites the hash to the section in view while
@@ -23,6 +25,8 @@
   const REGION_KEY = "ss-region";
   const BUILD_PARAM = "build";
   const ANCHOR = "select-your-build";
+  // After every redraw: tells wiringplan/embed.js the choice and where the plan goes.
+  const RENDER_EVENT = "ssc:render";
   // Guards the round-up against float noise such as 4 * 1.17 = 4.680000000000001.
   const ROUND_EPSILON = 1e-9;
 
@@ -50,6 +54,7 @@
       harnessNoDebug: "; the DEBUG socket is probably not needed for this build, being tested",
       harnessEnd: ". GND, SDA and SCL go to every part that has them: join them in the harness.",
       stepLink: "Build guide", local: "local",
+      planTitle: "Your wiring plan", planHint: "Follows your choice above. Tap a wire or pin for details.",
       variant: 'variant "{v}"', pack: "pack of {n}", shipping: "incl. about {price} shipping", billedUsd: "billed in dollars: {price}",
       parcels: (n) => n === 1 ? "1 parcel" : n + " parcels",
       shops: (n) => n === 1 ? "1 shop" : n + " shops",
@@ -79,6 +84,7 @@
       harnessNoDebug: "; die DEBUG-Buchse braucht dieser Aufbau vermutlich nicht, wird geprüft",
       harnessEnd: ". GND, SDA und SCL gehen an jedes Teil, das sie hat: im Kabelbaum zusammenführen.",
       stepLink: "Bauanleitung", local: "vor Ort",
+      planTitle: "Dein Verkabelungsplan", planHint: "Folgt deiner Auswahl oben. Tippe eine Leitung oder einen Pin an, dann siehst du die Details.",
       variant: 'Variante "{v}"', pack: "{n} Stück", shipping: "inkl. ca. {price} Versand", billedUsd: "rechnet in Dollar ab: {price}",
       parcels: (n) => n === 1 ? "1 Paket" : n + " Pakete",
       shops: (n) => n === 1 ? "1 Shop" : n + " Shops",
@@ -94,6 +100,7 @@
   let view = "pick";
   let stale = false;
   let root = null;
+  let planSlot = null;
 
   // ---------- small helpers ----------
 
@@ -226,7 +233,8 @@
       if (group.kind === "one") {
         const hits = group.options.filter((o) => tokens.includes(o.id));
         if (hits.length === 1) choice[group.id] = hits[0].id;
-        else complete = false;
+        // A group added after links were shared ("linkDefault") keeps its default in an older link.
+        else if (!(hits.length === 0 && group.linkDefault)) complete = false;
       } else group.options.forEach((o) => { choice[o.id] = tokens.includes(o.id); });
     });
     if (tokens.includes("eu") || tokens.includes("world")) choice.region = tokens.includes("eu") ? "eu" : "world";
@@ -304,7 +312,7 @@
       option.image ? h("img", { src: ASSETS + "images/parts/" + option.image, alt: "", loading: "lazy" }) : null,
       h("span", { class: "ssc-option-head" },
         h("span", { class: "ssc-option-name" }, t(option.name)),
-        h("span", { class: "ssc-option-price" }, money(sum(parts)))),
+        h("span", { class: "ssc-option-price" }, parts.length ? money(sum(parts)) : "")),
       h("span", { class: "ssc-option-sub" }, t(option.sub)),
       tag);
   }
@@ -364,6 +372,14 @@
         { type: "button", "aria-pressed": String(sel.region === region), "data-key": "region-" + region, onclick: pick(region) }, ui[region])));
   }
 
+  // Where the wiring plan goes in this view; embed.js fills it. Created anew with every redraw.
+  function planSection(withHead) {
+    planSlot = h("div", { class: "ssc-plan-slot" });
+    return h("section", { class: "ssc-plan" },
+      withHead ? [h("h3", {}, ui.planTitle), h("p", { class: "ssc-small" }, ui.planHint)] : null,
+      planSlot);
+  }
+
   function pickView() {
     return [
       stale ? h("div", { class: "ssc-draft", role: "note" }, ui.stale) : null,
@@ -371,6 +387,7 @@
       h("div", { class: "ssc-layout" },
         h("div", { class: "ssc-groups" }, data.groups.map(groupSection)),
         aside()),
+      planSection(true),
     ];
   }
 
@@ -494,7 +511,8 @@
       h("h3", {}, ui.order), h("p", { class: "ssc-small" }, ui.orderNote), euNote(),
       h("div", { class: "ssc-cards" }, shops.map(shopCard)),
       h("h3", {}, ui.wire), h("p", { class: "ssc-small" }, harness),
-      h("div", { class: "ssc-cards" }, groups.map(wiringCard)),
+      // The wiring plan replaces the rows; "wiringRows": true in parts.json shows them again.
+      data.wiringRows ? h("div", { class: "ssc-cards" }, groups.map(wiringCard)) : planSection(false),
       h("h3", {}, ui.build), stepList(),
     ];
   }
@@ -528,6 +546,7 @@
     const again = focused ? root.querySelector('[data-key="' + focused + '"]') : null;
     if (again) again.focus();
     syncLanguageLinks();
+    root.dispatchEvent(new CustomEvent(RENDER_EVENT, { bubbles: true, detail: { choice: Object.assign({}, sel), view: view, slot: planSlot } }));
   }
 
   function start(json) {

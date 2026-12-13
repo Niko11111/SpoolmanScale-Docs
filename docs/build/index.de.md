@@ -100,11 +100,12 @@ Platine. Zwei weitere gehen nur an den PN532.
 - Welche Buchse welches Kabel braucht:
   [Die Stecker am Display](wiring.md#display-connectors).
 
-**Jeder Aufbau als interaktiver Plan:** [Verkabelung, interaktiver Plan](wiring.md#plan).
+**Jeder Aufbau als interaktiver Plan:** [Stückliste, deine Auswahl](bom.md#select-your-build).
 Dort wählst du deine Teile und verfolgst jede Leitung von Pin zu Pin.
 
 Ein Video vom Aufbau kommt bald.
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan on the parts list. Delete later.
 ??? more "Plan: Standardaufbau mit NAU7802 und PN532"
     So ist die Waage in dieser Anleitung gebaut. Rot, Schwarz, Gelb und Grün
     gehen als Y an beide Platinen, Orange und Violett nur an den PN532. Der
@@ -151,6 +152,7 @@ Ein Video vom Aufbau kommt bald.
     beim Neudruck wie beim Umrüsten: [Mit dem PN7160](case.md#pn7160-cover).
 
     *Gilt ab Firmware 0.9.0. Ältere Versionen kennen den PN7160 nicht.*
+-->
 
 ??? more "Fotos: Lötstellen am PN532 und die I/O-Buchse am Display"
     **Farben nur als Anhaltspunkt:** Je nach Hersteller und Stecker sind die

@@ -54,6 +54,8 @@
                  "de": "https://www.digikey.de/en/products/detail/molex/2181120802/14309246" } } ] },
     "qwiic": { "name": { "en": "Qwiic cable QT to QT", "de": "Qwiic-Kabel QT auf QT" }, "offers": [
       { "shop": "aliexpress", "seller": "qwiic", "eur": 2, "pack": 3, "url": "https://de.aliexpress.com/item/1005011904682215.html" } ] },
+    "qwiic_adapter": { "name": { "en": "Qwiic adapter, JST SH to 2.54 mm pins", "de": "Qwiic-Adapter, JST SH auf Stiftleiste 2,54 mm" }, "offers": [
+      { "shop": "aliexpress", "seller": "qwiic_adapter", "eur": 2, "variant": "STJF", "url": "https://de.aliexpress.com/item/1005006917656403.html" } ] },
     "usb_pigtail": { "name": { "en": "USB-C panel mount cable", "de": "USB-C-Einbaukabel" }, "offers": [
       { "shop": "aliexpress", "seller": "usb_pigtail", "eur": 6, "shippingEur": 6, "url": "https://de.aliexpress.com/item/1005003488021890.html" } ] },
     "usb_plug": { "name": { "en": "USB-C plug, open end", "de": "USB-C-Stecker, offenes Ende" }, "offers": [
@@ -105,6 +107,9 @@
     { "images": ["jst_cables.png"], "group": { "en": "Cable", "de": "Kabel" }, "role": "option", "parts": ["qwiic"],
       "text": { "en": "STEMMA QT / Qwiic, JST SH 1.0, 4-pin: QT to QT 100 mm (climate sensor), QT to Dupont (removable NAU7802)",
                 "de": "STEMMA QT / Qwiic, JST SH 1.0, 4-polig: QT auf QT 100 mm (Klimasensor), QT auf Dupont (NAU7802 steckbar)" } },
+    { "images": ["qwiic_adapter.png"], "group": "Qwiic", "role": "option", "parts": ["qwiic_adapter"],
+      "text": { "en": "Qwiic adapter with two sockets: the display's wires are soldered to its pins, reader and NAU7802 plug in. Its pin \"3.3V\" passes on the 5 V it gets",
+                "de": "Qwiic-Adapter mit zwei Buchsen: Die Adern vom Display werden an seine Stifte gelötet, Reader und NAU7802 werden gesteckt. Sein Pin „3.3V“ reicht die 5 V weiter, die er bekommt" } },
     { "images": ["usbc_mount.png"], "group": "USB-C", "role": "pick", "parts": ["usb_pigtail"],
       "text": { "en": "Panel mount cable 90°, 30 cm, full USB-C PD + data, plug and play, no soldering",
                 "de": "Einbaukabel 90°, 30 cm, volles USB-C PD + Daten, Plug-and-Play, ohne Löten" } },
@@ -135,7 +140,7 @@
 
   "cost": [
     { "kind": "range", "parts": ["wt32"], "label": "WT32-SC01 Plus" },
-    { "kind": "build", "fixed": { "reader": "pn532" },
+    { "kind": "build", "fixed": { "reader": "pn532", "bus": "wires" },
       "label": { "en": "Reader, ADC, load cell, cables, USB-C", "de": "Reader, AD-Wandler, Wägezelle, Kabel, USB-C" },
       "suffix": { "en": "with the PN532", "de": "mit PN532" } },
     { "kind": "delivered", "label": { "en": "PN7160 from Elechouse instead", "de": "PN7160 von Elechouse stattdessen" } },
@@ -170,6 +175,17 @@
           "sub": { "en": "Cheapest, same shop as the load cell. Two data wires, soldered.",
                    "de": "Am günstigsten, im selben Shop wie die Wägezelle. Zwei Datenadern, gelötet." } }
       ] },
+    { "id": "bus", "kind": "one", "default": "wires", "linkDefault": true,
+      "title": { "en": "I2C wiring", "de": "I2C-Verkabelung" },
+      "hint": { "en": "pick one", "de": "eins wählen" },
+      "options": [
+        { "id": "wires", "name": { "en": "Soldered", "de": "Gelötet" }, "image": "cable_8p.png", "parts": [],
+          "sub": { "en": "The harness is soldered straight to reader and converter.",
+                   "de": "Der Kabelbaum wird direkt an Reader und Wandler gelötet." } },
+        { "id": "qwiic", "name": { "en": "Qwiic adapter", "de": "Qwiic-Adapter" }, "image": "qwiic_adapter.png", "parts": ["qwiic_adapter", "qwiic"],
+          "sub": { "en": "Solder only to the small adapter; reader and NAU7802 plug in with Qwiic cables.",
+                   "de": "Gelötet wird nur am kleinen Adapter, Reader und NAU7802 werden mit Qwiic-Kabeln gesteckt." } }
+      ] },
     { "id": "usb", "kind": "one", "default": "solder",
       "title": { "en": "USB-C in the case", "de": "USB-C im Gehäuse" },
       "hint": { "en": "pick one", "de": "eins wählen" },
@@ -203,6 +219,7 @@
       ] }
   ],
 
+  "wiringRows": false,
   "debugWhen": [ { "reader": "pn7160" }, { "adc": "hx711" }, { "climate": true } ],
 
   "wiring": [

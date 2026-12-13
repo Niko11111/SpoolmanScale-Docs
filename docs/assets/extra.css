@@ -779,6 +779,8 @@
 .ssc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1em; }
 .ssc-head > :first-child { flex: 1 1 26em; min-width: 0; }
 .ssc-layout { display: flex; flex-wrap: wrap; gap: 1.6em; align-items: flex-start; margin-top: 1em; }
+/* The wiring plan under the choice and in the build list (wiringplan/embed.js). */
+.ssc-plan { margin-top: 1.6em; }
 .ssc-groups { flex: 999 1 26em; min-width: 0; }
 .ssc-aside { flex: 1 1 17em; min-width: 0; }
 .ssc-card { background: var(--ssc-card); border: 1px solid var(--ssc-line); border-radius: 0.6em; padding: 1em; box-sizing: border-box; }
@@ -839,7 +841,7 @@
   html.ssc-list-open .md-path,
   html.ssc-list-open .md-source-file,
   html.ssc-list-open .md-top,
-  .ssc-back, .ssc-actions { display: none !important; }
+  .ssc-back, .ssc-actions, .ssc-plan .wp-zoom { display: none !important; }
   html.ssc-list-open body,
   html.ssc-list-open .md-main,
   html.ssc-list-open .md-container { background: #ffffff !important; color: #0f172a !important; }

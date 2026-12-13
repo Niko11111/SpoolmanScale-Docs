@@ -98,11 +98,12 @@ Two more go to the PN532 only.
 - Which socket takes which cable:
   [the connectors on the display](wiring.md#display-connectors).
 
-**Every build as an interactive plan:** [Wiring, interactive plan](wiring.md#plan).
+**Every build as an interactive plan:** [parts list, your build](bom.md#select-your-build).
 Pick your parts there and follow each wire from pin to pin.
 
 A build video is coming soon.
 
+<!-- Hidden 13.12.2026: duplicates the interactive wiring plan on the parts list. Delete later.
 ??? more "Plan: standard build with NAU7802 and PN532"
     This is how the scale in this guide is built. Red, black, yellow and green
     split into a Y to both boards, orange and violet go to the PN532 only. The
@@ -148,6 +149,7 @@ A build video is coming soon.
     print and for an upgrade alike: [Using the PN7160](case.md#pn7160-cover).
 
     *Firmware 0.9.0 onwards. Older versions do not know the PN7160.*
+-->
 
 ??? more "Photos: solder joints on the PN532 and the I/O socket on the display"
     **Colours are only a guide:** depending on the maker and the plug, your

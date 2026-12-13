@@ -118,12 +118,19 @@
 
   // Below the lowest part's caption, which sits outside the routed bounds.
   const TITLE_GAP_MM = 13;
+  const TITLE_FONT_MM = 3.2;
+  // Average glyph width of the title font as a share of its size, to estimate the title's length.
+  const TITLE_CHAR_EM = 0.56;
+
+  function titleWidthMm(title) {
+    return title.length * TITLE_FONT_MM * TITLE_CHAR_EM;
+  }
 
   // Title block under the plan, so a saved or shared picture says what it shows.
   function titleBlock(routed, meta) {
     const b = routed.bounds;
     const y = b.y1 + TITLE_GAP_MM;
-    return `<g class="wp-title"><text x="${b.x0}" y="${y}" font-size="3.2" class="wp-cap">${esc(meta.title)}</text></g>`;
+    return `<g class="wp-title"><text x="${b.x0}" y="${y}" font-size="${TITLE_FONT_MM}" class="wp-cap">${esc(meta.title)}</text></g>`;
   }
 
   function worldMarkup(routed, opts) {
@@ -132,5 +139,5 @@
       tagsMarkup(routed, opts.lang) + titleBlock(routed, opts.meta);
   }
 
-  root.WiringRender = { worldMarkup, text, esc };
+  root.WiringRender = { worldMarkup, text, esc, titleWidthMm };
 })(typeof globalThis !== "undefined" ? globalThis : this);
