@@ -70,6 +70,7 @@ extra_javascript:
   - assets/wiringplan/cables.js
   - assets/wiringplan/render.js
   - assets/wiringplan/view.js
+  - assets/wiringplan/export.js
   - assets/wiringplan/wiringplan.js
   - assets/wiringplan/embed.js
 

@@ -57,6 +57,23 @@
   border: 1px solid var(--wp-line); background: var(--wp-bg);
 }
 .wp-zoom button:last-child { font-size: 14px; }
+.wp-stale { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--md-typeset-a-color, #10b981); font-size: 14px; }
+.wp-share { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.wp-share button {
+  min-height: 40px; padding: 6px 14px; border-radius: 10px; font-size: 14px;
+  border: 1px solid var(--wp-line); background: transparent;
+}
+/* On paper: the whole drawing in light colours, then the connections and notes below it; the
+ * controls stay on screen. wiringplan.js fits the drawing before printing. */
+@media print {
+  [data-md-color-scheme] .wp { color-scheme: light; }
+  .wp-share, .wp-zoom, .wp-bar, .wp-layers, .wp-hint, .wp-side h3:has(+ .wp-layers) { display: none !important; }
+  .wp-main { grid-template-columns: minmax(0, 1fr); }
+  .wp-stage { height: 165mm; break-inside: avoid; background: #ffffff; }
+  .wp-side { max-height: none; overflow: visible; border: 0; }
+}
+.wp-share button:disabled { cursor: progress; color: var(--wp-soft); }
+.wp-link { width: 100%; font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid var(--wp-line); border-radius: 8px; background: var(--wp-stage); color: var(--wp-ink); }
 
 .wp-side { padding: 12px 16px 16px; border-left: 1px solid var(--wp-line); overflow-y: auto; max-height: clamp(380px, 68vh, 760px); }
 @media (max-width: 860px) { .wp-side { border-left: 0; border-top: 1px solid var(--wp-line); max-height: none; } }

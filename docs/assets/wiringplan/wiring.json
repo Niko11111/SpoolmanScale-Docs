@@ -2,6 +2,8 @@
   "version": 1,
   "asOf": { "en": "December 2026", "de": "Dezember 2026" },
   "firmware": "0.9.3",
+  "linkAliases": {},
+  "linkRetired": [],
   "laneStartMm": 66,
   "laneStartWhen": [ { "when": { "adc": "rs485" }, "mm": 80 }, { "when": { "power": "unit" }, "mm": 96 }, { "when": { "power": "batterypal" }, "mm": 78 } ],
   "lanePitchMm": 3.2,

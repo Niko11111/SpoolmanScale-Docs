@@ -59,18 +59,23 @@ once the scale is built.
 
 ## 3. PN532: switches to I2C
 
+![PN532 from the front, magnified DIP switch: switch 1 up, switch 2 down](../assets/images/pn532_dip_i2c.jpg){ .step-photo width="200" }
+
 On the front of the PN532 sits a small black double switch. Set it to I2C
 **before you solder**: **switch 1 up (ON), switch 2 down**. Push each one
 firmly all the way. Some modules are printed differently; when in doubt, the
 table next to the switch decides, column I2C: SW1 = ON, SW2 = OFF.
-
-![PN532 from the front, magnified DIP switch: switch 1 up, switch 2 down](../assets/images/pn532_dip_i2c.jpg){ width="400" }
 
 This is the most common reason the NFC reader does not work.
 
 ---
 
 ## 4. Wiring
+
+Pick your parts in the **interactive plan**; it draws every wire from pin to
+pin, and saves as a link or an image.
+
+[:material-transit-connection-variant: Open the interactive wiring plan](wiring.md#plan){ .md-button .md-button--primary }
 
 Plug the **8-pin cable** (MX1.25, bought separately) into the I/O socket. Four wires are shared by
 the PN532 and the NAU7802: split each one into a **Y**, one end to each board.
@@ -100,9 +105,6 @@ Two more go to the PN532 only.
   the PN7160 does not work without pin 8.
 - Which socket takes which cable:
   [the connectors on the display](wiring.md#display-connectors).
-
-**Every build as an interactive plan:** [Wiring, interactive plan](wiring.md#plan).
-Pick your parts there and follow each wire from pin to pin.
 
 A build video is coming soon.
 

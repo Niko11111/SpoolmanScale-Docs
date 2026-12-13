@@ -19,8 +19,19 @@
   // The plan's menu tells the configurator; configurator.js listens.
   const CHOOSE_EVENT = "ssc:choose";
   const BUILD_PARAM = "build";
+  // First token of a build link, the same as the parts list's links.
+  const LINK_VERSION = "v1";
+  // Both pages with a plan sit in build/, so the wiring page is a sibling of the parts list.
+  const WIRING_PAGE = "../wiring/";
+  const PLAN_ANCHOR = "#plan";
   // The configurator's USB options, which are also two of the plan's power options.
   const USB_OPTIONS = ["solder", "pigtail"];
+
+  // Shown above a plan opened from a link that names an option the plan no longer has.
+  const STALE_LINK = {
+    de: "Dieser Link stammt von einem älteren Plan. Ein Teil darin gibt es nicht mehr; an seiner Stelle zeigt der Plan den Standard.",
+    en: "This link comes from an older plan. A part in it no longer exists; the plan shows the default in its place.",
+  };
 
   const FAILED = {
     load: {
@@ -114,7 +125,7 @@
     slot.append(linked.host);
     const wanted = planChoice(choice);
     if (!linked.plan) {
-      linked.plan = window.WiringPlan.mount(linked.host, { data, base: BASE, lang: pageLang(), choice: wanted, onChoice: onPlanChoice });
+      linked.plan = window.WiringPlan.mount(linked.host, { data, base: BASE, lang: pageLang(), choice: wanted, onChoice: onPlanChoice, share: share(data) });
     } else {
       const change = changedSince(linked.lastSeen, wanted);
       if (Object.keys(change).length) {
@@ -142,10 +153,22 @@
 
   // A build link from the parts list (?build=v1.eu.pn532.nau...) names option ids; the plan on the
   // wiring page opens with that build. Its "usb" options are the plan's "power" options by id.
-  function choiceFromLink(data) {
+  // A renamed option reaches its new id through linkAliases. A link may also carry ids only the
+  // parts list knows (eu, ...), so an unknown id alone does not make it stale: only a retired one does.
+  function rawLinkTokens() {
     const param = new URLSearchParams(location.search).get(BUILD_PARAM);
-    if (!param) return null;
-    const tokens = param.split(".");
+    return param ? param.split(".") : null;
+  }
+
+  function isStaleLink(data) {
+    const tokens = rawLinkTokens();
+    return !!tokens && tokens.some((tok) => (data.linkRetired || []).includes(tok));
+  }
+
+  function choiceFromLink(data) {
+    const raw = rawLinkTokens();
+    if (!raw) return null;
+    const tokens = raw.map((tok) => (data.linkAliases || {})[tok] || tok);
     const choice = {};
     for (const group of data.groups) {
       for (const option of group.options) {
@@ -156,12 +179,59 @@
     return choice;
   }
 
+  // The plan's choice as link tokens, the reverse of choiceFromLink: one token per option in effect,
+  // groups that do not apply to this build and "quiet" options (distribution off) left out.
+  function linkTokens(data, choice) {
+    const R = window.WiringRoute;
+    const tokens = [LINK_VERSION];
+    for (const group of data.groups.filter((g) => R.matches(g.when, choice))) {
+      for (const option of group.options) {
+        const on = group.kind === "one" ? R.activeOption(group, choice) === option.id : !!choice[option.id];
+        if (on && !option.quiet) tokens.push(option.id);
+      }
+    }
+    return tokens.join(".");
+  }
+
+  // A link that opens the wiring page on exactly this plan, battery and distribution included.
+  function share(data) {
+    return {
+      link: (choice) => {
+        const url = new URL(WIRING_PAGE, location.href);
+        url.search = new URLSearchParams({ [BUILD_PARAM]: linkTokens(data, choice) }).toString();
+        url.hash = PLAN_ANCHOR;
+        return url.href;
+      },
+      fileName: (choice) => "spoolmanscale-wiring-" + linkTokens(data, choice).replace(/\./g, "-") + ".png",
+    };
+  }
+
+  // On the wiring page the address follows the plan's menu, so reloading or copying it keeps the build.
+  function followInAddress(data, choice) {
+    const url = new URL(location.href);
+    url.searchParams.set(BUILD_PARAM, linkTokens(data, choice));
+    history.replaceState(history.state, "", url.href);
+  }
+
+  function mountWithNotice(el, data) {
+    window.WiringPlan.mount(el, {
+      data, base: BASE, lang: pageLang(), choice: choiceFromLink(data) || {},
+      share: share(data), onChoice: (choice) => followInAddress(data, choice),
+    });
+    if (isStaleLink(data)) {
+      const note = document.createElement("p");
+      note.className = "wp-stale";
+      note.textContent = STALE_LINK[pageLang()];
+      el.prepend(note);
+    }
+  }
+
   function mountStandalone() {
     const placeholders = document.querySelectorAll(".wiringplan-embed");
     if (!placeholders.length) return;
     loadData().then(
       (data) => placeholders.forEach((el) => drawInto(el, () =>
-        window.WiringPlan.mount(el, { data, base: BASE, lang: pageLang(), choice: choiceFromLink(data) || {} }))),
+        mountWithNotice(el, data))),
       (err) => placeholders.forEach((el) => showError(el, "load", err)));
   }
 

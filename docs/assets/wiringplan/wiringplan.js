@@ -13,6 +13,8 @@
   const CAPTION_PAD_MM = 12;
   // Room under the title block, so the zoom buttons never cover it.
   const TITLE_PAD_MM = 24;
+  // How long a button shows what it just did, such as "Link copied".
+  const FLASH_MS = 2000;
 
   const UI = {
     de: {
@@ -21,6 +23,8 @@
       hint: "Leitung oder Pin antippen für Details. Rot umrandete Pins bleiben frei. Ziehen verschiebt, Strg/Cmd und Mausrad zoomen, am Handy zwei Finger.",
       planTitle: "SpoolmanScale, Verkabelung: {build}",
       testingNote: "{pin}: wird gerade geprüft.", ends: "Anschlüsse", volt: "Spannung",
+      copyLink: "Link kopieren", copied: "Link kopiert", linkHere: "Link zu diesem Plan:",
+      saveImage: "Als Bild speichern", saving: "Bild wird erstellt", imageFailed: "Bild fehlgeschlagen",
     },
     en: {
       title: "Wiring", zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit", layers: "Layers",
@@ -28,6 +32,8 @@
       hint: "Tap a wire or pin for details. Pins ringed in red stay free. Drag to pan, Ctrl/Cmd and wheel to zoom, two fingers on a phone.",
       planTitle: "SpoolmanScale wiring: {build}",
       testingNote: "{pin}: being checked.", ends: "Connections", volt: "Voltage",
+      copyLink: "Copy link", copied: "Link copied", linkHere: "Link to this plan:",
+      saveImage: "Save as image", saving: "Making the image", imageFailed: "Image failed",
     },
   };
 
@@ -91,7 +97,7 @@
     const lang = options.lang === "de" ? "de" : "en";
     const ui = UI[lang];
     const t = (value) => root.WiringRender.text(value, lang);
-    const state = { choice: validChoice(data, options.choice || {}), hidden: new Set(), selected: null, pin: null, routed: null, title: "" };
+    const state = { choice: validChoice(data, options.choice || {}), hidden: new Set(), selected: null, pin: null, routed: null, title: "", link: null };
 
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
@@ -102,6 +108,8 @@
     const bar = h("div", { class: "wp-bar" });
     const side = h("aside", { class: "wp-side" });
     const stage = h("div", { class: "wp-stage" }, svg, zoomButtons());
+    // Built once and kept at the top of the side panel, so a redraw never replaces a button mid-action.
+    const shareRow = shareButtons();
     // menu: false leaves the choice to the page (the parts list's configurator drives the plan).
     const box = h("div", { class: "wp" }, options.menu === false ? null : bar, h("div", { class: "wp-main" }, stage, side));
     element.replaceChildren(box);
@@ -113,6 +121,48 @@
         button(ui.zoomIn, "+", () => camera.zoomIn()),
         button(ui.zoomOut, "−", () => camera.zoomOut()),
         button(ui.fit, ui.fit, () => camera.fit(fitBounds())));
+    }
+
+    // options.share: { link(choice), fileName(choice) } from the page; without it no share buttons.
+    function shareButtons() {
+      if (!options.share) return null;
+      const button = (text, fn) => h("button", { type: "button", on: { click: (event) => fn(event.currentTarget) } }, text);
+      return h("div", { class: "wp-share" }, button(ui.copyLink, copyLink), button(ui.saveImage, saveImage));
+    }
+
+    function flash(button, text) {
+      const before = button.dataset.label || button.textContent;
+      button.dataset.label = before;
+      button.textContent = text;
+      setTimeout(() => { button.textContent = before; }, FLASH_MS);
+    }
+
+    // Without clipboard access (an http page, a refusal) the link shows in the side panel to copy by hand.
+    function copyLink(button) {
+      const url = options.share.link(state.choice);
+      const shown = () => { state.link = url; state.selected = null; state.pin = null; applyView(); };
+      if (!navigator.clipboard) return shown();
+      navigator.clipboard.writeText(url).then(() => flash(button, ui.copied), (err) => {
+        console.error("wiring plan: copying the link failed", err);
+        shown();
+      });
+    }
+
+    function saveImage(button) {
+      if (state.selected || state.pin) select(null);
+      button.disabled = true;
+      button.textContent = ui.saving;
+      const background = getComputedStyle(stage).backgroundColor;
+      root.WiringExport.savePng(world, fitBounds(), background, options.share.fileName(state.choice))
+        .catch((err) => {
+          console.error("wiring plan: saving the image failed", err);
+          return ui.imageFailed;
+        })
+        .then((failed) => {
+          button.disabled = false;
+          button.textContent = ui.saveImage;
+          if (failed) flash(button, failed);
+        });
     }
 
     // The routed bounds cover parts and wires; captions sit outside them, the title block below.
@@ -168,6 +218,7 @@
 
     function setChoice(change) {
       state.choice = validChoice(data, { ...state.choice, ...change });
+      state.link = null;
       if (options.onChoice) options.onChoice({ ...state.choice });
       draw(true);
     }
@@ -199,7 +250,8 @@
       const pinBack = () => { state.pin = null; applyView(); };
       const body = state.selected ? netDetail(state.routed.nets.find((n) => n.net.id === state.selected))
         : state.pin ? pinDetail(data, state.pin, t, ui, pinBack) : overview();
-      side.replaceChildren(h("h3", {}, ui.layers), layers, ...body);
+      const link = state.link ? [h("h3", {}, ui.linkHere), h("input", { class: "wp-link", readonly: "", value: state.link })] : [];
+      side.replaceChildren(...(shareRow ? [shareRow] : []), ...link, h("h3", {}, ui.layers), layers, ...body);
     }
 
     function toggleLayer(id) {
@@ -290,6 +342,21 @@
       } else if (state.selected || state.pin) {
         select(null);
       }
+    });
+
+    // Printing shows the whole build: the paper has another size than the screen, so the drawing gets
+    // a viewBox on its bounds instead of the camera's pixel transform, and gets it back afterwards.
+    let screenTransform = null;
+    window.addEventListener("beforeprint", () => {
+      if (state.selected || state.pin) select(null);
+      const b = fitBounds();
+      screenTransform = world.getAttribute("transform");
+      world.removeAttribute("transform");
+      svg.setAttribute("viewBox", `${b.x0} ${b.y0} ${b.x1 - b.x0} ${b.y1 - b.y0}`);
+    });
+    window.addEventListener("afterprint", () => {
+      svg.removeAttribute("viewBox");
+      if (screenTransform) world.setAttribute("transform", screenTransform);
     });
 
     draw(true);

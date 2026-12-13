@@ -60,19 +60,24 @@ Einrichtung kommt in Schritt 8, wenn die Waage fertig gebaut ist.
 
 ## 3. PN532: Schalter auf I2C
 
+![PN532 von vorne, Lupe auf dem DIP-Schalter: Schalter 1 nach oben, Schalter 2 nach unten](../assets/images/pn532_dip_i2c.jpg){ .step-photo width="200" }
+
 Auf der Vorderseite des PN532 sitzt ein kleiner schwarzer Doppelschalter. Stell
 ihn **vor dem Löten** auf I2C: **Schalter 1 nach oben (ON), Schalter 2 nach
 unten**. Schieb jeden kräftig bis zum Anschlag. Manche Module sind anders
 bedruckt; im Zweifel gilt die Tabelle neben dem Schalter, Spalte I2C:
 SW1 = ON, SW2 = OFF.
 
-![PN532 von vorne, Lupe auf dem DIP-Schalter: Schalter 1 nach oben, Schalter 2 nach unten](../assets/images/pn532_dip_i2c.jpg){ width="400" }
-
 Das ist der häufigste Grund, warum der NFC-Leser nicht geht.
 
 ---
 
 ## 4. Verkabeln
+
+Wähl im **interaktiven Plan** deine Teile; er zeichnet jede Leitung von Pin zu
+Pin, als Link oder Bild zum Speichern.
+
+[:material-transit-connection-variant: Interaktiven Verkabelungsplan öffnen](wiring.md#plan){ .md-button .md-button--primary }
 
 Steck das **8-polige Kabel** (MX1.25, extra gekauft) in die I/O-Buchse. Vier Adern teilen
 sich PN532 und NAU7802: Jede wird zu einem **Y** aufgeteilt, ein Ende zu jeder
@@ -102,9 +107,6 @@ Platine. Zwei weitere gehen nur an den PN532.
   der PN7160 geht ohne Pin 8 nicht.
 - Welche Buchse welches Kabel braucht:
   [Die Stecker am Display](wiring.md#display-connectors).
-
-**Jeder Aufbau als interaktiver Plan:** [Verkabelung, interaktiver Plan](wiring.md#plan).
-Dort wählst du deine Teile und verfolgst jede Leitung von Pin zu Pin.
 
 Ein Video vom Aufbau kommt bald.
 

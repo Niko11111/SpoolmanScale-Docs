@@ -917,3 +917,9 @@
     background: var(--ssc-card); border-radius: .4em; box-shadow: 0 8px 28px rgba(0,0,0,.35);
   }
 }
+
+/* A small photo beside a build step's text (build/index.md, step 3); on a phone the text beside
+   it would be too narrow, so it sits above the text there. A rule between steps clears it. */
+.md-typeset .step-photo { float: right; margin: 0 0 1em 1.5em; border-radius: 6px; }
+@media (max-width: 600px) { .md-typeset .step-photo { float: none; display: block; margin: 0 0 1em; } }
+.md-typeset hr { clear: both; }
