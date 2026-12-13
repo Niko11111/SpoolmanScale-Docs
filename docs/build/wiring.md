@@ -3,6 +3,17 @@
 For reference: every pin, plug and colour. The short version with a drawing is
 in the [build guide, step 4](index.md#4-wiring).
 
+## Interactive plan { #plan }
+
+Pick your parts on top and the plan redraws itself: every wire starts at the
+real pin. Tap a wire or pin for its connections and what to watch out for.
+Drag to pan, scroll or pinch to zoom.
+
+<div class="wiringplan-embed">Loading the wiring plan…</div>
+
+*Part pictures are temporary; our own photos follow. The battery builds are
+untested drafts.*
+
 !!! warning "Being updated, December 2026"
     The [parts list](bom.md) has changed (PN7160, HX711, climate sensor, speaker),
     and we are running a few tests on the supply voltages. The tables further down
@@ -19,17 +30,17 @@ in the [build guide, step 4](index.md#4-wiring).
     | PN7160 | VANT | VDD | :material-check: | :material-check: | VEN (I/O 7), IRQ (I/O 8) |
     | NAU7802 | VIN for now, see below; being checked | | :material-check: | :material-check: | |
     | HX711 | | VCC | :material-check: | | SCK (I/O 5), DT (I/O 6) |
-    | SHT41, climate | | VIN | :material-check: | :material-check: | |
+    | SHT41, climate | V via Qwiic behind the NAU7802 | VIN with the HX711 | :material-check: | :material-check: | |
     | Speaker | | | | | own SPK socket, 2-pin |
 
     The climate sensor boards have two Qwiic sockets and through-hole solder
-    pads. Solder the sensor on directly, or plug it in series behind the NAU7802
-    with a Qwiic cable (QT to QT). In series only once the NAU7802 runs at 3.3 V:
-    its Qwiic socket carries the NAU7802's VIN, which is 5 V in the tables below.
-    That is one of the tests.
+    pads. With the NAU7802 the sensor plugs into the NAU7802's free Qwiic socket
+    (QT to QT cable) and runs on the 5 V of the chain; that works in practice, the
+    level on the bus is still being measured. With the HX711 it is soldered on and
+    takes 3.3 V from DEBUG 2. The [interactive plan](#plan) shows each build.
 
     Never put 5 V on an I2C or data pin: the ESP32-S3 takes 3.6 V at most.
-    Drawings for every build follow after the tests.
+    The [interactive plan](#plan) above draws every build.
 
 ---
 

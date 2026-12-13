@@ -1,0 +1,711 @@
+{
+  "version": 1,
+  "asOf": { "en": "December 2026", "de": "Dezember 2026" },
+  "firmware": "0.9.3",
+  "laneStartMm": 66,
+  "laneStartWhen": [ { "when": { "adc": "rs485" }, "mm": 80 }, { "when": { "power": "unit" }, "mm": 96 }, { "when": { "power": "batterypal" }, "mm": 78 } ],
+  "lanePitchMm": 3.2,
+
+  "groups": [
+    { "id": "reader", "kind": "one", "default": "pn532",
+      "title": { "en": "NFC reader", "de": "NFC-Reader" },
+      "options": [ { "id": "pn532", "name": "PN532" }, { "id": "pn7160", "name": "PN7160" } ] },
+    { "id": "adc", "kind": "one", "default": "nau",
+      "title": { "en": "Weighing", "de": "Wiegen" },
+      "options": [ { "id": "nau", "name": "NAU7802" }, { "id": "hx711", "name": "HX711" },
+                   { "id": "rs485", "name": { "en": "RS485 load cell", "de": "RS485-Wägezelle" }, "hidden": true } ] },
+    { "id": "bus", "kind": "one", "default": "wires",
+      "title": { "en": "I2C wiring", "de": "I2C-Verkabelung" },
+      "options": [ { "id": "wires", "name": { "en": "Soldered", "de": "Gelötet" } },
+                   { "id": "qwiic", "name": { "en": "Qwiic adapter", "de": "Qwiic-Adapter" } } ] },
+    { "id": "power", "kind": "one", "default": "pigtail", "when": { "adc": ["nau", "hx711"] },
+      "title": { "en": "Power", "de": "Stromversorgung" },
+      "options": [ { "id": "pigtail", "name": { "en": "USB-C panel cable", "de": "USB-C-Einbaukabel" } },
+                   { "id": "solder", "name": { "en": "USB-C plug + socket", "de": "USB-C-Stecker + Buchse" } },
+                   { "id": "unit", "name": { "en": "UNIT LiPo (untested)", "de": "UNIT LiPo (ungetestet)" } },
+                   { "id": "batterypal", "name": { "en": "Battery Pal (untested)", "de": "Battery Pal (ungetestet)" } } ] },
+    { "id": "charge", "kind": "one", "default": "usb", "when": { "power": ["unit", "batterypal"], "adc": ["nau", "hx711"] },
+      "title": { "en": "Charging", "de": "Laden" },
+      "options": [ { "id": "usb", "name": { "en": "USB-C on the battery board", "de": "USB-C am Akku-Board" } },
+                   { "id": "pogo", "name": { "en": "Pogo pins / magnet", "de": "Pogo-Pins / Magnet" } } ] },
+    { "id": "extras", "kind": "many",
+      "title": { "en": "Extras", "de": "Extras" },
+      "options": [
+        { "id": "speaker", "name": { "en": "Speaker", "de": "Lautsprecher" }, "default": true },
+        { "id": "climate", "name": { "en": "Climate sensor", "de": "Klimasensor" } } ] }
+  ],
+
+  "layers": [
+    { "id": "power", "name": { "en": "Power", "de": "Strom" } },
+    { "id": "i2c", "name": { "en": "I2C bus", "de": "I2C-Bus" } },
+    { "id": "ctrl", "name": { "en": "Control lines", "de": "Steuerleitungen" } },
+    { "id": "cell", "name": { "en": "Load cell", "de": "Wägezelle" } },
+    { "id": "sound", "name": { "en": "Speaker", "de": "Lautsprecher" } },
+    { "id": "qwiic", "name": { "en": "Qwiic cables", "de": "Qwiic-Kabel" } },
+    { "id": "battery", "name": { "en": "Battery", "de": "Akku" } },
+    { "id": "labels", "name": { "en": "Pin names", "de": "Pin-Namen" } }
+  ],
+
+  "parts": {
+    "wt32": {
+      "name": "WT32-SC01 Plus",
+      "sub": { "en": "back, display facing down", "de": "Rückseite, Display zeigt nach unten" },
+      "image": "parts/wt32.webp", "px": [1017, 660], "widthMm": 95, "at": [0, 0],
+      "tagMm": 1.2,
+      "caption": { "at": [47.5, -7] },
+      "notes": [
+        { "level": "info", "en": "All three sockets are MX1.25 (Molex PicoBlade). JST GH has the same pitch but does not fit.",
+          "de": "Alle drei Buchsen sind MX1.25 (Molex PicoBlade). JST GH hat dasselbe Raster, passt aber nicht." },
+        { "level": "warn", "en": "Insulate every unused DEBUG wire one by one: pin 1 carries 5 V.",
+          "de": "Jede ungenutzte DEBUG-Ader einzeln isolieren: Pin 1 führt 5 V." }
+      ],
+      "pins": {
+        "IO1": { "label": "I/O 1", "at": [209.5, 545], "exit": "down", "tag": { "en": "I/O 1 (+5V)", "de": "I/O 1 (+5V)" }, "info": { "en": "I/O pin 1, 5 V", "de": "I/O-Pin 1, 5 V" } },
+        "IO2": { "label": "I/O 2", "at": [223, 545], "exit": "down", "tag": { "en": "I/O 2 (GND)", "de": "I/O 2 (GND)" }, "info": { "en": "I/O pin 2, GND", "de": "I/O-Pin 2, GND" } },
+        "IO3": { "label": "I/O 3", "at": [236.5, 545], "exit": "down", "tag": "3", "info": { "en": "I/O pin 3, GPIO10 (SDA)", "de": "I/O-Pin 3, GPIO10 (SDA)" } },
+        "IO4": { "label": "I/O 4", "at": [250, 545], "exit": "down", "tag": "4", "info": { "en": "I/O pin 4, GPIO11 (SCL)", "de": "I/O-Pin 4, GPIO11 (SCL)" } },
+        "IO5": { "label": "I/O 5", "at": [263, 545], "exit": "down", "tag": "5", "info": { "en": "I/O pin 5, GPIO12", "de": "I/O-Pin 5, GPIO12" } },
+        "IO6": { "label": "I/O 6", "at": [277, 545], "exit": "down", "tag": "6", "info": { "en": "I/O pin 6, GPIO13", "de": "I/O-Pin 6, GPIO13" } },
+        "IO7": { "label": "I/O 7", "at": [290, 545], "exit": "down", "tag": "7", "info": { "en": "I/O pin 7, GPIO14 (reset)", "de": "I/O-Pin 7, GPIO14 (Reset)" } },
+        "IO8": { "label": "I/O 8", "at": [303, 545], "exit": "down", "tag": "8", "info": { "en": "I/O pin 8, GPIO21 (IRQ)", "de": "I/O-Pin 8, GPIO21 (IRQ)" } },
+        "D1": { "label": "DEBUG 1", "at": [390, 545], "exit": "down", "tag": { "en": "DEBUG 1 (+5V)", "de": "DEBUG 1 (+5V)" }, "avoid": true, "info": { "en": "DEBUG pin 1, 5 V: insulate", "de": "DEBUG-Pin 1, 5 V: isolieren" } },
+        "D2": { "label": "DEBUG 2", "at": [403.75, 545], "exit": "down", "tag": { "en": "DEBUG 2 (+3.3V)", "de": "DEBUG 2 (+3,3V)" }, "info": { "en": "DEBUG pin 2, 3.3 V (black wire in the display's cable)", "de": "DEBUG-Pin 2, 3,3 V (schwarze Ader im Displaykabel)" } },
+        "D3": { "label": "DEBUG 3", "at": [417.5, 545], "exit": "down", "tag": { "en": "DEBUG 3 (TXD)", "de": "DEBUG 3 (TXD)" }, "avoid": true, "info": { "en": "DEBUG pin 3: insulate", "de": "DEBUG-Pin 3: isolieren" } },
+        "D4": { "label": "DEBUG 4", "at": [430.75, 545], "exit": "down", "tag": { "en": "DEBUG 4 (RXD)", "de": "DEBUG 4 (RXD)" }, "avoid": true, "info": { "en": "DEBUG pin 4: insulate", "de": "DEBUG-Pin 4: isolieren" } },
+        "D5": { "label": "DEBUG 5", "at": [444.25, 545], "exit": "down", "tag": { "en": "DEBUG 5 (EN)", "de": "DEBUG 5 (EN)" }, "avoid": true, "info": { "en": "DEBUG pin 5: insulate", "de": "DEBUG-Pin 5: isolieren" } },
+        "D6": { "label": "DEBUG 6", "at": [457.5, 545], "exit": "down", "tag": { "en": "DEBUG 6 (BOOT)", "de": "DEBUG 6 (BOOT)" }, "avoid": true, "info": { "en": "DEBUG pin 6: insulate", "de": "DEBUG-Pin 6: isolieren" } },
+        "D7": { "label": "DEBUG 7", "at": [470.5, 545], "exit": "down", "tag": { "en": "DEBUG 7 (GND)", "de": "DEBUG 7 (GND)" }, "info": { "en": "DEBUG pin 7, GND (brown wire in the display's cable)", "de": "DEBUG-Pin 7, GND (braune Ader im Displaykabel)" } },
+        "SPK1": { "label": "SPK +", "at": [558, 545], "exit": "down", "tag": "+", "info": { "en": "SPK socket", "de": "SPK-Buchse" } },
+        "SPK2": { "label": "SPK -", "at": [571.25, 545], "exit": "down", "tag": "-", "info": { "en": "SPK socket", "de": "SPK-Buchse" } },
+        "J7_5V": { "via": [[34.75, 0], [34.75, 30]], "label": "RS485 5V", "at": [790, 262], "exit": "right", "tag": "5V", "info": { "en": "RS485 socket J7, pin 4: +5 V", "de": "RS485-Buchse J7, Pin 4: +5 V" } },
+        "J7_GND": { "via": [[33.5, 0], [33.5, 30]], "label": "RS485 GND", "at": [790, 275.4], "exit": "right", "tag": "GND", "info": { "en": "RS485 socket J7, pin 3", "de": "RS485-Buchse J7, Pin 3" } },
+        "J7_B": { "via": [[32.25, 0], [32.25, 30]], "label": "RS485 B", "at": [790, 288.8], "exit": "right", "tag": "B", "info": { "en": "RS485 socket J7, pin 2", "de": "RS485-Buchse J7, Pin 2" } },
+        "J7_A": { "via": [[31, 0], [31, 30]], "label": "RS485 A", "at": [790, 302.2], "exit": "right", "tag": "A", "info": { "en": "RS485 socket J7, pin 1", "de": "RS485-Buchse J7, Pin 1" } }
+      }
+    },
+
+    "pn532": {
+      "when": { "reader": "pn532" },
+      "name": "PN532 V3",
+      "sub": { "en": "front; you solder from the back", "de": "Vorderseite; gelötet wird von hinten" },
+      "image": "parts/pn532.webp", "px": [464, 466], "widthMm": 42.5, "at": [-52, 4],
+      "caption": { "at": [0, -11], "anchor": "start" },
+      "notes": [
+        { "level": "warn", "en": "Switches to I2C before you solder: switch 1 up (ON), switch 2 down.",
+          "de": "Schalter vor dem Löten auf I2C: Schalter 1 oben (ON), Schalter 2 unten." },
+        { "level": "info", "en": "On the back, SDA is printed TXD and SCL RXD. RSTPDN is the last pin of the labelled 10-pin row there.",
+          "de": "Auf der Rückseite heißt SDA TXD und SCL RXD. RSTPDN ist dort der letzte Pin der beschrifteten 10er-Reihe." }
+      ],
+      "pins": {
+        "GND": { "at": [184, 390], "exit": "down", "tag": "GND" },
+        "VCC": { "at": [213, 390], "exit": "down", "tag": "VCC", "info": { "en": "5 V straight from I/O pin 1", "de": "5 V direkt von I/O-Pin 1" } },
+        "SDA": { "at": [242, 390], "exit": "down", "tag": "SDA", "info": { "en": "On the back: TXD", "de": "Auf der Rückseite: TXD" } },
+        "SCL": { "at": [272, 390], "exit": "down", "tag": "SCL", "info": { "en": "On the back: RXD", "de": "Auf der Rückseite: RXD" } },
+        "IRQ": { "at": [74, 130], "exit": "left", "via": [[-9, 0]], "tag": "IRQ" },
+        "RSTO": { "at": [74, 103], "exit": "left", "tag": "RSTO", "avoid": true,
+          "info": { "en": "Not RSTO: the reset goes to RSTPDN", "de": "Nicht RSTO: Der Reset gehört an RSTPDN" } },
+        "RSTPDN": { "at": [346.5, 142.5], "exit": "right", "via": [[12, 0]], "tag": "RSTPDN",
+          "info": { "en": "Unlabelled at the front; on the back the last pin of the labelled row", "de": "Vorn unbeschriftet; hinten der letzte Pin der beschrifteten Reihe" } }
+      }
+    },
+
+    "pn7160": {
+      "when": { "reader": "pn7160" },
+      "name": "PN7160",
+      "sub": { "en": "Elechouse module, I2C", "de": "Elechouse-Modul, I2C" },
+      "image": "parts/pn7160.webp", "px": [1195, 1178], "widthMm": 40, "at": [-50, 4],
+      "caption": { "at": [0, -11], "anchor": "start" },
+      "notes": [
+        { "level": "warn", "en": "The wire colours on the module's own cable differ: connect by the labels.",
+          "de": "Die Aderfarben am Kabel des Moduls sind andere: nach Beschriftung anschließen." },
+        { "level": "info", "en": "Needs the 8-pin cable: it does not run without IRQ on pin 8.",
+          "de": "Braucht das 8-Pin-Kabel: Ohne IRQ an Pin 8 läuft er nicht." }
+      ],
+      "pins": {
+        "DWL": { "at": [465, 1176], "exit": "down", "tag": "DWL", "avoid": true, "info": { "en": "Leave free", "de": "Frei lassen" } },
+        "SDA": { "at": [504, 1176], "exit": "down", "tag": "SDA" },
+        "SCL": { "at": [542.5, 1176], "exit": "down", "tag": "SCL" },
+        "IRQ": { "at": [577.5, 1176], "exit": "down", "tag": "IRQ" },
+        "VEN": { "at": [616.5, 1176], "exit": "down", "tag": "VEN" },
+        "VDD": { "at": [655, 1176], "exit": "down", "tag": "VDD", "maxV": 3.6,
+          "info": { "en": "3.3 V only: 5 V damages the PN7160", "de": "Nur 3,3 V: 5 V beschädigt den PN7160" } },
+        "GND": { "at": [694, 1176], "exit": "down", "tag": "GND" },
+        "VANT": { "at": [731, 1176], "exit": "down", "tag": "VANT", "info": { "en": "5 V for the antenna", "de": "5 V für die Antenne" } }
+      }
+    },
+
+    "nau": {
+      "when": { "adc": "nau" },
+      "name": "NAU7802",
+      "sub": { "en": "Adafruit 4538", "de": "Adafruit 4538" },
+      "image": "parts/nau.webp", "px": [180, 165], "widthMm": 25.4, "at": [-14, 26], "belowLanes": true,
+      "atWhen": [ { "when": { "bus": "qwiic" }, "at": [58, 8], "caption": { "at": [27, 22], "anchor": "start" } } ],
+      "caption": { "at": [-2, 8], "anchor": "end" },
+      "notes": [
+        { "level": "warn", "en": "Never power the PN532 from the NAU7802's STEMMA QT socket.",
+          "de": "Den PN532 nie über die STEMMA-QT-Buchse des NAU7802 versorgen." }
+      ],
+      "pins": {
+        "SDA": { "at": [61, 21], "exit": "up", "tag": "SDA" },
+        "SCL": { "at": [79.5, 21], "exit": "up", "tag": "SCL" },
+        "GND": { "at": [99.5, 21], "exit": "up", "tag": "GND" },
+        "VIN": { "at": [134.5, 21], "exit": "up", "tag": "VIN",
+          "info": { "en": "5 V for now; the supply voltage is being checked", "de": "Vorerst 5 V; die Versorgungsspannung wird gerade geprüft" } },
+        "EP": { "at": [52.5, 129.5], "exit": "down", "tag": "E+" },
+        "EM": { "at": [77.5, 129.5], "exit": "down", "tag": "E-" },
+        "AM": { "at": [102.5, 129.5], "exit": "down", "tag": "A-" },
+        "AP": { "at": [128, 129.5], "exit": "down", "tag": "A+" },
+        "QLSCL": { "at": [2, 94], "exit": "left", "via": [[-4, 0]], "label": { "en": "NAU7802, left STEMMA QT socket", "de": "NAU7802, linke STEMMA-QT-Buchse" } },
+        "QLSDA": { "at": [2, 84], "exit": "left", "via": [[-3, 0]], "label": { "en": "NAU7802, left STEMMA QT socket", "de": "NAU7802, linke STEMMA-QT-Buchse" } },
+        "QLV": { "at": [2, 74], "exit": "left", "via": [[-2, 0]], "label": { "en": "NAU7802, left STEMMA QT socket", "de": "NAU7802, linke STEMMA-QT-Buchse" } },
+        "QLGND": { "at": [2, 64], "exit": "left", "via": [[-1, 0]], "label": { "en": "NAU7802, left STEMMA QT socket", "de": "NAU7802, linke STEMMA-QT-Buchse" } },
+        "QGND": { "at": [178, 64], "exit": "right", "via": [[1, 0]], "label": "NAU7802 STEMMA QT" },
+        "QV": { "at": [178, 74], "exit": "right", "via": [[2, 0]], "label": "NAU7802 STEMMA QT" },
+        "QSDA": { "at": [178, 84], "exit": "right", "via": [[3, 0]], "label": "NAU7802 STEMMA QT" },
+        "QSCL": { "at": [178, 94], "exit": "right", "via": [[4, 0]], "label": "NAU7802 STEMMA QT" }
+      }
+    },
+
+    "hx711": {
+      "when": { "adc": "hx711" },
+      "name": "HX711",
+      "sub": { "en": "firmware 0.9.0 onwards", "de": "ab Firmware 0.9.0" },
+      "image": "parts/hx711.webp", "px": [170, 283], "widthMm": 20, "at": [-12, 20], "belowLanes": true,
+      "caption": { "at": [-2, 10], "anchor": "end" },
+      "notes": [
+        { "level": "warn", "en": "Never on 5 V: its data pin would put 5 V on the ESP32.",
+          "de": "Nie an 5 V: Sein Datenpin legte sonst 5 V an den ESP32." }
+      ],
+      "pins": {
+        "GND": { "at": [45, 25], "exit": "up", "tag": "GND" },
+        "DT": { "at": [71, 25], "exit": "up", "tag": "DT" },
+        "SCK": { "at": [97, 25], "exit": "up", "tag": "SCK" },
+        "VCC": { "at": [124, 25], "exit": "up", "tag": "VCC", "maxV": 3.6,
+          "info": { "en": "3.3 V from DEBUG pin 2", "de": "3,3 V von DEBUG-Pin 2" } },
+        "EP": { "at": [15, 265], "exit": "down", "tag": "E+" },
+        "EM": { "at": [44, 265], "exit": "down", "tag": "E-" },
+        "AM": { "at": [70, 265], "exit": "down", "tag": "A-" },
+        "AP": { "at": [96, 265], "exit": "down", "tag": "A+" }
+      }
+    },
+
+    "cell": {
+      "when": { "adc": ["nau", "hx711"] },
+      "name": { "en": "Load cell", "de": "Wägezelle" },
+      "sub": { "en": "YZC-133, 2 kg, arrow pointing down", "de": "YZC-133, 2 kg, Pfeil zeigt nach unten" },
+      "image": "parts/cell.webp", "px": [155, 722], "widthMm": 14, "at": [58, 30], "belowLanes": true,
+      "atWhen": [ { "when": { "adc": "nau", "bus": "qwiic" }, "at": [104, 32] } ],
+      "caption": { "at": [16, 30], "anchor": "start" },
+      "notes": [
+        { "level": "info", "en": "Twist the four wires. Negative values later? Swap A+ and A-.",
+          "de": "Die vier Adern verdrillen. Später negative Werte? A+ und A- tauschen." }
+      ],
+      "pins": {
+        "GRN": { "at": [17, 710], "exit": "down", "tag": { "en": "green", "de": "grün" } },
+        "BLK": { "at": [53, 710], "exit": "down", "tag": { "en": "black", "de": "schwarz" } },
+        "WHT": { "at": [89, 710], "exit": "down", "tag": { "en": "white", "de": "weiß" } },
+        "RED": { "at": [125, 710], "exit": "down", "tag": { "en": "red", "de": "rot" } }
+      }
+    },
+
+    "speaker": {
+      "when": { "speaker": true },
+      "name": { "en": "Speaker", "de": "Lautsprecher" },
+      "sub": { "en": "optional, 4 to 8 Ohm", "de": "optional, 4 bis 8 Ohm" },
+      "image": "parts/speaker.webp", "px": [477, 570], "widthMm": 36, "at": [162, 2],
+      "atWhen": [ { "when": { "adc": "rs485" }, "at": [212, 2] }, { "when": { "power": ["unit", "batterypal"] }, "at": [204, 2] } ],
+      "caption": { "at": [18, -9] },
+      "pins": {
+        "PLUS": { "at": [207, 562], "exit": "down", "tag": "+" },
+        "MINUS": { "at": [269, 562], "exit": "down", "tag": "-" }
+      }
+    },
+
+    "sht41": {
+      "when": { "climate": true, "adc": ["hx711", "rs485"] },
+      "name": { "en": "Climate sensor SHT41", "de": "Klimasensor SHT41" },
+      "sub": { "en": "turned: pins at the top", "de": "gedreht: Pins oben" },
+      "image": "parts/sht41.webp", "px": [1031, 711], "widthMm": 25.4, "at": [92, 24], "belowLanes": true,
+      "atWhen": [ { "when": { "bus": "qwiic" }, "at": [56, 7.2], "caption": { "at": [27, 8], "anchor": "start" } } ],
+      "caption": { "at": [12.7, 22] },
+      "notes": [
+        { "level": "warn", "en": "Being tested: how it is connected is not final yet.",
+          "de": "Wird getestet: Der Anschluss ist noch nicht endgültig." },
+        { "level": "info", "en": "With the NAU7802 it hangs on the NAU7802's free STEMMA QT socket (QT to QT cable); with the Qwiic adapter and no NAU7802 on the adapter's right socket; soldered with the HX711 it is soldered to the bus. On a socket it runs on the 5 V of the chain, which works in practice; the level on the bus is still to be measured.",
+          "de": "Mit NAU7802 hängt er an dessen freier STEMMA-QT-Buchse (Kabel QT auf QT); mit Qwiic-Adapter ohne NAU7802 an der rechten Buchse des Adapters; gelötet mit HX711 wird er an den Bus gelötet. An einer Buchse läuft er mit den 5 V der Kette, das läuft in der Praxis; der Pegel auf dem Bus ist noch zu messen." }
+      ],
+      "pins": {
+        "SLGND": { "at": [5, 410], "exit": "left", "via": [[-4, 0]], "label": { "en": "SHT41, STEMMA QT socket", "de": "SHT41, STEMMA-QT-Buchse" } },
+        "SLV": { "at": [5, 370], "exit": "left", "via": [[-3, 0]], "label": { "en": "SHT41, STEMMA QT socket", "de": "SHT41, STEMMA-QT-Buchse" } },
+        "SLSDA": { "at": [5, 330], "exit": "left", "via": [[-2, 0]], "label": { "en": "SHT41, STEMMA QT socket", "de": "SHT41, STEMMA-QT-Buchse" } },
+        "SLSCL": { "at": [5, 290], "exit": "left", "via": [[-1, 0]], "label": { "en": "SHT41, STEMMA QT socket", "de": "SHT41, STEMMA-QT-Buchse" } },
+        "SDA": { "at": [311, 106], "exit": "up", "tag": "SDA" },
+        "SCL": { "at": [414, 106], "exit": "up", "tag": "SCL" },
+        "GND": { "at": [516, 106], "exit": "up", "tag": "GND" },
+        "3VO": { "at": [621, 106], "exit": "up", "tag": "3Vo", "avoid": true,
+          "info": { "en": "Output of the board's regulator: leave free", "de": "Ausgang des Reglers auf dem Board: frei lassen" } },
+        "VIN": { "at": [726, 106], "exit": "up", "tag": "VIN", "maxV": 3.6 }
+      }
+    },
+    "sht41n": {
+      "when": { "climate": true, "adc": "nau" },
+      "name": { "en": "Climate sensor SHT41", "de": "Klimasensor SHT41" },
+      "sub": { "en": "on the NAU7802's STEMMA QT socket", "de": "an der STEMMA-QT-Buchse des NAU7802" },
+      "image": "parts/sht41_upright.webp", "px": [1031, 711], "widthMm": 25.4, "at": [24, 27.74], "belowLanes": true,
+      "atWhen": [ { "when": { "bus": "qwiic" }, "at": [98, 9.74], "caption": { "at": [12.7, -3] } } ],
+      "caption": { "at": [12.7, 22] },
+      "notes": [
+        { "level": "warn", "en": "Being tested: how it is connected is not final yet.",
+          "de": "Wird getestet: Der Anschluss ist noch nicht endgültig." },
+        { "level": "info", "en": "With the NAU7802 it hangs on the NAU7802's free STEMMA QT socket (QT to QT cable); with the Qwiic adapter and no NAU7802 on the adapter's right socket; soldered with the HX711 it is soldered to the bus. On a socket it runs on the 5 V of the chain, which works in practice; the level on the bus is still to be measured.",
+          "de": "Mit NAU7802 hängt er an dessen freier STEMMA-QT-Buchse (Kabel QT auf QT); mit Qwiic-Adapter ohne NAU7802 an der rechten Buchse des Adapters; gelötet mit HX711 wird er an den Bus gelötet. An einer Buchse läuft er mit den 5 V der Kette, das läuft in der Praxis; der Pegel auf dem Bus ist noch zu messen." }
+      ],
+      "pins": {
+        "SLGND": { "at": [5, 296], "exit": "left", "via": [[-4, 0]], "label": { "en": "SHT41, STEMMA QT socket", "de": "SHT41, STEMMA-QT-Buchse" } },
+        "SLV": { "at": [5, 336], "exit": "left", "via": [[-3, 0]], "label": { "en": "SHT41, STEMMA QT socket", "de": "SHT41, STEMMA-QT-Buchse" } },
+        "SLSDA": { "at": [5, 376], "exit": "left", "via": [[-2, 0]], "label": { "en": "SHT41, STEMMA QT socket", "de": "SHT41, STEMMA-QT-Buchse" } },
+        "SLSCL": { "at": [5, 416], "exit": "left", "via": [[-1, 0]], "label": { "en": "SHT41, STEMMA QT socket", "de": "SHT41, STEMMA-QT-Buchse" } }
+      }
+    },
+
+    "qwiic": {
+      "when": { "bus": "qwiic" },
+      "name": { "en": "Qwiic adapter", "de": "Qwiic-Adapter" },
+      "sub": { "en": "JST SH 1 mm to 2.54 mm pins", "de": "JST SH 1 mm auf Stiftleiste 2,54 mm" },
+      "image": "parts/qwiic.webp", "px": [969, 349], "widthMm": 23.9, "at": [23.5, 9], "belowLanes": true,
+      "caption": { "at": [9, 13] },
+      "notes": [
+        { "level": "warn", "en": "Its pin \"3.3V\" only passes on what it gets: here the 5 V from I/O pin 1. The adapter has no regulator.",
+          "de": "Sein Pin „3.3V“ reicht nur weiter, was er bekommt: hier die 5 V von I/O-Pin 1. Der Adapter hat keinen Regler." },
+        { "level": "info", "en": "Left socket: QT to male pins (150 mm) to the PN532. Right socket: QT to QT (50 mm) to the NAU7802, or without the NAU7802 to the climate sensor. The plugs fit one way only; the plan shows the Qwiic colours: black GND, red power, blue SDA, yellow SCL.",
+          "de": "Linke Buchse: QT auf Stecker (150 mm) zum PN532. Rechte Buchse: QT auf QT (50 mm) zum NAU7802, ohne NAU7802 zum Klimasensor. Die Stecker passen nur in einer Richtung; der Plan zeigt die Qwiic-Farben: schwarz GND, rot Strom, blau SDA, gelb SCL." },
+        { "level": "info", "en": "Useful with the PN532 or the NAU7802. The PN7160 keeps its own cable.",
+          "de": "Sinnvoll mit PN532 oder NAU7802. Der PN7160 behält sein eigenes Kabel." }
+      ],
+      "pins": {
+        "SCL": { "at": [315, 120], "exit": "up", "tag": "SCL" },
+        "SDA": { "at": [418, 120], "exit": "up", "tag": "SDA" },
+        "V": { "at": [520, 120], "exit": "up", "tag": "3.3V",
+          "info": { "en": "Printed 3.3V, carries 5 V here", "de": "Beschriftet 3.3V, führt hier 5 V" } },
+        "GND": { "at": [625, 120], "exit": "up", "tag": "GND" },
+        "LGND": { "at": [25, 95], "exit": "left", "via": [[-4, 0]], "label": { "en": "Qwiic adapter, left socket", "de": "Qwiic-Adapter, linke Buchse" } },
+        "LV": { "at": [25, 140], "exit": "left", "via": [[-3, 0]], "label": { "en": "Qwiic adapter, left socket", "de": "Qwiic-Adapter, linke Buchse" } },
+        "LSDA": { "at": [25, 185], "exit": "left", "via": [[-2, 0]], "label": { "en": "Qwiic adapter, left socket", "de": "Qwiic-Adapter, linke Buchse" } },
+        "LSCL": { "at": [25, 230], "exit": "left", "via": [[-1, 0]], "label": { "en": "Qwiic adapter, left socket", "de": "Qwiic-Adapter, linke Buchse" } },
+        "RSCL": { "at": [944, 95], "exit": "right", "via": [[1, 0]], "label": { "en": "Qwiic adapter, right socket", "de": "Qwiic-Adapter, rechte Buchse" } },
+        "RSDA": { "at": [944, 140], "exit": "right", "via": [[2, 0]], "label": { "en": "Qwiic adapter, right socket", "de": "Qwiic-Adapter, rechte Buchse" } },
+        "RV": { "at": [944, 185], "exit": "right", "via": [[3, 0]], "label": { "en": "Qwiic adapter, right socket", "de": "Qwiic-Adapter, rechte Buchse" } },
+        "RGND": { "at": [944, 230], "exit": "right", "via": [[4, 0]], "label": { "en": "Qwiic adapter, right socket", "de": "Qwiic-Adapter, rechte Buchse" } }
+      }
+    },
+
+    "plugcable": {
+      "when": { "power": "pigtail", "adc": ["nau", "hx711"] },
+      "name": { "en": "90° USB-C plug", "de": "90°-USB-C-Stecker" },
+      "sub": { "en": "in the board's socket; mockup", "de": "in der Buchse des Boards; Mockup" },
+      "image": "parts/usbc_plug90_cable.svg", "px": [90, 200], "widthMm": 9, "at": [72.3, 8.35],
+      "caption": { "at": [-6, -13], "anchor": "start" },
+      "pins": {
+        "CABLE": { "at": [56, 200], "exit": "down", "label": { "en": "90° plug of the panel cable", "de": "90°-Stecker des Einbaukabels" } }
+      }
+    },
+
+    "panel": {
+      "when": { "power": "pigtail", "adc": ["nau", "hx711"] },
+      "name": { "en": "USB-C panel mount cable", "de": "USB-C-Einbaukabel" },
+      "sub": { "en": "socket end into the case; shop photo", "de": "Buchsenende ins Gehäuse; Händlerfoto" },
+      "image": "parts/usbpanel_l.webp", "px": [88, 160], "widthMm": 17, "at": [124, 25.1],
+      "notes": [
+        { "level": "info", "en": "Recommended: the 90° plug goes straight into the board's USB-C socket, the socket end with its two screws into the case. Nothing to solder, and flashing over USB keeps working.",
+          "de": "Empfohlen: Der 90°-Stecker kommt direkt in die USB-C-Buchse des Boards, das Buchsenende mit seinen zwei Schrauben ins Gehäuse. Nichts zu löten, Flashen über USB geht weiter." }
+      ],
+      "pins": {
+        "CABLE_L": { "at": [0, 67], "exit": "left", "label": { "en": "Panel cable, socket end", "de": "Einbaukabel, Buchsenende" } }
+      }
+    },
+
+    "plugopen": {
+      "when": { "power": "solder", "adc": ["nau", "hx711"] },
+      "name": { "en": "90° USB-C plug, open end", "de": "90°-USB-C-Stecker, offenes Ende" },
+      "sub": { "en": "4-pin; in the board's socket; mockup", "de": "4-polig; in der Buchse des Boards; Mockup" },
+      "image": "parts/usbc_plug90_open.svg", "px": [90, 200], "widthMm": 9, "at": [72.3, 8.35],
+      "caption": { "at": [-6, -13], "anchor": "start" },
+      "pins": {
+        "G": { "at": [41, 160], "exit": "down", "tag": "G", "info": { "en": "Usually the black wire", "de": "Meist die schwarze Ader" } },
+        "DP": { "at": [51, 160], "exit": "down", "tag": "D+", "info": { "en": "Usually the green wire", "de": "Meist die grüne Ader" } },
+        "DM": { "at": [61, 160], "exit": "down", "tag": "D-", "info": { "en": "Usually the white wire", "de": "Meist die weiße Ader" } },
+        "V": { "at": [71, 160], "exit": "down", "tag": "V", "info": { "en": "Usually the red wire", "de": "Meist die rote Ader" } }
+      }
+    },
+
+    "usbsocket": {
+      "when": { "power": "solder", "adc": ["nau", "hx711"] },
+      "name": { "en": "USB-C socket with plate", "de": "USB-C-Buchse mit Platte" },
+      "sub": { "en": "4-pin, solder pads towards the display; shop photo", "de": "4-polig, Lötflächen zum Display; Händlerfoto" },
+      "image": "parts/usbsocket.webp", "px": [217, 247], "widthMm": 30, "at": [117, 19.2],
+      "caption": { "at": [15, 37] },
+      "notes": [
+        { "level": "info", "en": "Take the 4-pin plug and socket: they carry the data lines, so flashing over USB keeps working.",
+          "de": "Stecker und Buchse in der 4-poligen Variante nehmen: Sie führen die Datenleitungen mit, so geht Flashen über USB weiter." },
+        { "level": "warn", "en": "Solder by the labels on your socket (V, D-, D+, G) and check the wire colours of your plug with a meter; both can differ. Test once with a USB-C to USB-C cable from a charger: if the scale stays dark, the socket lacks the CC resistors.",
+          "de": "Nach der Beschriftung auf deiner Buchse löten (V, D-, D+, G) und die Aderfarben deines Steckers mit dem Messgerät prüfen; beides kann abweichen. Einmal mit einem USB-C-auf-USB-C-Kabel an einem Ladegerät testen: Bleibt die Waage dunkel, fehlen der Buchse die CC-Widerstände." }
+      ],
+      "pins": {
+        "V": { "at": [38, 64], "exit": "left", "tag": "V" },
+        "DM": { "at": [38, 85], "exit": "left", "tag": "D-" },
+        "DP": { "at": [38, 102], "exit": "left", "tag": "D+" },
+        "G": { "at": [38, 121], "exit": "left", "tag": "G" }
+      }
+    },
+
+    "plugbat": {
+      "when": { "power": ["unit", "batterypal"], "adc": ["nau", "hx711"] },
+      "name": { "en": "90° USB-C plug, open end", "de": "90°-USB-C-Stecker, offenes Ende" },
+      "sub": { "en": "2-pin; in the board's socket; mockup", "de": "2-polig; in der Buchse des Boards; Mockup" },
+      "image": "parts/usbc_plug90_open.svg", "px": [90, 200], "widthMm": 9, "at": [72.3, 8.35],
+      "caption": { "at": [-6, -13], "anchor": "start" },
+      "notes": [
+        { "level": "info", "en": "The battery board feeds the scale through this plug in the WT32's USB-C socket. The power supply goes to the battery board, never to the WT32: its socket is taken by this plug.",
+          "de": "Das Akku-Board speist die Waage über diesen Stecker in der USB-C-Buchse des WT32. Das Netzteil kommt an das Akku-Board, nie an den WT32: Dessen Buchse belegt dieser Stecker." },
+        { "level": "info", "en": "Only plus and minus: a 2-pin plug is enough. To flash over USB, pull it; updates over Wi-Fi (OTA) always work.",
+          "de": "Nur Plus und Minus: Ein 2-poliger Stecker reicht. Zum Flashen per USB abziehen; Updates per WLAN (OTA) gehen immer." }
+      ],
+      "pins": {
+        "A": { "at": [51, 160], "exit": "down", "label": { "en": "90° plug in the WT32", "de": "90°-Stecker im WT32" } },
+        "B": { "at": [71, 160], "exit": "down", "label": { "en": "90° plug in the WT32", "de": "90°-Stecker im WT32" } }
+      }
+    },
+
+    "unit": {
+      "when": { "power": "unit", "adc": ["nau", "hx711"] },
+      "name": "UNIT LiPo Charger",
+      "sub": { "en": "MAX17048, boost; turned; NOT TESTED", "de": "MAX17048, Boost; gedreht; NICHT GETESTET" },
+      "image": "parts/unit.webp", "px": [643, 1529], "widthMm": 19.4, "at": [122, 12],
+      "caption": { "at": [24, 30], "anchor": "start" },
+      "notes": [
+        { "level": "warn", "en": "Not tested yet: a draft from the maker's pinout, not built into a scale so far.",
+          "de": "Noch nicht getestet: ein Entwurf nach der Pinbelegung des Herstellers, bisher in keiner Waage aufgebaut." },
+        { "level": "warn", "en": "Set the boost output to 5 V with the potentiometer and measure it before you connect the scale. Switch STEP UP to ON.",
+          "de": "Den Boost-Ausgang vor dem Anschließen per Poti auf 5 V stellen und nachmessen. Schalter STEP UP auf ON." },
+        { "level": "warn", "en": "The maker does not say where SDA and SCL are pulled up to. Measure both against GND first: never more than 3.3 V.",
+          "de": "Wohin SDA und SCL hochgezogen sind, sagt der Hersteller nicht. Erst beide gegen GND messen: nie mehr als 3,3 V." },
+        { "level": "warn", "en": "Never put the Qwiic socket's VSYS on the bus: up to 6 V.",
+          "de": "VSYS der Qwiic-Buchse nie an den Bus: bis zu 6 V." },
+        { "level": "info", "en": "The cell goes into the 2 mm JST socket. Its only input is its own USB-C socket (5 to 6 V); whether it keeps powering the scale while charging is not stated.",
+          "de": "Die Zelle kommt in die 2-mm-JST-Buchse. Sein einziger Eingang ist seine eigene USB-C-Buchse (5 bis 6 V); ob es die Waage beim Laden weiter versorgt, ist nicht angegeben." }
+      ],
+      "pins": {
+        "SDA": { "at": [595, 526], "exit": "right", "via": [[3, 0]], "tag": "SDA" },
+        "SCL": { "at": [595, 442], "exit": "right", "via": [[4.2, 0]], "tag": "SCL" },
+        "VOUT": { "at": [46, 614], "exit": "left", "tag": "VOUT",
+          "info": { "en": "Boost output, set to 5 V", "de": "Boost-Ausgang, auf 5 V gestellt" } },
+        "GND": { "at": [46, 529], "exit": "left", "tag": "GND" },
+        "BATP": { "at": [366, 14], "exit": "up", "via": [[0, -3.5]], "tag": "+" },
+        "BATM": { "at": [290, 14], "exit": "up", "via": [[0, -2.3]], "tag": "-" }
+      }
+    },
+
+    "batterypal": {
+      "when": { "power": "batterypal", "adc": ["nau", "hx711"] },
+      "name": "Battery Pal",
+      "sub": { "en": "PN Labs, BQ27Z746; turned; NOT TESTED", "de": "PN Labs, BQ27Z746; gedreht; NICHT GETESTET" },
+      "image": "parts/batterypal.webp", "px": [1355, 1075], "widthMm": 35.3, "at": [122, 22],
+      "caption": { "at": [0, -12], "anchor": "start" },
+      "notes": [
+        { "level": "warn", "en": "Not tested yet: a draft from the datasheet, not built into a scale so far.",
+          "de": "Noch nicht getestet: ein Entwurf nach dem Datenblatt, bisher in keiner Waage aufgebaut." },
+        { "level": "warn", "en": "PN Labs say the pinout may still change before delivery (datasheet rev C, page 4). Check against your board.",
+          "de": "Laut PN Labs kann sich die Pinbelegung bis zur Auslieferung noch ändern (Datenblatt Rev C, Seite 4). Mit dem eigenen Board vergleichen." },
+        { "level": "warn", "en": "The firmware does not read its fuel gauge yet.",
+          "de": "Die Firmware liest seinen Akkuwächter noch nicht." },
+        { "level": "info", "en": "Vreg gives 5.1 V as shipped: leave the 3V3 jumper open.",
+          "de": "Vreg liefert ab Werk 5,1 V: die 3V3-Brücke offen lassen." },
+        { "level": "info", "en": "T: stick the supplied thermistor adapter to the cell, or close the NTC jumper. Do not lay the board on the cell: it gets hot.",
+          "de": "T: den mitgelieferten Thermistor-Adapter an die Zelle kleben oder die NTC-Brücke schließen. Das Board nicht auf die Zelle legen: Es wird heiß." }
+      ],
+      "pins": {
+        "VIO": { "at": [1005, 910], "exit": "down", "via": [[0, 2], [9.8, 2]], "tag": "VIO", "maxV": 3.6,
+          "info": { "en": "Pull-up voltage of its I2C lines: 3.3 V", "de": "Pull-up-Spannung seiner I2C-Leitungen: 3,3 V" } },
+        "BP": { "at": [715, 910], "exit": "down", "via": [[0, 3]], "tag": "B+" },
+        "BM": { "at": [615, 910], "exit": "down", "via": [[0, 4.2]], "tag": "B-" },
+        "SCL": { "at": [320, 910], "exit": "down", "tag": "SCL" },
+        "SDA": { "at": [220, 910], "exit": "down", "tag": "SDA" },
+        "GNDP": { "at": [50, 545], "exit": "left", "tag": "GND" },
+        "VREG": { "at": [50, 410], "exit": "left", "tag": "Vreg",
+          "info": { "en": "Regulated 5.1 V, up to 1.5 A", "de": "Geregelte 5,1 V, bis 1,5 A" } },
+        "VIN": { "at": [617, 205], "exit": "up", "tag": "VIN", "info": { "en": "Charger input, 5 V", "de": "Ladeeingang, 5 V" } },
+        "GNDIN": { "at": [522, 205], "exit": "up", "tag": "GND" }
+      }
+    },
+
+    "lipo": {
+      "when": { "power": ["unit", "batterypal"], "adc": ["nau", "hx711"] },
+      "name": { "en": "Li-ion cell, 1S", "de": "Li-Ion-Zelle, 1S" },
+      "sub": { "en": "3.7 V, protected", "de": "3,7 V, mit Schutz" },
+      "placeholder": true, "px": [240, 140], "widthMm": 24, "at": [148, 13],
+      "atWhen": [ { "when": { "power": "batterypal" }, "at": [133.02, 54] } ],
+      "pins": {
+        "MINUS": { "at": [50, 0], "exit": "up", "tag": "-" },
+        "PLUS": { "at": [110, 0], "exit": "up", "tag": "+" }
+      }
+    },
+
+    "chargeplug_unit": {
+      "when": { "power": "unit", "charge": "usb", "adc": ["nau", "hx711"] },
+      "name": { "en": "90° plug", "de": "90°-Stecker" },
+      "sub": { "en": "charging; mockup", "de": "Laden; Mockup" },
+      "image": "parts/usbc_plug90_up_cable.svg", "px": [200, 90], "widthMm": 20, "at": [118, 56.8],
+      "pins": {
+        "CABLE": { "at": [0, 56], "exit": "left", "via": [[-3, 0]], "label": { "en": "90° plug in the battery board", "de": "90°-Stecker im Akku-Board" } }
+      }
+    },
+
+    "chargeplug_bp": {
+      "when": { "power": "batterypal", "charge": "usb", "adc": ["nau", "hx711"] },
+      "name": { "en": "90° plug", "de": "90°-Stecker" },
+      "sub": { "en": "charging; mockup", "de": "Laden; Mockup" },
+      "image": "parts/usbc_plug90_cable.svg", "px": [90, 200], "widthMm": 9, "at": [155.64, 30.24],
+      "caption": { "at": [11, 3], "anchor": "start" },
+      "pins": {
+        "CABLE": { "at": [56, 200], "exit": "down", "label": { "en": "90° plug in the battery board", "de": "90°-Stecker im Akku-Board" } }
+      }
+    },
+
+    "chargeopen_unit": {
+      "when": { "power": "unit", "charge": "pogo", "adc": ["nau", "hx711"] },
+      "name": { "en": "90° plug", "de": "90°-Stecker" },
+      "sub": { "en": "2-pin, open end; mockup", "de": "2-polig, offenes Ende; Mockup" },
+      "image": "parts/usbc_plug90_up_open.svg", "px": [200, 90], "widthMm": 20, "at": [118, 56.8],
+      "pins": {
+        "V": { "at": [40, 41], "exit": "left", "via": [[-4.2, 0]], "label": { "en": "Open plug in the UNIT: plus", "de": "Offener Stecker im UNIT: Plus" } },
+        "G": { "at": [40, 71], "exit": "left", "via": [[-3, 0]], "label": { "en": "Open plug in the UNIT: minus", "de": "Offener Stecker im UNIT: Minus" } }
+      }
+    },
+
+    "chargepanel": {
+      "when": { "power": "batterypal", "charge": "usb", "adc": ["nau", "hx711"] },
+      "name": { "en": "USB-C panel mount cable", "de": "USB-C-Einbaukabel" },
+      "sub": { "en": "for charging, socket end into the case; shop photo", "de": "zum Laden, Buchsenende ins Gehäuse; Händlerfoto" },
+      "image": "parts/usbpanel_l.webp", "px": [88, 160], "widthMm": 17, "at": [166, 45.1],
+      "notes": [
+        { "level": "info", "en": "The power supply plugs in here. The battery board charges the cell and feeds the scale; the WT32's own socket holds the plug from the battery board.",
+          "de": "Hier kommt das Netzteil an. Das Akku-Board lädt die Zelle und speist die Waage; in der Buchse des WT32 steckt der Stecker vom Akku-Board." }
+      ],
+      "pins": {
+        "CABLE_L": { "at": [0, 67], "exit": "left", "label": { "en": "Panel cable for charging", "de": "Einbaukabel zum Laden" } }
+      }
+    },
+    "chargepanel_unit": {
+      "when": { "power": "unit", "charge": "usb", "adc": ["nau", "hx711"] },
+      "name": { "en": "USB-C panel mount cable", "de": "USB-C-Einbaukabel" },
+      "sub": { "en": "for charging, socket end into the case; shop photo", "de": "zum Laden, Buchsenende ins Gehäuse; Händlerfoto" },
+      "image": "parts/usbpanel_r.webp", "px": [88, 160], "widthMm": 17, "at": [96, 52],
+      "caption": { "at": [8.5, 35] },
+      "notes": [
+        { "level": "info", "en": "The power supply plugs in here. The battery board charges the cell and feeds the scale; the WT32's own socket holds the plug from the battery board.",
+          "de": "Hier kommt das Netzteil an. Das Akku-Board lädt die Zelle und speist die Waage; in der Buchse des WT32 steckt der Stecker vom Akku-Board." }
+      ],
+      "pins": {
+        "CABLE_R": { "at": [88, 93], "exit": "right", "label": { "en": "Panel cable for charging", "de": "Einbaukabel zum Laden" } }
+      }
+    },
+
+    "pogo": {
+      "when": { "power": ["unit", "batterypal"], "charge": "pogo", "adc": ["nau", "hx711"] },
+      "name": { "en": "Pogo pins / magnet connector", "de": "Pogo-Pins / Magnetstecker" },
+      "sub": { "en": "2-pin, in the case; mockup", "de": "2-polig, im Gehäuse; Mockup" },
+      "image": "parts/pogo_magnet.svg", "px": [200, 90], "widthMm": 20, "at": [160, 14],
+      "caption": { "at": [0, 13.5], "anchor": "start" },
+      "atWhen": [ { "when": { "power": "unit" }, "at": [90, 62], "caption": { "at": [10, 13.9] } } ],
+      "notes": [
+        { "level": "info", "en": "Charging through pogo pins or a magnet connector: plus and minus go to the battery board's input, never to the WT32. The Battery Pal has VIN and GND pads for it; the UNIT has no input pad, so it takes a USB-C plug with open end in its socket.",
+          "de": "Laden über Pogo-Pins oder Magnetstecker: Plus und Minus gehen an den Eingang des Akku-Boards, nie an den WT32. Der Battery Pal hat dafür die Pads VIN und GND; der UNIT hat keinen Eingangspad und bekommt einen USB-C-Stecker mit offenem Ende in seine Buchse." },
+        { "level": "warn", "en": "Measure the polarity before the first charge, also on the charging dock's side.",
+          "de": "Vor dem ersten Laden die Polung nachmessen, auch an der Seite der Ladestation." }
+      ],
+      "pins": {
+        "PL_M": { "at": [0, 30], "exit": "left", "tag": "-" },
+        "PL_P": { "at": [0, 60], "exit": "left", "tag": "+" },
+        "PR_P": { "at": [200, 30], "exit": "right", "tag": "+" },
+        "PR_M": { "at": [200, 60], "exit": "right", "tag": "-" }
+      }
+    },
+
+    "plugcable_up": {
+      "when": { "adc": "rs485" },
+      "name": { "en": "90° USB-C plug", "de": "90°-USB-C-Stecker" },
+      "sub": { "en": "cable upwards, J7 sits below; mockup", "de": "Kabel nach oben, darunter sitzt J7; Mockup" },
+      "image": "parts/usbc_plug90_cable_upward.svg", "px": [90, 160], "widthMm": 9, "at": [72.3, 5.05],
+      "caption": { "at": [-6, -13], "anchor": "start" },
+      "notes": [
+        { "level": "info", "en": "With a cable on J7 the 90° plug's cable has to point upwards: pointing down, the plug would sit in front of J7.",
+          "de": "Mit einem Kabel an J7 muss das Kabel des 90°-Steckers nach oben zeigen: Nach unten säße der Stecker vor J7." }
+      ],
+      "pins": {
+        "CABLE": { "at": [56, 0], "exit": "up", "label": { "en": "90° plug of the panel cable", "de": "90°-Stecker des Einbaukabels" } }
+      }
+    },
+
+    "panel_up": {
+      "when": { "adc": "rs485" },
+      "name": { "en": "USB-C panel mount cable", "de": "USB-C-Einbaukabel" },
+      "sub": { "en": "socket end into the case; shop photo", "de": "Buchsenende ins Gehäuse; Händlerfoto" },
+      "image": "parts/usbpanel_l.webp", "px": [88, 160], "widthMm": 17, "at": [124, -10.9],
+      "pins": {
+        "CABLE_L": { "at": [0, 67], "exit": "left", "label": { "en": "Panel cable, socket end", "de": "Einbaukabel, Buchsenende" } }
+      }
+    },
+
+    "rs485cell": {
+      "when": { "adc": "rs485" },
+      "name": { "en": "RS485 load cell SC133D", "de": "RS485-Wägezelle SC133D" },
+      "sub": { "en": "3 kg, ADC built in; mockup, photo follows", "de": "3 kg, ADC eingebaut; Mockup, Foto folgt" },
+      "image": "parts/loadcell_rs485.svg", "px": [800, 150], "widthMm": 80, "at": [122, 48.845],
+      "tagMm": 1.1,
+      "notes": [
+        { "level": "warn", "en": "Planned build, not in a release yet: the firmware lives on the branch feature/rs485-cell (Modbus RTU, 115200 8N1, address 1).",
+          "de": "Geplanter Aufbau, noch in keinem Release: Die Firmware liegt auf dem Branch feature/rs485-cell (Modbus RTU, 115200 8N1, Adresse 1)." },
+        { "level": "warn", "en": "Without the NAU7802 its I2C pull-ups are gone, and the PN7160 module has none. The SHT41 brings 10 kOhm to its VIN, here 3.3 V. Without the climate sensor plan pull-ups (2.2 to 4.7 kOhm to 3.3 V) in the harness; measure SDA and SCL at rest first.",
+          "de": "Ohne NAU7802 fehlen dessen I2C-Pull-ups, und das PN7160-Modul hat keine. Der SHT41 bringt 10 kOhm an seinem VIN mit, hier 3,3 V. Ohne Klimasensor Pull-ups (2,2 bis 4,7 kOhm an 3,3 V) im Kabelbaum vorsehen; vorher SDA und SCL im Leerlauf messen." },
+        { "level": "info", "en": "Its MX1.25-4P plug goes straight into J7. Connect by name: from the top red +5 V, black GND, white B, green A. The cells delivered in December 2026 came pinned mirrored.",
+          "de": "Ihr MX1.25-4P-Stecker kommt direkt in J7. Nach Namen anschließen: von oben rot +5 V, schwarz GND, weiß B, grün A. Die Zellen der Lieferung vom Dezember 2026 kamen gespiegelt gepinnt." },
+        { "level": "info", "en": "Harness for this build: on the WT32 an 8-pin plug for I/O (chambers 1, 2, 3, 4, 7, 8; 5 and 6 empty) and a 7-pin plug for DEBUG (chamber 2 only, 3.3 V; leave chamber 1 with 5 V empty), to the PN7160's 8-pin plug (DWL empty), then four wires on to the SHT41 (3.3 V, GND, SDA, SCL).",
+          "de": "Kabelbaum für diesen Aufbau: am WT32 ein 8-poliger Stecker für I/O (Kammern 1, 2, 3, 4, 7, 8; 5 und 6 leer) und ein 7-poliger für DEBUG (nur Kammer 2, 3,3 V; Kammer 1 mit 5 V leer lassen), zum 8-poligen Stecker des PN7160 (DWL leer), dann vier Adern weiter zum SHT41 (3,3 V, GND, SDA, SCL)." },
+        { "level": "info", "en": "The cell is metal: keep the PN7160's antenna at least 50 mm away from it, or put ferrite foil behind the antenna.",
+          "de": "Die Zelle ist aus Metall: Die Antenne des PN7160 mindestens 50 mm davon entfernt halten oder Ferritfolie dahinter legen." }
+      ],
+      "pins": {
+        "RED": { "at": [0, 56.25], "exit": "left", "tag": { "en": "red", "de": "rot" } },
+        "BLK": { "at": [0, 68.75], "exit": "left", "tag": { "en": "black", "de": "schwarz" } },
+        "WHT": { "at": [0, 81.25], "exit": "left", "tag": { "en": "white", "de": "weiß" } },
+        "GRN": { "at": [0, 93.75], "exit": "left", "tag": { "en": "green", "de": "grün" } }
+      }
+    }
+  },
+
+  "nets": [
+    { "id": "spk1", "layer": "sound", "color": "#e53935", "name": { "en": "Speaker +", "de": "Lautsprecher +" },
+      "ends": [ { "pin": "wt32.SPK1", "when": { "speaker": true } }, { "pin": "speaker.PLUS", "when": { "speaker": true } } ] },
+    { "id": "spk2", "layer": "sound", "color": "#212121", "name": { "en": "Speaker -", "de": "Lautsprecher -" },
+      "ends": [ { "pin": "wt32.SPK2", "when": { "speaker": true } }, { "pin": "speaker.MINUS", "when": { "speaker": true } } ] },
+    { "id": "v5", "layer": "power", "color": "#e53935", "volt": 5, "name": "5 V",
+      "ends": [ { "pin": "wt32.IO1" }, { "pin": "qwiic.V" }, { "pin": "pn532.VCC", "when": { "bus": "wires" } }, { "pin": "pn7160.VANT" },
+                { "pin": "nau.VIN", "when": { "bus": "wires" }, "testing": true } ] },
+    { "id": "gnd", "layer": "power", "color": "#212121", "volt": 0, "name": "GND",
+      "ends": [ { "pin": "wt32.IO2" }, { "pin": "qwiic.GND" }, { "pin": "pn532.GND", "when": { "bus": "wires" } }, { "pin": "pn7160.GND" },
+                { "pin": "nau.GND", "when": { "bus": "wires" } }, { "pin": "sht41.GND", "when": { "bus": "wires", "adc": ["hx711", "rs485"] } } ] },
+    { "id": "sda", "layer": "i2c", "color": "#fdd835", "volt": 3.3, "gpio": 10, "fw": "I2C_EXT_SDA", "name": "SDA",
+      "ends": [ { "pin": "wt32.IO3" }, { "pin": "qwiic.SDA" }, { "pin": "pn532.SDA", "when": { "bus": "wires" } }, { "pin": "pn7160.SDA" },
+                { "pin": "nau.SDA", "when": { "bus": "wires" } }, { "pin": "sht41.SDA", "when": { "bus": "wires", "adc": ["hx711", "rs485"] } }, { "pin": "unit.SDA", "testing": true },
+                { "pin": "batterypal.SDA", "testing": true } ] },
+    { "id": "scl", "layer": "i2c", "color": "#43a047", "volt": 3.3, "gpio": 11, "fw": "I2C_EXT_SCL", "name": "SCL",
+      "ends": [ { "pin": "wt32.IO4" }, { "pin": "qwiic.SCL" }, { "pin": "pn532.SCL", "when": { "bus": "wires" } }, { "pin": "pn7160.SCL" },
+                { "pin": "nau.SCL", "when": { "bus": "wires" } }, { "pin": "sht41.SCL", "when": { "bus": "wires", "adc": ["hx711", "rs485"] } }, { "pin": "unit.SCL", "testing": true },
+                { "pin": "batterypal.SCL", "testing": true } ] },
+    { "id": "v33", "layer": "power", "color": "#9e9e9e", "volt": 3.3, "name": "3,3 V",
+      "note": { "en": "In the 7-pin cable that comes with the display this wire is black.", "de": "Im 7-poligen Kabel des Displays ist diese Ader schwarz." },
+      "ends": [ { "pin": "wt32.D2" }, { "pin": "pn7160.VDD" }, { "pin": "hx711.VCC" }, { "pin": "sht41.VIN", "when": { "bus": "wires", "adc": ["hx711", "rs485"] }, "testing": true },
+                { "pin": "batterypal.VIO", "testing": true } ] },
+    { "id": "gnd2", "layer": "power", "color": "#6d4c41", "volt": 0, "name": { "en": "GND (DEBUG)", "de": "GND (DEBUG)" },
+      "note": { "en": "Brown in the display's 7-pin cable.", "de": "Im 7-poligen Kabel des Displays braun." },
+      "ends": [ { "pin": "wt32.D7" }, { "pin": "hx711.GND" } ] },
+    { "id": "sck", "layer": "ctrl", "color": "#1e88e5", "volt": 3.3, "gpio": 12, "fw": "HX711_SCK", "name": "SCK",
+      "ends": [ { "pin": "wt32.IO5" }, { "pin": "hx711.SCK" } ] },
+    { "id": "dt", "layer": "ctrl", "color": "#f5f5f5", "volt": 3.3, "gpio": 13, "fw": "HX711_DOUT", "name": "DT",
+      "ends": [ { "pin": "wt32.IO6" }, { "pin": "hx711.DT" } ] },
+    { "id": "rst", "layer": "ctrl", "color": "#fb8c00", "volt": 3.3, "gpio": 14, "fw": "NFC_VEN", "name": { "en": "Reset / VEN", "de": "Reset / VEN" },
+      "ends": [ { "pin": "wt32.IO7" }, { "pin": "pn532.RSTPDN" }, { "pin": "pn7160.VEN" } ] },
+    { "id": "irq", "layer": "ctrl", "color": "#8e24aa", "volt": 3.3, "gpio": 21, "fw": "NFC_IRQ", "name": "IRQ",
+      "note": { "en": "Wakes the scale from deep sleep when a tag is put on it.", "de": "Weckt die Waage aus dem Tiefschlaf, wenn ein Tag aufgelegt wird." },
+      "ends": [ { "pin": "wt32.IO8" }, { "pin": "pn532.IRQ" }, { "pin": "pn7160.IRQ" } ] },
+
+    { "id": "qlgnd", "layer": "qwiic", "color": "#212121", "volt": 0, "name": { "en": "Qwiic to PN532: GND", "de": "Qwiic zum PN532: GND" },
+      "ends": [ { "pin": "qwiic.LGND" }, { "pin": "pn532.GND", "when": { "bus": "qwiic" } } ] },
+    { "id": "qlv", "layer": "qwiic", "color": "#e53935", "volt": 5, "name": { "en": "Qwiic to PN532: 5 V", "de": "Qwiic zum PN532: 5 V" },
+      "ends": [ { "pin": "qwiic.LV" }, { "pin": "pn532.VCC", "when": { "bus": "qwiic" } } ] },
+    { "id": "qlsda", "layer": "qwiic", "color": "#1e88e5", "volt": 3.3, "name": { "en": "Qwiic to PN532: SDA", "de": "Qwiic zum PN532: SDA" },
+      "ends": [ { "pin": "qwiic.LSDA" }, { "pin": "pn532.SDA", "when": { "bus": "qwiic" } } ] },
+    { "id": "qlscl", "layer": "qwiic", "color": "#fdd835", "volt": 3.3, "name": { "en": "Qwiic to PN532: SCL", "de": "Qwiic zum PN532: SCL" },
+      "ends": [ { "pin": "qwiic.LSCL" }, { "pin": "pn532.SCL", "when": { "bus": "qwiic" } } ] },
+    { "id": "qrngnd", "layer": "qwiic", "channel": "qwiic", "color": "#212121", "volt": 0, "name": { "en": "Qwiic to NAU7802: GND", "de": "Qwiic zum NAU7802: GND" },
+      "ends": [ { "pin": "qwiic.RGND" }, { "pin": "nau.QLGND", "when": { "bus": "qwiic" } } ] },
+    { "id": "qrnv", "layer": "qwiic", "channel": "qwiic", "color": "#e53935", "volt": 5, "name": { "en": "Qwiic to NAU7802: 5 V", "de": "Qwiic zum NAU7802: 5 V" },
+      "ends": [ { "pin": "qwiic.RV" }, { "pin": "nau.QLV", "when": { "bus": "qwiic" }, "testing": true } ] },
+    { "id": "qrnsda", "layer": "qwiic", "channel": "qwiic", "color": "#1e88e5", "volt": 3.3, "name": { "en": "Qwiic to NAU7802: SDA", "de": "Qwiic zum NAU7802: SDA" },
+      "ends": [ { "pin": "qwiic.RSDA" }, { "pin": "nau.QLSDA", "when": { "bus": "qwiic" } } ] },
+    { "id": "qrnscl", "layer": "qwiic", "channel": "qwiic", "color": "#fdd835", "volt": 3.3, "name": { "en": "Qwiic to NAU7802: SCL", "de": "Qwiic zum NAU7802: SCL" },
+      "ends": [ { "pin": "qwiic.RSCL" }, { "pin": "nau.QLSCL", "when": { "bus": "qwiic" } } ] },
+    { "id": "qrsgnd", "layer": "qwiic", "straight": true, "color": "#212121", "volt": 0, "name": { "en": "Qwiic to the climate sensor: GND", "de": "Qwiic zum Klimasensor: GND" },
+      "ends": [ { "pin": "qwiic.RGND" }, { "pin": "sht41.SLGND" } ] },
+    { "id": "qrsv", "layer": "qwiic", "straight": true, "color": "#e53935", "volt": 5, "name": { "en": "Qwiic to the climate sensor: 5 V", "de": "Qwiic zum Klimasensor: 5 V" },
+      "ends": [ { "pin": "qwiic.RV" }, { "pin": "sht41.SLV", "testing": true } ] },
+    { "id": "qrssda", "layer": "qwiic", "straight": true, "color": "#1e88e5", "volt": 3.3, "name": { "en": "Qwiic to the climate sensor: SDA", "de": "Qwiic zum Klimasensor: SDA" },
+      "ends": [ { "pin": "qwiic.RSDA" }, { "pin": "sht41.SLSDA" } ] },
+    { "id": "qrsscl", "layer": "qwiic", "straight": true, "color": "#fdd835", "volt": 3.3, "name": { "en": "Qwiic to the climate sensor: SCL", "de": "Qwiic zum Klimasensor: SCL" },
+      "ends": [ { "pin": "qwiic.RSCL" }, { "pin": "sht41.SLSCL" } ] },
+    { "id": "qsgnd", "layer": "qwiic", "straight": true, "color": "#212121", "volt": 0, "name": { "en": "NAU7802 to the climate sensor: GND", "de": "NAU7802 zum Klimasensor: GND" },
+      "ends": [ { "pin": "nau.QGND" }, { "pin": "sht41n.SLGND" } ] },
+    { "id": "qsv", "layer": "qwiic", "straight": true, "color": "#e53935", "volt": 5, "name": { "en": "NAU7802 to the climate sensor: 5 V", "de": "NAU7802 zum Klimasensor: 5 V" },
+      "ends": [ { "pin": "nau.QV" }, { "pin": "sht41n.SLV", "testing": true } ] },
+    { "id": "qssda", "layer": "qwiic", "straight": true, "color": "#1e88e5", "volt": 3.3, "name": { "en": "NAU7802 to the climate sensor: SDA", "de": "NAU7802 zum Klimasensor: SDA" },
+      "ends": [ { "pin": "nau.QSDA" }, { "pin": "sht41n.SLSDA" } ] },
+    { "id": "qsscl", "layer": "qwiic", "straight": true, "color": "#fdd835", "volt": 3.3, "name": { "en": "NAU7802 to the climate sensor: SCL", "de": "NAU7802 zum Klimasensor: SCL" },
+      "ends": [ { "pin": "nau.QSCL" }, { "pin": "sht41n.SLSCL" } ] },
+
+    { "id": "usbcable", "layer": "power", "color": "#616161", "straight": true, "name": { "en": "USB-C cable", "de": "USB-C-Kabel" },
+      "ends": [ { "pin": "panel.CABLE_L" }, { "pin": "panel_up.CABLE_L" }, { "pin": "plugcable.CABLE" }, { "pin": "plugcable_up.CABLE" } ] },
+    { "id": "plugv", "layer": "power", "color": "#e53935", "volt": 5, "straight": true, "name": { "en": "USB-C 5 V", "de": "USB-C 5 V" },
+      "ends": [ { "pin": "usbsocket.V" }, { "pin": "plugopen.V" } ] },
+    { "id": "plugdm", "layer": "power", "color": "#f5f5f5", "volt": 3.3, "straight": true, "name": "USB D-",
+      "ends": [ { "pin": "usbsocket.DM" }, { "pin": "plugopen.DM" } ] },
+    { "id": "plugdp", "layer": "power", "color": "#43a047", "volt": 3.3, "straight": true, "name": "USB D+",
+      "ends": [ { "pin": "usbsocket.DP" }, { "pin": "plugopen.DP" } ] },
+    { "id": "plugg", "layer": "power", "color": "#212121", "volt": 0, "straight": true, "name": { "en": "USB-C GND", "de": "USB-C GND" },
+      "ends": [ { "pin": "usbsocket.G" }, { "pin": "plugopen.G" } ] },
+
+    { "id": "vbus", "layer": "battery", "color": "#e53935", "volt": 5, "straight": true, "name": { "en": "Battery board 5 V to the WT32", "de": "Akku-Board 5 V zum WT32" },
+      "note": { "en": "Draft, not tested: the battery board feeds the scale through a USB-C plug with open end in the WT32's USB-C socket.",
+                "de": "Entwurf, nicht getestet: Das Akku-Board speist die Waage über einen USB-C-Stecker mit offenem Ende in der USB-C-Buchse des WT32." },
+      "ends": [ { "pin": "unit.VOUT" }, { "pin": "batterypal.VREG" },
+                { "pin": "plugbat.A", "when": { "power": "unit" }, "testing": true }, { "pin": "plugbat.B", "when": { "power": "batterypal" }, "testing": true } ] },
+    { "id": "usbgnd", "layer": "battery", "color": "#212121", "volt": 0, "straight": true, "name": { "en": "Battery board GND to the WT32", "de": "Akku-Board GND zum WT32" },
+      "ends": [ { "pin": "unit.GND" }, { "pin": "batterypal.GNDP" },
+                { "pin": "plugbat.B", "when": { "power": "unit" } }, { "pin": "plugbat.A", "when": { "power": "batterypal" } } ] },
+    { "id": "batp", "layer": "battery", "color": "#e53935", "straight": true, "name": { "en": "Cell +", "de": "Zelle +" },
+      "ends": [ { "pin": "unit.BATP" }, { "pin": "batterypal.BP" }, { "pin": "lipo.PLUS" } ] },
+    { "id": "batm", "layer": "battery", "color": "#212121", "straight": true, "name": { "en": "Cell -", "de": "Zelle -" },
+      "ends": [ { "pin": "unit.BATM" }, { "pin": "batterypal.BM" }, { "pin": "lipo.MINUS" } ] },
+    { "id": "chargecable", "layer": "battery", "color": "#616161", "straight": true, "name": { "en": "USB-C cable for charging", "de": "USB-C-Kabel zum Laden" },
+      "ends": [ { "pin": "chargepanel.CABLE_L", "when": { "power": "batterypal" } }, { "pin": "chargepanel_unit.CABLE_R", "when": { "power": "unit" } },
+                { "pin": "chargeplug_bp.CABLE" }, { "pin": "chargeplug_unit.CABLE" } ] },
+    { "id": "pogop", "layer": "battery", "color": "#e53935", "volt": 5, "straight": true, "name": { "en": "Charging +", "de": "Laden +" },
+      "ends": [ { "pin": "pogo.PL_P", "when": { "power": "batterypal" } }, { "pin": "pogo.PR_P", "when": { "power": "unit" } },
+                { "pin": "batterypal.VIN", "testing": true }, { "pin": "chargeopen_unit.V", "testing": true } ] },
+    { "id": "pogom", "layer": "battery", "color": "#212121", "volt": 0, "straight": true, "name": { "en": "Charging -", "de": "Laden -" },
+      "ends": [ { "pin": "pogo.PL_M", "when": { "power": "batterypal" } }, { "pin": "pogo.PR_M", "when": { "power": "unit" } },
+                { "pin": "batterypal.GNDIN" }, { "pin": "chargeopen_unit.G" } ] },
+
+    { "id": "rs5v", "layer": "cell", "color": "#e53935", "volt": 5, "straight": true, "name": "RS485 +5 V",
+      "ends": [ { "pin": "wt32.J7_5V" }, { "pin": "rs485cell.RED" } ] },
+    { "id": "rsgnd", "layer": "cell", "color": "#212121", "volt": 0, "straight": true, "name": "RS485 GND",
+      "ends": [ { "pin": "wt32.J7_GND" }, { "pin": "rs485cell.BLK" } ] },
+    { "id": "rsb", "layer": "cell", "color": "#f5f5f5", "straight": true, "name": "RS485 B",
+      "ends": [ { "pin": "wt32.J7_B" }, { "pin": "rs485cell.WHT" } ] },
+    { "id": "rsa", "layer": "cell", "color": "#43a047", "straight": true, "name": "RS485 A",
+      "ends": [ { "pin": "wt32.J7_A" }, { "pin": "rs485cell.GRN" } ] },
+
+    { "id": "ep", "layer": "cell", "channel": "cell", "color": "#e53935", "name": "E+",
+      "ends": [ { "pin": "nau.EP" }, { "pin": "hx711.EP" }, { "pin": "cell.RED" } ] },
+    { "id": "em", "layer": "cell", "channel": "cell", "color": "#212121", "name": "E-",
+      "ends": [ { "pin": "nau.EM" }, { "pin": "hx711.EM" }, { "pin": "cell.BLK" } ] },
+    { "id": "ap", "layer": "cell", "channel": "cell", "color": "#43a047", "name": "A+",
+      "ends": [ { "pin": "nau.AP" }, { "pin": "hx711.AP" }, { "pin": "cell.GRN" } ] },
+    { "id": "am", "layer": "cell", "channel": "cell", "color": "#f5f5f5", "name": "A-",
+      "ends": [ { "pin": "nau.AM" }, { "pin": "hx711.AM" }, { "pin": "cell.WHT" } ] }
+  ],
+
+  "channels": {
+    "cell": { "belowLanesMm": 100, "nest": true },
+    "qwiic": { "belowLanesMm": 24, "pitchMm": 1.6, "nest": true }
+  }
+}

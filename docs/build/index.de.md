@@ -100,6 +100,9 @@ Platine. Zwei weitere gehen nur an den PN532.
 - Welche Buchse welches Kabel braucht:
   [Die Stecker am Display](wiring.md#display-connectors).
 
+**Jeder Aufbau als interaktiver Plan:** [Verkabelung, interaktiver Plan](wiring.md#plan).
+Dort wählst du deine Teile und verfolgst jede Leitung von Pin zu Pin.
+
 Ein Video vom Aufbau kommt bald.
 
 ??? more "Plan: Standardaufbau mit NAU7802 und PN532"

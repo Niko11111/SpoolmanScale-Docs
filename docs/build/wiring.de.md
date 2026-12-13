@@ -3,6 +3,18 @@
 Zum Nachschlagen: alle Pins, Stecker und Farben. Die Kurzfassung mit
 Zeichnung steht in der [Bauanleitung, Schritt 4](index.md#4-verkabeln).
 
+## Interaktiver Plan { #plan }
+
+Wähle oben deine Teile, der Plan zeichnet sich neu: Jede Leitung geht vom
+echten Pin aus. Tippe eine Leitung oder einen Pin an, dann siehst du die
+Anschlüsse und worauf du achten musst. Ziehen verschiebt, Mausrad oder zwei
+Finger zoomen.
+
+<div class="wiringplan-embed">Lade den Verkabelungsplan…</div>
+
+*Die Teilebilder sind vorläufig, eigene Fotos folgen. Die Aufbauten mit Akku
+sind ungetestete Entwürfe.*
+
 !!! warning "Wird überarbeitet, Dezember 2026"
     Die [Stückliste](bom.md) hat sich geändert (PN7160, HX711, Klimasensor,
     Lautsprecher), und wir machen noch ein paar Tests zu den Versorgungsspannungen.
@@ -20,17 +32,17 @@ Zeichnung steht in der [Bauanleitung, Schritt 4](index.md#4-verkabeln).
     | PN7160 | VANT | VDD | :material-check: | :material-check: | VEN (I/O 7), IRQ (I/O 8) |
     | NAU7802 | VIN vorerst, siehe unten; wird geprüft | | :material-check: | :material-check: | |
     | HX711 | | VCC | :material-check: | | SCK (I/O 5), DT (I/O 6) |
-    | SHT41, Klima | | VIN | :material-check: | :material-check: | |
+    | SHT41, Klima | V über Qwiic hinter dem NAU7802 | VIN mit HX711 | :material-check: | :material-check: | |
     | Lautsprecher | | | | | eigene SPK-Buchse, 2-polig |
 
     Die Klimasensor-Boards haben zwei Qwiic-Buchsen und Lötpads zum Durchstecken.
-    Du kannst den Sensor direkt anlöten oder mit einem Qwiic-Kabel (QT auf QT) in
-    Reihe hinter den NAU7802 stecken. In Reihe erst, wenn der NAU7802 an 3,3 V
-    läuft: Seine Qwiic-Buchse führt das VIN des NAU7802, in den Tabellen unten
-    sind das 5 V. Das ist einer der Tests.
+    Mit NAU7802 steckt der Sensor an dessen freier Qwiic-Buchse (Kabel QT auf QT)
+    und läuft mit den 5 V der Kette; das läuft in der Praxis, der Pegel auf dem
+    Bus wird noch gemessen. Mit HX711 wird er angelötet und bekommt 3,3 V von
+    DEBUG 2. Der [interaktive Plan](#plan) zeigt jeden Aufbau.
 
     Nie 5 V an einen I2C- oder Datenpin: Der ESP32-S3 verträgt höchstens 3,6 V.
-    Zeichnungen für jeden Aufbau folgen nach den Tests.
+    Der [interaktive Plan](#plan) oben zeichnet jeden Aufbau.
 
 ---
 

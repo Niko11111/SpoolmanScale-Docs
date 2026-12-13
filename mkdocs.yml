@@ -56,6 +56,7 @@ theme:
 
 extra_css:
   - assets/extra.css
+  - assets/wiringplan/wiringplan.css
 
 extra_javascript:
   - assets/lightbox.js
@@ -63,6 +64,12 @@ extra_javascript:
   - assets/shop.js
   - assets/configurator.js
   - assets/parthover.js
+  # Interactive wiring plan; embed.js only acts on a page with a .wiringplan-embed placeholder.
+  - assets/wiringplan/route.js
+  - assets/wiringplan/render.js
+  - assets/wiringplan/view.js
+  - assets/wiringplan/wiringplan.js
+  - assets/wiringplan/embed.js
 
 extra:
   social:

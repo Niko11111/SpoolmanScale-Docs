@@ -1,0 +1,99 @@
+/* Wiring plan. Follows the docs' colours: emerald accent, Inter. Light and dark through
+ * color-scheme, which the docs set per Material palette and the prototype page per data-theme. */
+[data-md-color-scheme="slate"] .wp { color-scheme: dark; }
+[data-md-color-scheme="default"] .wp { color-scheme: light; }
+
+.wp {
+  --wp-bg: light-dark(#ffffff, #161a1f);
+  --wp-stage: light-dark(#f3f5f4, #0f1215);
+  --wp-ink: light-dark(#14181c, #e8ecef);
+  --wp-soft: light-dark(#55606a, #a4aeb7);
+  --wp-line: light-dark(#d9dee2, #2b333b);
+  --wp-accent: #10b981;
+  --wp-accent-ink: light-dark(#047857, #34d399);
+  --wp-edge: light-dark(rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.6));
+  --wp-warn: light-dark(#b45309, #fbbf24);
+  --wp-free: #e53935;
+  color: var(--wp-ink);
+  background: var(--wp-bg);
+  border: 1px solid var(--wp-line);
+  border-radius: 12px;
+  overflow: hidden;
+  font: 15px/1.45 Inter, system-ui, sans-serif;
+}
+.wp * { box-sizing: border-box; min-width: 0; }
+
+.wp-bar { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 12px 16px; border-bottom: 1px solid var(--wp-line); }
+.wp-group { display: flex; flex-direction: column; gap: 4px; }
+.wp-group-t { font-size: 13px; color: var(--wp-soft); }
+.wp-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.wp button { font: inherit; color: inherit; cursor: pointer; }
+.wp-seg button, .wp-chip {
+  min-height: 40px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--wp-line); background: transparent;
+}
+.wp-seg button[aria-pressed="true"] { background: var(--wp-accent); border-color: var(--wp-accent); color: #04231a; font-weight: 600; }
+.wp-chip { min-height: 34px; padding: 4px 12px; font-size: 14px; }
+.wp-chip[aria-pressed="false"] { color: var(--wp-soft); text-decoration: line-through; }
+.wp button:focus-visible { outline: 2px solid var(--wp-accent); outline-offset: 2px; }
+
+.wp-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 320px); }
+@media (max-width: 860px) { .wp-main { grid-template-columns: minmax(0, 1fr); } }
+
+.wp-stage { position: relative; background: var(--wp-stage); height: clamp(380px, 68vh, 760px); }
+.wp-svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; }
+.wp-svg:active { cursor: grabbing; }
+/* Inside the docs, Material styles every svg and list in .md-typeset (height auto, bullets, margins);
+ * the plan needs its own box and plain lists. */
+.md-typeset .wp .wp-svg { height: 100%; max-width: none; }
+.md-typeset .wp ul, .md-typeset .wp ol { list-style: none; margin: 0; padding: 0; }
+.md-typeset .wp li { margin: 0; }
+.wp-zoom { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; }
+.wp-zoom button {
+  min-width: 44px; height: 44px; padding: 0 12px; border-radius: 10px; font-size: 18px;
+  border: 1px solid var(--wp-line); background: var(--wp-bg);
+}
+.wp-zoom button:last-child { font-size: 14px; }
+
+.wp-side { padding: 12px 16px 16px; border-left: 1px solid var(--wp-line); overflow-y: auto; max-height: clamp(380px, 68vh, 760px); }
+@media (max-width: 860px) { .wp-side { border-left: 0; border-top: 1px solid var(--wp-line); max-height: none; } }
+.wp-side h3 { font-size: 13px; font-weight: 600; color: var(--wp-soft); margin: 14px 0 6px; }
+.wp-side h3:first-child { margin-top: 0; }
+.wp-layers { display: flex; flex-wrap: wrap; gap: 6px; }
+.wp-hint { font-size: 13px; color: var(--wp-soft); margin: 12px 0 0; }
+.wp-list, .wp-notes, .wp-ends { list-style: none; margin: 0; padding: 0; }
+.wp-row {
+  width: 100%; display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 2px 10px; align-items: center;
+  text-align: start; padding: 7px 6px; border: 0; border-radius: 8px; background: transparent;
+}
+.wp-row:hover { background: var(--wp-stage); }
+.wp-row-n { font-weight: 600; }
+.wp-row-e { grid-column: 2; font-size: 13px; color: var(--wp-soft); }
+.wp-sw { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--wp-edge); display: inline-block; }
+.wp-note { font-size: 14px; padding: 6px 0 6px 12px; border-left: 3px solid var(--wp-line); margin-bottom: 6px; }
+.wp-note.wp-warn { border-left-color: var(--wp-warn); }
+.wp-back { border: 0; background: transparent; color: var(--wp-accent-ink); padding: 8px 0; min-height: 40px; }
+.wp-side h3.wp-net-t { display: flex; gap: 10px; align-items: center; font-size: 18px; color: var(--wp-ink); }
+.wp-sub-t { font-size: 13px; color: var(--wp-soft); margin: 10px 0 4px; }
+.wp-ends li { padding: 6px 0; border-bottom: 1px solid var(--wp-line); }
+.wp-info { display: block; font-size: 13px; color: var(--wp-soft); }
+.wp-tagline { color: var(--wp-warn); font-size: 13px; }
+
+/* Drawing */
+.wp-wire, .wp-edge { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wp-edge { stroke: var(--wp-edge); }
+.wp-hit { fill: none; stroke: transparent; pointer-events: stroke; cursor: pointer; }
+.wp-pin { stroke: var(--wp-edge); stroke-width: 0.25; }
+.wp-jn { stroke: var(--wp-edge); stroke-width: 0.25; }
+.wp-cap { fill: var(--wp-ink); font-weight: 700; }
+.wp-sub { fill: var(--wp-soft); }
+.wp-tag { fill: #fff; font-weight: 600; paint-order: stroke; stroke: rgba(0, 0, 0, 0.85); stroke-width: 0.35; cursor: pointer; }
+.wp-tag-free { fill: #ffd6d4; }
+.wp-free { fill: none; stroke: var(--wp-free); stroke-width: 0.3; }
+.wp-ph { fill: #2e7d32; stroke: var(--wp-edge); stroke-width: 0.3; stroke-dasharray: 1 0.8; }
+.wp-ph-t { fill: #e8f5e9; }
+.wp-net { transition: opacity 0.15s; }
+.wp-has-sel .wp-net { opacity: 0.15; }
+.wp-has-sel .wp-net.wp-sel { opacity: 1; }
+.wp-net.wp-sel .wp-wire { stroke-width: 1.1; }
+@media (prefers-reduced-motion: reduce) { .wp-net { transition: none; } }

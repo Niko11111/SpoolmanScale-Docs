@@ -98,6 +98,9 @@ Two more go to the PN532 only.
 - Which socket takes which cable:
   [the connectors on the display](wiring.md#display-connectors).
 
+**Every build as an interactive plan:** [Wiring, interactive plan](wiring.md#plan).
+Pick your parts there and follow each wire from pin to pin.
+
 A build video is coming soon.
 
 ??? more "Plan: standard build with NAU7802 and PN532"
