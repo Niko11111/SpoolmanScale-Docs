@@ -141,6 +141,9 @@ A build video is coming soon.
     To click through:
     [plan in Cirkit Designer](https://app.cirkitdesigner.com/project/1a4b242a-5a8b-4db9-ada5-ceace6fd8372){ target="_blank" }.
 
+    The module fits the PN532's slot but needs its own NFC cover, for a new
+    print and for an upgrade alike: [Using the PN7160](case.md#pn7160-cover).
+
     *Firmware 0.9.0 onwards. Older versions do not know the PN7160.*
 
 ??? more "Photos: solder joints on the PN532 and the I/O socket on the display"

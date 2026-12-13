@@ -32,7 +32,8 @@ reads all common filament tags on NTAG and MIFARE Classic: Bambu Lab, Creality C
 Only **OpenPrintTag** (Prusa and others) is out of reach: it uses NFC-V
 (ISO 15693), a radio standard the PN532 cannot receive. The PN7160 reads
 every NFC Forum tag type, OpenPrintTag included, and
-is the safer choice if more makers adopt it. For now it comes from one
+is the safer choice if more makers adopt it. It fits the PN532's slot but
+needs its own NFC cover ([details](case.md#pn7160-cover)). For now it comes from one
 source, Elechouse. Shipping, duty and fees add a lot: the module and two
 cables to Germany came to <!-- parts:delivered-total --> in <!-- parts:asof -->, more than twice the list
 price.

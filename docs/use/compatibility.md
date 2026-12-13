@@ -108,8 +108,9 @@ OpenPrintTag**, off by default). Writing a whole OpenPrintTag is not built yet.
 only SPI and need further control lines on top, and next to the load cell
 converter and the other parts the scale has too few pins left for that: it gets
 complex or does not work at all. The PN7160 module talks I2C like the PN532 and
-has the same shape, so it is a drop-in replacement in the same place in the
-case. Most other readers on the market are much larger. That makes it the
+has the same shape, so it goes into the same place in the case; it needs its
+own NFC cover, see [Using the PN7160](../build/case.md#pn7160-cover).
+Most other readers on the market are much larger. That makes it the
 reader we recommend. We are open to looking at others that meet the same
 criteria, see [Hardware choices](../help/hardware.md#nfc-reader).
 

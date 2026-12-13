@@ -144,6 +144,9 @@ Ein Video vom Aufbau kommt bald.
     Zum Durchklicken:
     [Plan in Cirkit Designer](https://app.cirkitdesigner.com/project/1a4b242a-5a8b-4db9-ada5-ceace6fd8372){ target="_blank" }.
 
+    Das Modul passt ins Fach des PN532, braucht aber ein eigenes NFC-Cover,
+    beim Neudruck wie beim Umrüsten: [Mit dem PN7160](case.md#pn7160-cover).
+
     *Gilt ab Firmware 0.9.0. Ältere Versionen kennen den PN7160 nicht.*
 
 ??? more "Fotos: Lötstellen am PN532 und die I/O-Buchse am Display"

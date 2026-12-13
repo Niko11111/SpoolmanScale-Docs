@@ -102,8 +102,9 @@ beschreiben kann sie noch nicht.
 aber nur SPI und brauchen dazu weitere Steuerleitungen, und neben dem
 Wägezellen-Wandler und den anderen Teilen hat die Waage dafür zu wenig freie
 Pins: Das wird sehr aufwendig oder geht gar nicht. Das PN7160-Modul spricht I2C
-wie der PN532 und hat dieselbe Bauform, ist also ein Drop-in-Ersatz an derselben
-Stelle im Gehäuse. Die meisten anderen Reader auf dem Markt sind deutlich
+wie der PN532 und hat dieselbe Bauform, sitzt also an derselben Stelle im
+Gehäuse; er braucht ein eigenes NFC-Cover, siehe
+[Mit dem PN7160](../build/case.md#pn7160-cover). Die meisten anderen Reader auf dem Markt sind deutlich
 größer. Deshalb ist er der Reader, den wir empfehlen. Andere, die dieselben
 Kriterien erfüllen, schauen wir uns gern an, siehe
 [Hardware-Entscheidungen](../help/hardware.md#nfc-reader).

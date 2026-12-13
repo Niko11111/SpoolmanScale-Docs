@@ -33,7 +33,8 @@ Bambu Lab, Creality CFS, Snapmaker, Anycubic ACE, TigerTag, OpenSpool und FilaMa
 ihm nicht: Es funkt nach NFC-V (ISO 15693), das der PN532 nicht empfängt. Der
 PN7160 liest alle Tag-Typen des NFC Forums, OpenPrintTag eingeschlossen, und
 ist die sichere Wahl, falls weitere
-Hersteller darauf setzen. Ihn gibt es derzeit nur bei Elechouse. Versand, Zoll
+Hersteller darauf setzen. Er passt ins Fach des PN532, braucht
+aber ein eigenes NFC-Cover ([Details](case.md#pn7160-cover)). Ihn gibt es derzeit nur bei Elechouse. Versand, Zoll
 und Gebühren kommen kräftig dazu: Modul und zwei Kabel nach Deutschland
 kosteten im <!-- parts:asof --> zusammen <!-- parts:delivered-total -->, mehr als das Doppelte des
 Listenpreises.
