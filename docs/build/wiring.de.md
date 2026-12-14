@@ -11,6 +11,8 @@ Anschlüsse und worauf du achten musst. Ziehen verschiebt, Strg/Cmd mit
 Mausrad oder zwei Finger zoomen. Derselbe Plan steht in der
 [Stückliste](bom.md#select-your-build) unter deiner Auswahl.
 
+Kabelfarben können abweichen; klicke auf einen Farbpunkt, um sie an deine Kabel anzupassen und deinen Aufbau leichter verständlich zu machen.
+
 <div class="wiringplan-embed">Lade den Verkabelungsplan…</div>
 
 *Die Teilebilder sind vorläufig, eigene Fotos folgen. Die Aufbauten mit Akku

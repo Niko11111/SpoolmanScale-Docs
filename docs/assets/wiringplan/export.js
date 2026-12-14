@@ -69,9 +69,16 @@
   }
 
   // world: the drawing's group on screen; bounds in mm; background: the colour behind the drawing.
-  function savePng(world, bounds, background, fileName) {
+  function savePng(world, bounds, background, fileName, colours = {}) {
     const copy = world.cloneNode(true);
     inlinePaint(world, copy);
+    // Override paint on the export copy only, so saving original colours leaves the live plan intact.
+    for (const net of copy.querySelectorAll(".wp-net")) {
+      const colour = colours[net.dataset.net];
+      if (!colour) continue;
+      for (const wire of net.querySelectorAll(".wp-wire")) wire.style.stroke = colour;
+      for (const dot of net.querySelectorAll(".wp-pin, .wp-jn")) dot.style.fill = colour;
+    }
     copy.removeAttribute("transform");
     return embedImages(copy).then(() => {
       const w = bounds.x1 - bounds.x0;

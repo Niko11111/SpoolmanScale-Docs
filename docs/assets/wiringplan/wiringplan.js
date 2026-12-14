@@ -4,6 +4,7 @@
  *
  * options: data (wiring.json, parsed), base (URL of the folder with parts/), lang ("de" or "en"),
  * choice (optional start choice, same shape as the configurator's), onChoice(choice) (optional),
+ * colours (optional net-id to hex map), onColours(colours) (optional URL update callback),
  * menu (optional; false hides the choice bar when the page chooses for the plan).
  * Needs route.js, render.js and view.js loaded first.
  */
@@ -16,22 +17,37 @@
   // How long a button shows what it just did, such as "Link copied".
   const FLASH_MS = 2000;
 
+  const COLOURS = [
+    ["#e53935", "Red", "Rot"], ["#212121", "Black", "Schwarz"],
+    ["#ffffff", "White", "Weiß"], ["#fdd835", "Yellow", "Gelb"],
+    ["#43a047", "Green", "Grün"], ["#1e88e5", "Blue", "Blau"],
+    ["#fb8c00", "Orange", "Orange"], ["#8e24aa", "Purple", "Violett"],
+    ["#795548", "Brown", "Braun"], ["#757575", "Grey", "Grau"],
+    ["#ec407a", "Pink", "Rosa"], ["#00acc1", "Turquoise", "Türkis"],
+  ];
+
   const UI = {
     de: {
+      colour: "Kabelfarbe: {net}", resetColour: "Originalfarbe", closeColours: "Schließen",
+      colourHint: "Kabelfarben können abweichen; klicke auf einen Farbpunkt, um sie an deine Kabel anzupassen und deinen Aufbau leichter verständlich zu machen.",
       title: "Verkabelung", zoomIn: "Vergrößern", zoomOut: "Verkleinern", fit: "Einpassen", layers: "Ebenen",
       connections: "Deine Verbindungen", careful: "Darauf achten", back: "Alle Verbindungen", testing: "wird geprüft",
       hint: "Leitung oder Pin antippen für Details. Rot umrandete Pins bleiben frei. Ziehen verschiebt, Strg/Cmd und Mausrad zoomen, am Handy zwei Finger.",
       planTitle: "SpoolmanScale, Verkabelung: {build}",
       testingNote: "{pin}: wird gerade geprüft.", ends: "Anschlüsse", volt: "Spannung",
+      customColours: "Mit eigenen Farben", originalColours: "Mit Originalfarben",
       copyLink: "Link kopieren", copied: "Link kopiert", linkHere: "Link zu diesem Plan:",
       saveImage: "Als Bild speichern", saving: "Bild wird erstellt", imageFailed: "Bild fehlgeschlagen",
     },
     en: {
+      colour: "Wire colour: {net}", resetColour: "Original colour", closeColours: "Close",
+      colourHint: "Cable colours vary; click a coloured circle to match your wires to make your build easier to understand.",
       title: "Wiring", zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit", layers: "Layers",
       connections: "Your connections", careful: "Watch out", back: "All connections", testing: "being checked",
       hint: "Tap a wire or pin for details. Pins ringed in red stay free. Drag to pan, Ctrl/Cmd and wheel to zoom, two fingers on a phone.",
       planTitle: "SpoolmanScale wiring: {build}",
       testingNote: "{pin}: being checked.", ends: "Connections", volt: "Voltage",
+      customColours: "With custom colours", originalColours: "With original colours",
       copyLink: "Copy link", copied: "Link copied", linkHere: "Link to this plan:",
       saveImage: "Save as image", saving: "Making the image", imageFailed: "Image failed",
     },
@@ -97,7 +113,7 @@
     const lang = options.lang === "de" ? "de" : "en";
     const ui = UI[lang];
     const t = (value) => root.WiringRender.text(value, lang);
-    const state = { choice: validChoice(data, options.choice || {}), hidden: new Set(), selected: null, pin: null, routed: null, title: "", link: null };
+    const state = { choice: validChoice(data, options.choice || {}), hidden: new Set(), selected: null, pin: null, palette: null, colours: options.colours || {}, routed: null, title: "", link: null };
 
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
@@ -109,6 +125,7 @@
     const side = h("aside", { class: "wp-side" });
     const stage = h("div", { class: "wp-stage" }, svg, zoomButtons());
     // Built once and kept at the top of the side panel, so a redraw never replaces a button mid-action.
+    const shareControls = [];
     const shareRow = shareButtons();
     // menu: false leaves the choice to the page (the parts list's configurator drives the plan).
     const box = h("div", { class: "wp" }, options.menu === false ? null : bar, h("div", { class: "wp-main" }, stage, side));
@@ -123,11 +140,54 @@
         button(ui.fit, ui.fit, () => camera.fit(fitBounds())));
     }
 
-    // options.share: { link(choice), fileName(choice) } from the page; without it no share buttons.
+    // Keep these controls mounted while the connection panel redraws.
     function shareButtons() {
       if (!options.share) return null;
-      const button = (text, fn) => h("button", { type: "button", on: { click: (event) => fn(event.currentTarget) } }, text);
-      return h("div", { class: "wp-share" }, button(ui.copyLink, copyLink), button(ui.saveImage, saveImage));
+      const action = (label, run) => {
+        const main = h("button", { type: "button" }, label);
+        const panel = h("div", { class: "wp-share-options", hidden: true, role: "group", "aria-label": label });
+        const close = () => { closeShareMenus(); main.focus(); };
+        for (const [text, custom] of [[ui.customColours, true], [ui.originalColours, false]]) {
+          panel.append(h("button", { type: "button", on: { click: () => { close(); run(main, custom); } } }, text));
+        }
+        const open = () => {
+          if (!Object.keys(state.colours).length || main.disabled) return;
+          closeShareMenus();
+          panel.hidden = false;
+          main.setAttribute("aria-expanded", "true");
+        };
+        main.addEventListener("click", () => {
+          if (!Object.keys(state.colours).length) return run(main, false);
+          open();
+        });
+        shareControls.push({ main, panel });
+        const action = h("div", { class: "wp-share-action", on: {
+          pointerenter: (event) => { if (event.pointerType === "mouse") open(); },
+          pointerleave: (event) => { if (event.pointerType === "mouse") closeShareMenus(); },
+          focusin: (event) => { if (!action.contains(event.relatedTarget)) open(); },
+          focusout: (event) => { if (!action.contains(event.relatedTarget)) closeShareMenus(); },
+          keydown: (event) => {
+            if (event.key === "Escape") { event.preventDefault(); close(); }
+          },
+        } }, main, panel);
+        return action;
+      };
+      return h("div", { class: "wp-share" }, action(ui.copyLink, copyLink), action(ui.saveImage, saveImage));
+    }
+
+    function closeShareMenus() {
+      for (const { main, panel } of shareControls) {
+        panel.hidden = true;
+        if (main.hasAttribute("aria-expanded")) main.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    function updateShareButtons() {
+      const custom = Object.keys(state.colours).length > 0;
+      for (const { main, panel } of shareControls) {
+        if (custom) main.setAttribute("aria-expanded", String(!panel.hidden));
+        else { panel.hidden = true; main.removeAttribute("aria-expanded"); }
+      }
     }
 
     function flash(button, text) {
@@ -138,8 +198,8 @@
     }
 
     // Without clipboard access (an http page, a refusal) the link shows in the side panel to copy by hand.
-    function copyLink(button) {
-      const url = options.share.link(state.choice);
+    function copyLink(button, custom) {
+      const url = options.share.link(state.choice, custom ? { ...state.colours } : {});
       const shown = () => { state.link = url; state.selected = null; state.pin = null; applyView(); };
       if (!navigator.clipboard) return shown();
       navigator.clipboard.writeText(url).then(() => flash(button, ui.copied), (err) => {
@@ -148,12 +208,15 @@
       });
     }
 
-    function saveImage(button) {
+    function saveImage(button, custom) {
       if (state.selected || state.pin) select(null);
       button.disabled = true;
       button.textContent = ui.saving;
       const background = getComputedStyle(stage).backgroundColor;
-      root.WiringExport.savePng(world, fitBounds(), background, options.share.fileName(state.choice))
+      const originals = custom ? {} : Object.fromEntries(R.layout(data, state.choice).nets.map(({ net }) => [net.id, net.color]));
+      const name = options.share.fileName(state.choice);
+      const fileName = custom ? name.replace(/\.png$/i, "-custom-colours.png") : name;
+      root.WiringExport.savePng(world, fitBounds(), background, fileName, originals)
         .catch((err) => {
           console.error("wiring plan: saving the image failed", err);
           return ui.imageFailed;
@@ -195,6 +258,16 @@
 
     function draw(refit) {
       state.routed = R.layout(data, state.choice);
+      // Only visible nets with a valid, non-default colour belong in the URL.
+      state.colours = Object.fromEntries(state.routed.nets.flatMap(({ net }) => {
+        const colour = state.colours[net.id];
+        return typeof colour === "string" && /^#[0-9a-f]{6}$/i.test(colour) && colour.toLowerCase() !== net.color.toLowerCase()
+          ? [[net.id, colour.toLowerCase()]] : [];
+      }));
+      state.routed.nets = state.routed.nets.map((n) => ({ ...n, net: {
+        ...n.net, color: state.colours[n.net.id] || n.net.color,
+      } }));
+      if (!state.routed.nets.some((n) => n.net.id === state.palette)) state.palette = null;
       const meta = {
         title: fill(ui.planTitle, { build: buildName() }),
       };
@@ -207,6 +280,7 @@
     }
 
     function applyView() {
+      updateShareButtons();
       for (const el of world.querySelectorAll("[data-layer]")) el.style.display = state.hidden.has(el.dataset.layer) ? "none" : "";
       box.classList.toggle("wp-has-sel", !!state.selected);
       for (const el of world.querySelectorAll(".wp-net")) el.classList.toggle("wp-sel", el.dataset.net === state.selected);
@@ -216,11 +290,11 @@
       });
     }
 
-    function setChoice(change) {
+    function setChoice(change, notify = true) {
       state.choice = validChoice(data, { ...state.choice, ...change });
       state.link = null;
-      if (options.onChoice) options.onChoice({ ...state.choice });
       draw(true);
+      if (notify && options.onChoice) options.onChoice({ ...state.choice }, { ...state.colours });
     }
 
     function renderBar() {
@@ -272,16 +346,56 @@
     }
 
     function swatch(net) {
-      return h("span", { class: "wp-sw", style: `--c:${net.color}` });
+      return h("span", { class: "wp-sw", style: `--c:${net.color}`, "aria-hidden": "true" });
+    }
+
+    function colourButton(net) {
+      const label = fill(ui.colour, { net: t(net.name) });
+      return h("button", {
+        type: "button", class: "wp-colour-button", "data-key": `colour-${net.id}`,
+        "aria-label": label, title: label, "aria-expanded": String(state.palette === net.id),
+        on: { click: () => { state.palette = state.palette === net.id ? null : net.id; applyView(); } },
+      }, swatch(net));
+    }
+
+    function setColour(net, colour) {
+      closeShareMenus();
+      if (colour) state.colours[net.id] = colour;
+      else delete state.colours[net.id];
+      state.link = null;
+      draw(false);
+      if (options.onColours) options.onColours({ ...state.colours });
+    }
+
+    function colourPalette(net) {
+      if (state.palette !== net.id) return null;
+      const close = () => {
+        state.palette = null;
+        applyView();
+        side.querySelector(`[data-key="colour-${CSS.escape(net.id)}"]`)?.focus();
+      };
+      return h("div", {
+        class: "wp-colour-palette", role: "group", "aria-label": fill(ui.colour, { net: t(net.name) }),
+        on: { keydown: (event) => { if (event.key === "Escape") { event.preventDefault(); close(); } } },
+      }, h("p", { class: "wp-colour-title" }, fill(ui.colour, { net: t(net.name) })),
+      h("div", { class: "wp-colour-options" }, COLOURS.map(([hex, en, de]) =>
+        h("button", {
+          type: "button", class: "wp-colour-option", "data-key": `colour-${net.id}-${hex.slice(1)}`,
+          "aria-pressed": String(net.color.toLowerCase() === hex),
+          on: { click: () => setColour(net, hex) },
+        }, swatch({ color: hex }), lang === "de" ? de : en))),
+      h("div", { class: "wp-colour-actions" },
+        h("button", { type: "button", "data-key": `reset-${net.id}`, on: { click: () => setColour(net, null) } }, ui.resetColour),
+        h("button", { type: "button", on: { click: close } }, ui.closeColours)));
     }
 
     function overview() {
       const rows = state.routed.nets.map((n) => h("li", {},
-        h("button", { type: "button", class: "wp-row", "data-key": `net-${n.net.id}`, on: { click: () => select(n.net.id) } },
-          swatch(n.net),
-          h("span", { class: "wp-row-n" }, t(n.net.name)),
-          h("span", { class: "wp-row-e" }, endsLine(n)))));
-      return [h("p", { class: "wp-hint" }, ui.hint), h("h3", {}, ui.connections), h("ul", { class: "wp-list" }, rows),
+        h("div", { class: "wp-connection" }, colourButton(n.net),
+          h("button", { type: "button", class: "wp-row", "data-key": `net-${n.net.id}`, on: { click: () => select(n.net.id) } },
+            h("span", { class: "wp-row-n" }, t(n.net.name)),
+            h("span", { class: "wp-row-e" }, endsLine(n)))), colourPalette(n.net)));
+      return [h("p", { class: "wp-hint" }, ui.hint), h("p", { class: "wp-hint" }, ui.colourHint), h("h3", {}, ui.connections), h("ul", { class: "wp-list" }, rows),
         h("h3", {}, ui.careful), notesList()];
     }
 
@@ -307,8 +421,8 @@
       const volt = n.net.volt !== undefined ? h("p", {}, `${ui.volt}: ${String(n.net.volt).replace(".", lang === "de" ? "," : ".")} V`) : null;
       return [
         h("button", { type: "button", class: "wp-back", "data-key": "back", on: { click: () => select(null) } }, `← ${ui.back}`),
-        h("h3", { class: "wp-net-t" }, swatch(n.net), t(n.net.name)),
-        volt, h("p", { class: "wp-sub-t" }, ui.ends), h("ul", { class: "wp-ends" }, ends),
+        h("h3", { class: "wp-net-t" }, colourButton(n.net), t(n.net.name)),
+        colourPalette(n.net), h("p", { class: "wp-hint" }, ui.colourHint), volt, h("p", { class: "wp-sub-t" }, ui.ends), h("ul", { class: "wp-ends" }, ends),
         n.net.note ? h("p", { class: "wp-note wp-info-n" }, t(n.net.note)) : null,
       ];
     }
@@ -316,6 +430,7 @@
     function select(id) {
       state.selected = state.selected === id ? null : id;
       state.pin = null;
+      state.palette = null;
       applyView();
     }
 
@@ -359,8 +474,14 @@
       if (screenTransform) world.setAttribute("transform", screenTransform);
     });
 
+    box.addEventListener("click", (event) => {
+      if (!event.target.closest(".wp-share-action")) closeShareMenus();
+    });
     draw(true);
-    return { setChoice, getChoice: () => ({ ...state.choice }) };
+    return {
+      setChoice, getChoice: () => ({ ...state.choice }), getColours: () => ({ ...state.colours }),
+      setColours: (colours) => { state.colours = colours; state.link = null; draw(false); },
+    };
   }
 
   root.WiringPlan = { mount };
