@@ -25,16 +25,16 @@
   },
 
   "parts": {
-    "wt32": { "name": "WT32-SC01 Plus", "offers": [
+    "wt32": { "plan": "wt32", "name": "WT32-SC01 Plus", "offers": [
       { "shop": "aliexpress", "seller": "wt32", "eur": 45, "url": "https://de.aliexpress.com/item/1005006050379552.html" },
       { "shop": "digikey", "usd": 30, "eur": 32, "suggest": true,
         "url": { "en": "https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/104990762/17180805",
                  "de": "https://www.digikey.de/de/products/detail/seeed-technology-co-ltd/104990762/17180805" } } ] },
-    "pn532": { "name": "PN532 V3", "offers": [
+    "pn532": { "plan": "pn532", "name": "PN532 V3", "offers": [
       { "shop": "aliexpress", "seller": "pn532", "eur": 4, "eurMax": 6, "url": "https://a.aliexpress.com/_ExScN8M" } ] },
-    "pn7160": { "name": { "en": "PN7160 module, I2C", "de": "PN7160-Modul, I2C" }, "offers": [
+    "pn7160": { "plan": "pn7160", "name": { "en": "PN7160 module, I2C", "de": "PN7160-Modul, I2C" }, "offers": [
       { "shop": "elechouse", "usd": 22, "url": "https://www.elechouse.com/product/pn7160-nfc-rfid-module/" } ] },
-    "nau": { "name": "NAU7802 (Adafruit 4538)", "offers": [
+    "nau": { "plan": "nau", "name": "NAU7802 (Adafruit 4538)", "offers": [
       { "shop": "aliexpress", "seller": "nau", "url": "https://de.aliexpress.com/item/1005011685825986.html" },
       { "shop": "aliexpress", "seller": "nau_screw", "eur": 12, "label": { "en": "AliExpress, with screw terminal", "de": "AliExpress, mit Schraubklemme" },
         "url": "https://de.aliexpress.com/item/1005012212902964.html" },
@@ -42,67 +42,67 @@
       { "shop": "digikey", "usd": 6, "eur": 6, "suggest": true,
         "url": { "en": "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4538/16584123",
                  "de": "https://www.digikey.de/de/products/detail/adafruit-industries-llc/4538/16584123" } } ] },
-    "hx711": { "name": "HX711", "offers": [
+    "hx711": { "plan": "hx711", "name": "HX711", "offers": [
       { "shop": "aliexpress", "seller": "cell", "eur": 2, "variant": "HX711 AD Module", "url": "https://de.aliexpress.com/item/1005010026091660.html" } ] },
-    "cell": { "name": { "en": "Load cell YZC-133, 2 kg", "de": "Wägezelle YZC-133, 2 kg" }, "offers": [
+    "cell": { "plan": "cell", "name": { "en": "Load cell YZC-133, 2 kg", "de": "Wägezelle YZC-133, 2 kg" }, "offers": [
       { "shop": "aliexpress", "seller": "cell_other", "url": "https://a.aliexpress.com/_EuhhVF2" },
       { "shop": "aliexpress", "seller": "cell", "eur": 4, "variant": "2kg", "suggest": true,
         "extra": { "en": "HX711 in the same shop", "de": "HX711 im selben Shop" },
         "url": "https://de.aliexpress.com/item/1005010026091660.html" } ] },
-    "cable8_elec": { "when": { "reader": "pn7160" }, "qty": 2, "name": { "en": "8-pin cable MX1.25", "de": "8-Pin-Kabel MX1.25" }, "offers": [
+    "cable8_elec": { "plan": false, "when": { "reader": "pn7160" }, "qty": 2, "name": { "en": "8-pin cable MX1.25", "de": "8-Pin-Kabel MX1.25" }, "offers": [
       { "shop": "elechouse", "usd": 1, "url": "https://www.elechouse.com/product/mx1-25mm-to-single-p-header-cable-8p/" } ] },
-    "cable8_dk": { "when": { "reader": "pn532" }, "qty": 2, "name": { "en": "8-pin cable MX1.25", "de": "8-Pin-Kabel MX1.25" }, "offers": [
+    "cable8_dk": { "plan": false, "when": { "reader": "pn532" }, "qty": 2, "name": { "en": "8-pin cable MX1.25", "de": "8-Pin-Kabel MX1.25" }, "offers": [
       { "shop": "digikey", "eur": 4,
         "url": { "en": "https://www.digikey.com/en/products/detail/molex/2181120802/14309246",
                  "de": "https://www.digikey.de/en/products/detail/molex/2181120802/14309246" } } ] },
-    "qwiic": { "name": { "en": "Qwiic cable QT to QT", "de": "Qwiic-Kabel QT auf QT" }, "offers": [
+    "qwiic": { "plan": false, "name": { "en": "Qwiic cable QT to QT", "de": "Qwiic-Kabel QT auf QT" }, "offers": [
       { "shop": "aliexpress", "seller": "qwiic", "eur": 2, "pack": 3, "suggest": true, "url": "https://de.aliexpress.com/item/1005011904682215.html" },
       { "shop": "amazon_de", "eur": 9, "pack": 12, "extra": { "en": "QT to QT in four lengths, four with Dupont ends", "de": "QT auf QT in vier Längen, vier mit Dupont-Ende" }, "url": "https://www.amazon.de/dp/B0HB5F48YD" },
       { "shop": "amazon_us", "usd": 10, "pack": 12, "extra": { "en": "QT to QT in four lengths, four with Dupont ends", "de": "QT auf QT in vier Längen, vier mit Dupont-Ende" }, "url": "https://www.amazon.com/dp/B08HQ1VSVL" } ] },
-    "qwiic_pigtail": { "name": { "en": "Qwiic cable with open end, JST SH 1.0, 4-pin", "de": "Qwiic-Kabel mit offenem Ende, JST SH 1.0, 4-polig" }, "offers": [
+    "qwiic_pigtail": { "plan": false, "name": { "en": "Qwiic cable with open end, JST SH 1.0, 4-pin", "de": "Qwiic-Kabel mit offenem Ende, JST SH 1.0, 4-polig" }, "offers": [
       { "shop": "aliexpress", "seller": "qwiic_pigtail", "eur": 3, "pack": 5, "suggest": true, "variant": "SH1.0MM, Length 200mm, 4P",
         "extra": { "en": "pick SH1.0MM, not 1.25MM (that is the display's plug); the German shop calls 4P \"4 Uhr\"",
                    "de": "SH1.0MM wählen, nicht 1.25MM (das ist der Display-Stecker); 4P heißt im Shop „4 Uhr“" },
         "url": "https://de.aliexpress.com/item/1005007331249512.html" } ] },
-    "qwiic_adapter": { "name": { "en": "Qwiic adapter, JST SH to 2.54 mm pins", "de": "Qwiic-Adapter, JST SH auf Stiftleiste 2,54 mm" }, "offers": [
+    "qwiic_adapter": { "plan": "qwiic", "name": { "en": "Qwiic adapter, JST SH to 2.54 mm pins", "de": "Qwiic-Adapter, JST SH auf Stiftleiste 2,54 mm" }, "offers": [
       { "shop": "aliexpress", "seller": "qwiic_adapter", "eur": 2, "variant": "STJF", "url": "https://de.aliexpress.com/item/1005006917656403.html" } ] },
-    "qwiic_hub": { "name": { "en": "Qwiic hub, passive, 4 or 5 STEMMA QT sockets", "de": "Qwiic-Hub, passiv, 4 oder 5 STEMMA-QT-Buchsen" }, "offers": [
+    "qwiic_hub": { "plan": "qhub", "name": { "en": "Qwiic hub, passive, 4 or 5 STEMMA QT sockets", "de": "Qwiic-Hub, passiv, 4 oder 5 STEMMA-QT-Buchsen" }, "offers": [
       { "shop": "aliexpress", "seller": "qwiic_hub", "eur": 4, "suggest": true, "url": "https://de.aliexpress.com/item/1005013643976830.html",
         "extra": { "en": "copy of the Adafruit 5625, 5 sockets", "de": "Nachbau des Adafruit 5625, 5 Buchsen" } },
       { "shop": "amazon_de", "eur": 10, "url": "https://www.amazon.de/dp/B0BPN3WCV3",
         "extra": { "en": "Adafruit 5625, 5 sockets", "de": "Adafruit 5625, 5 Buchsen" } },
       { "shop": "amazon_us", "usd": 7, "url": "https://www.amazon.com/dp/B09M9BX55S",
         "extra": { "en": "SparkFun Qwiic MultiPort, 4 sockets", "de": "SparkFun Qwiic MultiPort, 4 Buchsen" } } ] },
-    "usb_pigtail": { "name": { "en": "USB-C panel mount cable", "de": "USB-C-Einbaukabel" }, "offers": [
+    "usb_pigtail": { "plan": ["panel", "plugcable", "panel_up", "plugcable_up"], "name": { "en": "USB-C panel mount cable", "de": "USB-C-Einbaukabel" }, "offers": [
       { "shop": "aliexpress", "seller": "usb_pigtail", "eur": 6, "shippingEur": 6, "url": "https://de.aliexpress.com/item/1005003488021890.html" } ] },
-    "usb_plug": { "name": { "en": "USB-C plug, open end", "de": "USB-C-Stecker, offenes Ende" }, "offers": [
+    "usb_plug": { "plan": ["plugopen", "plugbat"], "name": { "en": "USB-C plug, open end", "de": "USB-C-Stecker, offenes Ende" }, "offers": [
       { "shop": "aliexpress", "seller": "usb_plug", "eur": 2, "variant": "Type C 4Pin 25CM", "label": { "en": "Plug", "de": "Stecker" },
         "url": "https://de.aliexpress.com/item/1005010499911527.html" } ] },
-    "usb_socket": { "name": { "en": "USB-C socket with plate", "de": "USB-C-Buchse mit Platte" }, "offers": [
+    "usb_socket": { "plan": "usbsocket", "name": { "en": "USB-C socket with plate", "de": "USB-C-Buchse mit Platte" }, "offers": [
       { "shop": "aliexpress", "seller": "usb_socket", "eur": 2, "pack": 5, "variant": "4Pin", "label": { "en": "Socket", "de": "Buchse" },
         "url": "https://de.aliexpress.com/item/1005007596840310.html" } ] },
-    "sht41": { "name": { "en": "Climate sensor SHT41", "de": "Klimasensor SHT41" }, "offers": [
+    "sht41": { "plan": ["sht41", "sht41n"], "name": { "en": "Climate sensor SHT41", "de": "Klimasensor SHT41" }, "offers": [
       { "shop": "adafruit", "usd": 6, "label": "Adafruit 5776", "url": "https://www.adafruit.com/product/5776" },
       { "shop": "aliexpress", "seller": "sht41", "eur": 4, "variant": "SHT41", "suggest": true, "url": "https://de.aliexpress.com/item/1005005699292310.html" } ] },
-    "speaker": { "name": { "en": "Speaker 8 Ohm 2 W", "de": "Lautsprecher 8 Ohm 2 W" }, "offers": [
+    "speaker": { "plan": "speaker", "name": { "en": "Speaker 8 Ohm 2 W", "de": "Lautsprecher 8 Ohm 2 W" }, "offers": [
       { "shop": "aliexpress", "seller": "speaker", "eur": 2, "suggest": true, "url": "https://de.aliexpress.com/item/1005008777164016.html" },
       { "shop": "adafruit", "label": "Adafruit 3923", "url": "https://www.adafruit.com/product/3923" } ] },
-    "ntag": { "supply": true, "name": { "en": "NTAG215 stickers", "de": "NTAG215-Sticker" }, "offers": [
+    "ntag": { "plan": false, "supply": true, "name": { "en": "NTAG215 stickers", "de": "NTAG215-Sticker" }, "offers": [
       { "shop": "aliexpress", "seller": "ntag", "eur": 8, "pack": 50, "url": "https://de.aliexpress.com/item/1005012748390237.html" } ] },
-    "mifare": { "supply": true, "name": "MIFARE Classic 1K", "offers": [
+    "mifare": { "plan": false, "supply": true, "name": "MIFARE Classic 1K", "offers": [
       { "shop": "aliexpress", "seller": "mifare", "eur": 4, "pack": 20, "url": "https://de.aliexpress.com/item/1005013651517231.html" } ] },
-    "debug": { "supply": true, "name": { "en": "Debug board ZXACC-ESPDB", "de": "Debug-Board ZXACC-ESPDB" }, "offers": [
+    "debug": { "plan": false, "supply": true, "name": { "en": "Debug board ZXACC-ESPDB", "de": "Debug-Board ZXACC-ESPDB" }, "offers": [
       { "shop": "aliexpress", "seller": "debug", "eur": 9, "url": "https://a.aliexpress.com/_Eu5Y0Ug" } ] },
-    "screws": { "name": { "en": "Screws, wire, heat shrink", "de": "Schrauben, Litze, Schrumpfschlauch" }, "offers": [
+    "screws": { "plan": false, "name": { "en": "Screws, wire, heat shrink", "de": "Schrauben, Litze, Schrumpfschlauch" }, "offers": [
       { "shop": "local", "eur": 5, "label": { "en": "see Other material", "de": "siehe Weiteres Material" },
         "url": { "en": "#other-material", "de": "#weiteres-material" } } ] },
-    "wago221": { "name": { "en": "Lever connectors WAGO 221, 5-way (221-415)", "de": "Hebelklemmen WAGO 221, 5-fach (221-415)" }, "offers": [
+    "wago221": { "plan": ["wv5", "wgnd", "wsda", "wscl", "wv33"], "name": { "en": "Lever connectors WAGO 221, 5-way (221-415)", "de": "Hebelklemmen WAGO 221, 5-fach (221-415)" }, "offers": [
       { "shop": "local", "eur": 6, "pack": 5, "label": { "en": "see Other material", "de": "siehe Weiteres Material" },
         "url": { "en": "#other-material", "de": "#weiteres-material" } } ] },
-    "stripboard": { "name": { "en": "Stripboard, a small piece", "de": "Streifenrasterplatine, ein kleines Stück" }, "offers": [
+    "stripboard": { "plan": "distpcb", "name": { "en": "Stripboard, a small piece", "de": "Streifenrasterplatine, ein kleines Stück" }, "offers": [
       { "shop": "local", "eur": 3, "label": { "en": "see Other material", "de": "siehe Weiteres Material" },
         "url": { "en": "#other-material", "de": "#weiteres-material" } } ] },
-    "screwterm6": { "name": { "en": "Screw terminal, 6-pin, 2.54 mm pitch", "de": "Schraubklemme, 6-polig, Raster 2,54 mm" }, "offers": [
+    "screwterm6": { "plan": "nauterm", "name": { "en": "Screw terminal, 6-pin, 2.54 mm pitch", "de": "Schraubklemme, 6-polig, Raster 2,54 mm" }, "offers": [
       { "shop": "local", "eur": 2, "label": { "en": "see Other material", "de": "siehe Weiteres Material" },
         "url": { "en": "#other-material", "de": "#weiteres-material" } } ] }
   },

@@ -13,7 +13,10 @@ with placeholders:
     <!-- parts:total -->            the parts total without shipping, e.g. 59 to 92 €
 
 The build fails on a broken reference (unknown part, shop or image), so a typo
-in the data never reaches the site. Price conversion must match price() in
+in the data never reaches the site. Every part also says where it is in the
+wiring plan ("plan": part ids of wiring.json or distribution.json, or false for
+a part without wires such as screws or tags), so a new part cannot be added
+without deciding whether the plan shows it. Price conversion must match price() in
 configurator.js: the missing currency is converted and rounded up.
 """
 
@@ -27,6 +30,7 @@ from mkdocs.exceptions import PluginError
 
 DATA_PATH = os.path.join("assets", "parts.json")
 IMAGE_DIR = os.path.join("assets", "images", "parts")
+PLAN_FILES = [os.path.join("assets", "wiringplan", name) for name in ("wiring.json", "distribution.json")]
 PLACEHOLDER = re.compile(r"<!-- parts:([a-z-]+) -->")
 # Guards the round-up against float noise such as 4 * 1.17 = 4.680000000000001.
 ROUND_EPSILON = 1e-9
@@ -240,13 +244,36 @@ def check(data, docs_dir):
     return problems
 
 
+def plan_parts(docs_dir):
+    """The part ids the wiring plan draws, from its data and its experimental variants."""
+    ids = set()
+    for name in PLAN_FILES:
+        with open(os.path.join(docs_dir, name), encoding="utf-8") as handle:
+            ids.update(json.load(handle).get("parts", {}))
+    return ids
+
+
+def check_plan(data, docs_dir):
+    """Every part names its place in the wiring plan, or false; returns a list of problems."""
+    drawn = plan_parts(docs_dir)
+    problems = []
+    for pid, part in data["parts"].items():
+        if "plan" not in part:
+            problems.append('%s: add "plan": the wiring plan part id(s) it is drawn as, or false '
+                            'if it has no wires (see README, "Wiring plan")' % pid)
+            continue
+        ids = part["plan"] if isinstance(part["plan"], list) else [part["plan"]] if part["plan"] else []
+        problems += ["%s: plan part %s is not in the wiring plan" % (pid, i) for i in ids if i not in drawn]
+    return problems
+
+
 def load(docs_dir):
     path = os.path.join(docs_dir, DATA_PATH)
     mtime = os.path.getmtime(path)
     if _cache["mtime"] != mtime:
         with open(path, encoding="utf-8") as handle:
             data = json.load(handle)
-        problems = check(data, docs_dir)
+        problems = check(data, docs_dir) + check_plan(data, docs_dir)
         if problems:
             raise PluginError("parts.json: " + "; ".join(problems))
         _cache.update(mtime=mtime, data=data)

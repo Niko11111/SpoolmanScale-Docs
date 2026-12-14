@@ -65,7 +65,53 @@ Every part, shop, price and link of the parts list lives in one file,
 A shop that lists euros needs only `eur`, one that bills in dollars only
 `usd`; the other currency is converted at `usdPerEur` and rounded up, the
 same way in the hook and in the script. Option ids appear in shared links
-(`?build=v1.eu.pn532...`): never rename one, or map the old id in `aliases`.
+(`?build=v1.eu.pn532...`): never rename one, or map the old id in `aliases`;
+an option that goes away for good is listed in `linkRetired`.
+
+Every part says where the wiring plan draws it: `"plan"` holds the part id(s)
+in `wiring.json` or `distribution.json`, or `false` for a part without wires
+(screws, tags, the cables themselves). A part without `"plan"` fails the build,
+so adding a part always asks the question: does the plan need it too?
+
+## Wiring plan
+
+The interactive plan on the wiring page and under the parts list is drawn in
+the browser from data, never by hand. Everything sits in
+`docs/assets/wiringplan/`:
+
+| File | What it holds |
+|---|---|
+| `wiring.json` | the data: groups (menu), parts (picture, size in mm, place, pins with their position in the picture, exit direction, detours), nets (wires with their ends and the builds they apply to), layers, notes |
+| `distribution.json` | the experimental ways to share 5 V, GND, SDA and SCL, as changes on top of `wiring.json` |
+| `route.js` | the router, pure: one lane per net, every end runs from its pin to the lane |
+| `distribute.js` | applies a distribution variant to the routed nets |
+| `cables.js` | counts the Qwiic cables of a build for the parts list |
+| `render.js` | SVG from the routed result, one group per layer |
+| `view.js` | zoom and pan |
+| `wiringplan.js`, `wiringplan.css` | menu, layers, connection list, details, share buttons |
+| `export.js` | "Save as image" (PNG) |
+| `embed.js` | loads the data, mounts the plan on a page, couples it with the configurator, builds share links |
+| `parts/` | part pictures |
+
+A change is a change of the data:
+
+- **New part on the board:** add the part to `wiring.json` (picture into
+  `parts/`, width in mm, place, pins), its wires as nets with `when` for the
+  builds it belongs to, and in `parts.json` its `"plan"` entry. A part the
+  buyer chooses also needs an option in a group of both files with the same
+  id; `planChoice()` in `embed.js` maps the parts list's groups onto the plan's.
+- **Moved pin or wire:** edit the pin position or the net; the router lays the
+  lanes again for every build.
+- **Rules that stay:** 5 V (I/O pin 1, DEBUG pin 1) and 3.3 V (DEBUG pin 2) are
+  never joined; RST, IRQ and VEN run point to point; a pin with a Qwiic socket
+  carries `"socket"`, which the cable count reads.
+- **Shared links** (`?build=v1.pn532.nau...` on the wiring page) name option
+  ids like the parts list: a renamed id goes into `linkAliases` (old to new),
+  a removed one into `linkRetired`, both in `wiring.json`. A link with a
+  retired id shows a note that the default took its place.
+- **Wire colours in links** (`&colours=gnd:1e88e5`) name connections by their
+  net id in `wiring.json` (`v5`, `gnd`, `sda`...). Do not rename a net id: an
+  old link would silently drop that colour.
 
 ## Old URLs
 
