@@ -7,6 +7,8 @@ in the [build guide, step 4](index.md#4-wiring).
 
 Pick your parts on top and the plan redraws itself: every wire starts at the
 real pin. Tap a wire or pin for its connections and what to watch out for.
+Cable colours vary; click a coloured circle to match your wires to make your build easier to understand.
+
 Drag to pan; Ctrl/Cmd and the wheel or two fingers zoom. The same plan sits
 under your choice in the [parts list](bom.md#select-your-build).
 

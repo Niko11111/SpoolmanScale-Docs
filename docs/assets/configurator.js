@@ -593,6 +593,12 @@
       window.sscPopstateBound = true;
       window.addEventListener("popstate", () => { if (root && root.isConnected) { applyUrl(); render(); } });
       document.addEventListener(CHOOSE_EVENT, takePlanChoice);
+      // A custom wire colour makes the current picking choice shareable too.
+      document.addEventListener("ssc:colours", () => {
+        if (!root || !root.isConnected || !data) return;
+        history.replaceState(history.state, "", urlWithBuild(choiceToParam(sel)));
+        syncLanguageLinks();
+      });
     }
   }
 

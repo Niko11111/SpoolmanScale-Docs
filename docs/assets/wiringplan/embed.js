@@ -19,6 +19,7 @@
   // The plan's menu tells the configurator; configurator.js listens.
   const CHOOSE_EVENT = "ssc:choose";
   const BUILD_PARAM = "build";
+  const COLOURS_PARAM = "colours";
   // First token of a build link, the same as the parts list's links.
   const LINK_VERSION = "v1";
   // Both pages with a plan sit in build/, so the wiring page is a sibling of the parts list.
@@ -112,12 +113,18 @@
   }
 
   // The plan's own menu chose: tell the configurator, which redraws and fires RENDER_EVENT again.
-  function onPlanChoice(choice) {
+  function onPlanChoice(choice, colours) {
     if (linked.applying) return;
+    coloursInAddress(colours);
     const back = configuratorChoice(choice);
     // The plan already shows this; mark it seen so the configurator's echo does not redraw it again.
     linked.lastSeen = Object.assign({}, linked.lastSeen, planChoice(Object.assign({ usb: linked.lastSeen && linked.lastSeen.power }, back)));
     document.dispatchEvent(new CustomEvent(CHOOSE_EVENT, { detail: { choice: back } }));
+  }
+
+  function onLinkedColours(colours) {
+    coloursInAddress(colours);
+    document.dispatchEvent(new CustomEvent("ssc:colours"));
   }
 
   function showLinked(slot, choice, data) {
@@ -125,7 +132,7 @@
     slot.append(linked.host);
     const wanted = planChoice(choice);
     if (!linked.plan) {
-      linked.plan = window.WiringPlan.mount(linked.host, { data, base: BASE, lang: pageLang(), choice: wanted, onChoice: onPlanChoice, share: share(data) });
+      linked.plan = window.WiringPlan.mount(linked.host, { data, base: BASE, lang: pageLang(), choice: wanted, colours: coloursFromLink(), onColours: onLinkedColours, onChoice: onPlanChoice, share: share(data) });
     } else {
       const change = changedSince(linked.lastSeen, wanted);
       if (Object.keys(change).length) {
@@ -137,6 +144,8 @@
         }
       }
     }
+    linked.plan.setColours(coloursFromLink());
+    coloursInAddress(linked.plan.getColours());
     linked.lastSeen = wanted;
   }
 
@@ -193,12 +202,42 @@
     return tokens.join(".");
   }
 
+  // Compact optional overrides, for example ?colours=v5:1e88e5,gnd:ffffff.
+  // The plan filters unknown/inactive nets and colours equal to the current build's defaults.
+  function coloursFromLink() {
+    const value = new URLSearchParams(location.search).get(COLOURS_PARAM) || "";
+    return Object.fromEntries(value.split(",").flatMap((entry) => {
+      const match = /^([a-z0-9_~-]+):([0-9a-f]{6})$/i.exec(entry);
+      return match ? [[match[1], "#" + match[2].toLowerCase()]] : [];
+    }));
+  }
+
+  function writeColours(url, colours) {
+    const value = Object.entries(colours).sort(([a], [b]) => a.localeCompare(b))
+      .map(([id, colour]) => `${id}:${colour.slice(1)}`).join(",");
+    if (value) url.searchParams.set(COLOURS_PARAM, value);
+    else url.searchParams.delete(COLOURS_PARAM);
+  }
+
+  function coloursInAddress(colours) {
+    const url = new URL(location.href);
+    writeColours(url, colours);
+    if (url.href !== location.href) history.replaceState(history.state, "", url.href);
+    // Keep the parts list's language links in sync without rebuilding its controls.
+    document.querySelectorAll("a.md-select__link[hreflang]").forEach((link) => {
+      const translated = new URL(link.href, location.href);
+      translated.search = url.search;
+      link.href = translated.href;
+    });
+  }
+
   // A link that opens the wiring page on exactly this plan, battery and distribution included.
   function share(data) {
     return {
-      link: (choice) => {
+      link: (choice, colours) => {
         const url = new URL(WIRING_PAGE, location.href);
         url.search = new URLSearchParams({ [BUILD_PARAM]: linkTokens(data, choice) }).toString();
+        writeColours(url, colours);
         url.hash = PLAN_ANCHOR;
         return url.href;
       },
@@ -207,16 +246,25 @@
   }
 
   // On the wiring page the address follows the plan's menu, so reloading or copying it keeps the build.
-  function followInAddress(data, choice) {
+  function followInAddress(data, choice, colours) {
     const url = new URL(location.href);
     url.searchParams.set(BUILD_PARAM, linkTokens(data, choice));
+    writeColours(url, colours);
     history.replaceState(history.state, "", url.href);
   }
 
   function mountWithNotice(el, data) {
-    window.WiringPlan.mount(el, {
+    const plan = window.WiringPlan.mount(el, {
       data, base: BASE, lang: pageLang(), choice: choiceFromLink(data) || {},
-      share: share(data), onChoice: (choice) => followInAddress(data, choice),
+      colours: coloursFromLink(), onColours: coloursInAddress,
+      share: share(data), onChoice: (choice, colours) => followInAddress(data, choice, colours),
+    });
+    coloursInAddress(plan.getColours());
+    window.addEventListener("popstate", () => {
+      const colours = coloursFromLink();
+      plan.setChoice(choiceFromLink(data) || window.WiringRoute.defaultChoice(data), false);
+      plan.setColours(colours);
+      coloursInAddress(plan.getColours());
     });
     if (isStaleLink(data)) {
       const note = document.createElement("p");
