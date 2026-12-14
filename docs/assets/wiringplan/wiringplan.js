@@ -29,7 +29,7 @@
   const UI = {
     de: {
       colour: "Kabelfarbe: {net}", resetColour: "Originalfarbe", closeColours: "Schließen",
-      colourHint: "Kabelfarben können abweichen; klicke auf einen Farbpunkt, um sie an deine Kabel anzupassen und deinen Aufbau leichter verständlich zu machen.",
+      colourHint: "Deine Kabel haben vielleicht andere Farben. Tippe auf einen Farbpunkt, um den Plan an deine Kabel anzupassen.",
       title: "Verkabelung", zoomIn: "Vergrößern", zoomOut: "Verkleinern", fit: "Einpassen", layers: "Ebenen",
       connections: "Deine Verbindungen", careful: "Darauf achten", back: "Alle Verbindungen", testing: "wird geprüft",
       hint: "Leitung oder Pin antippen für Details. Rot umrandete Pins bleiben frei. Ziehen verschiebt, Strg/Cmd und Mausrad zoomen, am Handy zwei Finger.",
@@ -41,7 +41,7 @@
     },
     en: {
       colour: "Wire colour: {net}", resetColour: "Original colour", closeColours: "Close",
-      colourHint: "Cable colours vary; click a coloured circle to match your wires to make your build easier to understand.",
+      colourHint: "Your wires may have other colours. Tap a colour dot to match the plan to your cables.",
       title: "Wiring", zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit", layers: "Layers",
       connections: "Your connections", careful: "Watch out", back: "All connections", testing: "being checked",
       hint: "Tap a wire or pin for details. Pins ringed in red stay free. Drag to pan, Ctrl/Cmd and wheel to zoom, two fingers on a phone.",

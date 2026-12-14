@@ -11,7 +11,7 @@ Anschlüsse und worauf du achten musst. Ziehen verschiebt, Strg/Cmd mit
 Mausrad oder zwei Finger zoomen. Derselbe Plan steht in der
 [Stückliste](bom.md#select-your-build) unter deiner Auswahl.
 
-Kabelfarben können abweichen; klicke auf einen Farbpunkt, um sie an deine Kabel anzupassen und deinen Aufbau leichter verständlich zu machen.
+Deine Kabel haben vielleicht andere Farben. Tippe auf einen Farbpunkt, um den Plan an deine Kabel anzupassen.
 
 <div class="wiringplan-embed">Lade den Verkabelungsplan…</div>
 
