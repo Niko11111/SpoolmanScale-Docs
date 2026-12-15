@@ -177,6 +177,13 @@ The screen guides you through it. Details in
     Tap **Later** and finish the setup, then see
     [Without a load cell](weighing.md#without-a-load-cell).
 
+### Load cell
+
+Right after the calibration, even if you left it for later, the setup asks for
+the **Load cell**: tap the row and pick the rated load printed on your cell's
+label. **Next** without a pick leaves the check off. What the setting does is
+in [Load cell](weighing.md#load-cell).
+
 ### All set
 
 The last screen says what is still missing, credentials or calibration, and
