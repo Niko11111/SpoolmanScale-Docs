@@ -122,10 +122,10 @@ from MakerWorld, Discord and the firmware README.
 ## Licence
 
 The code and the text of these docs are licensed under the
-[GNU General Public License v3.0](LICENSE), like the SpoolmanScale firmware:
-the Markdown pages, `hooks/`, the scripts and styles in `docs/assets/`, the
-data files (`parts.json`, `wiring.json`, `distribution.json`) and the drawn
-SVG parts of the wiring plan.
+[GNU General Public License v3.0 or later](LICENSE), like the SpoolmanScale
+firmware: the Markdown pages, `hooks/`, the scripts and styles in
+`docs/assets/`, the data files (`parts.json`, `wiring.json`,
+`distribution.json`) and the drawn SVG parts of the wiring plan.
 
 Not covered are the pictures: everything in `docs/assets/images/` and the
 part photos (`.webp`) in `docs/assets/wiringplan/parts/`. Logos, product and
@@ -135,9 +135,13 @@ Spoolman, FilaMan and BamBuddy are not licensed by this repository either.
 
 ## Contributing
 
-Found an error or want to add something? PRs welcome! By opening a pull
-request you agree that your contribution is licensed under the GPL-3.0 like
-the rest of this repository.
+Found an error or want to add something? PRs welcome!
+
+By submitting a contribution you agree to license it under GPL-3.0-or-later,
+and you grant Nikolai Herrmann the right to also license it under other terms,
+so the project is not locked into one license for good. The GPL version stays
+free either way, and you keep the copyright on your work and stay credited as
+its author.
 
 Questions about the scale itself go to the [Discord](https://discord.gg/K3KmKnrWhP). Discord not for
 you? Email [support@spoolmanscale.com](mailto:support@spoolmanscale.com).
