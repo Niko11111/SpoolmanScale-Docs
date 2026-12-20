@@ -384,18 +384,15 @@
   line-height: 1.5;
 }
 
-/* Produktfotos */
+/* Overview picture below the hero: shown whole, the tags and backends on it must not be cropped */
 .tx-product-photos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
   margin: 2rem 0;
 }
 
 .tx-product-photos img {
+  display: block;
   width: 100%;
-  height: 300px;
-  object-fit: cover;
+  height: auto;
   border-radius: 10px;
 }
 

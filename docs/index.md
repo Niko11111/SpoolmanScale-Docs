@@ -24,8 +24,7 @@
 </div>
 
 <div class="tx-product-photos">
-  <img src="assets/images/product_3.jpeg" alt="SpoolmanScale" />
-  <img src="assets/images/product_4.jpeg" alt="SpoolmanScale" />
+  <img src="assets/images/spoolmanscale-overview.webp" width="1448" height="1086" alt="SpoolmanScale with a red Bambu Lab spool on the scale. It weighs and syncs remaining filament and reads and writes NFC tags from Bambu Lab, Creality CFS, TigerTag, Snapmaker, OpenSpool and Anycubic ACE. It works with Spoolman, FilaMan and BamBuddy on your own server, or with Spooly online." />
 </div>
 
 !!! info "Kit"
