@@ -1,9 +1,16 @@
 <div class="tx-hero" markdown>
-  <div align="center">
-  <img src="../assets/images/logo_trans_4.png" width="200"/>
+  <div class="tx-hero__photo">
+  <img src="../assets/images/spoolmanscale-overview.webp" width="1448" height="1086" alt="SpoolmanScale mit einer roten Bambu-Lab-Spule auf der Waage. Sie wiegt und gleicht das restliche Filament ab und liest und schreibt NFC-Tags von Bambu Lab, Creality CFS, TigerTag, Snapmaker, OpenSpool und Anycubic ACE, mit dem PN7160-Leser auch OpenPrintTag. Sie arbeitet mit Spoolman, FilaMan und BamBuddy auf dem eigenen Server oder mit Spooly online." />
   </div>
   <h1>SpoolmanScale</h1>
   <p>Quelloffene ESP32-S3-Filamentwaage mit NFC - arbeitet mit Spoolman, FilaMan und BamBuddy in deinem Netz, oder mit Spooly online. Läuft einfach.</p>
+
+  <div class="tx-hero__cta" markdown>
+  [:material-hammer-wrench: Selbst bauen](build/index.md){ .primary }
+  [:material-web: Website](https://spoolmanscale.com/?ref=docs){ .secondary }
+  [:material-printer-3d-nozzle: MakerWorld](https://makerworld.com/models/2713675){ .secondary }
+  [:fontawesome-brands-github: GitHub](https://github.com/Niko11111/SpoolmanScale){ .secondary }
+  </div>
 
   <div class="tx-hero__badges">
     <img src="https://img.shields.io/github/v/release/Niko11111/SpoolmanScale?label=Firmware&color=28d49a&style=flat-square" alt="Version">
@@ -14,17 +21,6 @@
     <img src="https://img.shields.io/github/downloads/Niko11111/SpoolmanScale/total?color=28d49a&style=flat-square" alt="Downloads">
     <img src="https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord">
   </div>
-
-  <div class="tx-hero__cta" markdown>
-  [:material-hammer-wrench: Selbst bauen](build/index.md){ .primary }
-  [:material-web: Website](https://spoolmanscale.com/?ref=docs){ .secondary }
-  [:material-printer-3d-nozzle: MakerWorld](https://makerworld.com/models/2713675){ .secondary }
-  [:fontawesome-brands-github: GitHub](https://github.com/Niko11111/SpoolmanScale){ .secondary }
-  </div>
-</div>
-
-<div class="tx-product-photos">
-  <img src="../assets/images/spoolmanscale-overview.webp" width="1448" height="1086" alt="SpoolmanScale mit einer roten Bambu-Lab-Spule auf der Waage. Sie wiegt und gleicht das restliche Filament ab und liest und schreibt NFC-Tags von Bambu Lab, Creality CFS, TigerTag, Snapmaker, OpenSpool und Anycubic ACE, mit dem PN7160-Leser auch OpenPrintTag. Sie arbeitet mit Spoolman, FilaMan und BamBuddy auf dem eigenen Server oder mit Spooly online." />
 </div>
 
 !!! info "Bausatz"

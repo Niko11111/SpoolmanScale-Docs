@@ -114,9 +114,22 @@
   color: #64748b;
 }
 
-[data-md-color-scheme="default"] .tx-product-photos img {
+[data-md-color-scheme="default"] .tx-hero__photo img {
   border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Darker green than in dark mode: button text needs the contrast on a light page */
+[data-md-color-scheme="default"] .tx-hero__cta .primary {
+  background-color: #047857;
+}
+
+[data-md-color-scheme="default"] .tx-hero__cta .primary:hover {
+  background-color: #065f46;
+}
+
+[data-md-color-scheme="default"] .tx-hero__cta .secondary {
+  color: #047857;
+  border-color: #047857;
 }
 
 /* ================================================
@@ -233,37 +246,49 @@
   color: #64748b;
 }
 
-[data-md-color-scheme="slate"] .tx-product-photos img {
+[data-md-color-scheme="slate"] .tx-hero__photo img {
   border: 1px solid #334155;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
 /* ================================================
    GEMEINSAM (beide Modi)
    ================================================ */
 
-/* Hero */
+/* Hero: the overview picture first, then text, buttons and badges */
 .tx-hero {
   margin: 0;
-  padding: 4rem 1rem 3rem;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0d2d1e 100%);
-  border-bottom: 2px solid #10b981;
+  padding: 0 0 1rem;
   text-align: center;
 }
 
+/* Narrower than the column, so the buttons still fit on a laptop's first screen */
+.tx-hero__photo {
+  max-width: 640px;
+  margin: 0 auto 1.25rem;
+}
+
+.tx-hero__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* The name is in the picture; the heading stays for screen readers and search engines */
 .tx-hero h1 {
-  font-size: 3rem;
-  font-weight: 800;
-  color: #34d399;
-  margin-bottom: 0.5rem;
-  letter-spacing: -1px;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .tx-hero p {
   font-size: 1.2rem;
-  color: #cbd5e1;
-  max-width: 600px;
-  margin: 0 auto 2rem;
+  color: var(--md-default-fg-color);
+  max-width: 34rem;
+  margin: 0 auto 1.25rem;
 }
 
 .tx-hero__badges {
@@ -271,7 +296,7 @@
   gap: 0.5rem;
   justify-content: center;
   flex-wrap: wrap;
-  margin-bottom: 2rem;
+  margin-top: 1.25rem;
 }
 
 .tx-hero__cta {
@@ -333,10 +358,8 @@
 
 /* On a phone the three buttons stack at one width instead of wrapping 2 + 1. */
 @media screen and (max-width: 30em) {
-  /* A 390 px phone leaves about 282 px for the title: 3rem breaks
-     "SpoolmanScale" in two, 1.875rem keeps it on one line. */
-  .tx-hero h1 {
-    font-size: 1.875rem;
+  .tx-hero p {
+    font-size: 1rem;
   }
 
   .tx-hero__cta {
@@ -382,18 +405,6 @@
   font-size: 0.875rem;
   margin: 0;
   line-height: 1.5;
-}
-
-/* Overview picture below the hero: shown whole, the tags and backends on it must not be cropped */
-.tx-product-photos {
-  margin: 2rem 0;
-}
-
-.tx-product-photos img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
 }
 
 /* ASCII Diagramme */
