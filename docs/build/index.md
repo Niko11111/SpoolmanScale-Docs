@@ -144,11 +144,6 @@ A build video is coming soon.
     differ: connect by the labels. Insulate the other DEBUG wires one by one.
     The speaker is optional here too.
 
-    Advanced builders can also take SDA, SCL, 3.3 V and GND from the free
-    STEMMA QT connector of the NAU7802; then only VANT, VEN and IRQ run from
-    I/O to the module. **Measure first:** it must read 3.3 V there, 5 V damages
-    the PN7160.
-
     [![Plan: display, PN7160 module, NAU7802 and load cell](../assets/images/wiring_plan_pn7160.png)](../assets/images/wiring_plan_pn7160.png)
 
     To click through:

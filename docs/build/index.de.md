@@ -147,11 +147,6 @@ Ein Video vom Aufbau kommt bald.
     DEBUG-Adern einzeln isolieren. Der Lautsprecher
     ist auch hier optional.
 
-    Fortgeschrittene können SDA, SCL, 3,3 V und GND auch am freien
-    STEMMA-QT-Stecker der NAU7802 abgreifen, dann gehen vom I/O nur noch VANT,
-    VEN und IRQ zum Modul. **Vorher messen:** Dort müssen 3,3 V anliegen, bei
-    5 V wird der PN7160 beschädigt.
-
     [![Plan: Display, PN7160-Modul, NAU7802 und Wägezelle](../assets/images/wiring_plan_pn7160.png)](../assets/images/wiring_plan_pn7160.png)
 
     Zum Durchklicken:
