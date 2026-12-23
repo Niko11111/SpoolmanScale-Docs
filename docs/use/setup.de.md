@@ -183,6 +183,14 @@ Der Bildschirm führt dich hindurch. Einzelheiten in
     **Später** antippen und die Einrichtung beenden, dann siehe
     [Ohne Wägezelle](weighing.md#ohne-wagezelle).
 
+### Wägezelle
+
+Direkt nach der Kalibrierung, auch wenn du sie auf später verschoben hast,
+fragt die Einrichtung nach der **Wägezelle**: Tipp die Zeile an und wähle die
+Nennlast, die auf dem Aufkleber deiner Zelle steht. **Weiter** ohne Auswahl
+lässt die Prüfung aus. Was die Einstellung bewirkt, steht unter
+[Wägezelle](weighing.md#wagezelle).
+
 ### Fertig eingerichtet
 
 Der letzte Bildschirm sagt, was noch fehlt, Zugangsdaten oder Kalibrierung,
